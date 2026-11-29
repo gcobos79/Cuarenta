@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.43
+CUARENTA · AMIGOS — V2.44
+
+Coincidencias entre manos (V2.44 / Solo V1.03.124): la baraja justa también compara las dos manos de cada repartida. Si coinciden 4 cartas del mismo valor que el rival, no puede volver a pasar hasta 100 repartidas después; si coinciden 3, hasta 16 después. Las 5 coincidencias salen libres.
 
 Baraja justa (V2.43 / Solo V1.03.123): antes de usar cada baraja se revisan sus 4 repartidas. Después de una ronda no puede haber otra hasta 20 repartidas después, y después de cuatro cartas iguales no otras hasta 50; si la baraja no cumple, se vuelve a barajar. El conteo empieza de cero en cada partida.
 

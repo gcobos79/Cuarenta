@@ -30,20 +30,28 @@
   // V2.43 (Solo V1.03.123) — BARAJA JUSTA: se revisan las 4 repartidas antes de usar la baraja. Tras una ronda (3 iguales en una mano)
   // no puede haber otra hasta 20 repartidas después; tras cuatro iguales, no otras hasta 50. Si no cumple, se baraja otra vez.
   // El conteo empieza de cero en cada partida (E.justa = {rep, r, c}).
-  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50;
+  // V2.44 (Solo V1.03.124): también se comparan las dos manos entre sí: tras 4 cartas del mismo valor que el rival, no otras 4
+  // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
+  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16;
+  function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
   function barajaJusta(cartas, est, rnd) {
     let d = null;
     for (let t = 0; t < 3000; t++) {
-      d = mezclar(cartas, rnd); let r = est.r, c = est.c, ok = true;
+      d = mezclar(cartas, rnd); let r = est.r, c = est.c, m4 = est.m4, m3 = est.m3, ok = true;
       for (let k = 0; k < 4 && ok; k++) {
         const idx = est.rep + k + 1;
-        for (const h of [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)]) {
+        const manos = [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)];
+        for (const h of manos) {
           const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m));
           if (mx === 3) { if (r != null && idx - r < JUSTA_RONDA) { ok = false; break; } r = idx; }
           if (mx === 4) { if (c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
         }
+        if (!ok) break;
+        const co = coincidencias(manos[0], manos[1]);
+        if (co === 4) { if (m4 != null && idx - m4 < JUSTA_M4) { ok = false; break; } m4 = idx; }
+        if (co === 3) { if (m3 != null && idx - m3 < JUSTA_M3) { ok = false; break; } m3 = idx; }
       }
-      if (ok) { est.r = r; est.c = c; break; }
+      if (ok) { est.r = r; est.c = c; est.m4 = m4; est.m3 = m3; break; }
     }
     est.rep += 4; return d;
   }
