@@ -27,6 +27,26 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  // V2.43 (Solo V1.03.123) — BARAJA JUSTA: se revisan las 4 repartidas antes de usar la baraja. Tras una ronda (3 iguales en una mano)
+  // no puede haber otra hasta 20 repartidas después; tras cuatro iguales, no otras hasta 50. Si no cumple, se baraja otra vez.
+  // El conteo empieza de cero en cada partida (E.justa = {rep, r, c}).
+  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50;
+  function barajaJusta(cartas, est, rnd) {
+    let d = null;
+    for (let t = 0; t < 3000; t++) {
+      d = mezclar(cartas, rnd); let r = est.r, c = est.c, ok = true;
+      for (let k = 0; k < 4 && ok; k++) {
+        const idx = est.rep + k + 1;
+        for (const h of [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)]) {
+          const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m));
+          if (mx === 3) { if (r != null && idx - r < JUSTA_RONDA) { ok = false; break; } r = idx; }
+          if (mx === 4) { if (c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
+        }
+      }
+      if (ok) { est.r = r; est.c = c; break; }
+    }
+    est.rep += 4; return d;
+  }
   function semilla(n) { // generador repetible para las pruebas
     return function () { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
@@ -89,11 +109,12 @@
     op = op || {}; const rnd = op.rnd || azarSeguro;
     const E = {
       v: 1, opts: { rule38: !!op.rule38, falta4: !!op.falta4 },
-      deck: mezclar(crearBaraja(), rnd), hands: [[], []], table: [], captured: [[], []], score: [0, 0],
+      justa: { rep: 0, r: null, c: null }, deck: null, hands: [[], []], table: [], captured: [[], []], score: [0, 0],
       dealer: (op.dealer === 0 || op.dealer === 1) ? op.dealer : (rnd() < 0.5 ? 0 : 1), turn: 0, section: 1, cycle: 1, lastPlayed: null,
       rounda: [false, false], rondaVal: [null, null], rondaClaimed: [false, false], rondaFall: [false, false], s1Captured: [false, false],
       estado: 'jugando', ganador: null, motivo: ''
     };
+    E.deck = barajaJusta(crearBaraja(), E.justa, rnd);
     E.dealerInicial = E.dealer; // quién repartió primero (en la revancha reparte el otro)
     const ev = []; repartir(E, ev); E.eventosIniciales = ev; return E;
   }
@@ -177,11 +198,12 @@
     if (pa > 0) sumar(E, 0, pa, 'conteo', ev);
     if (pb > 0) sumar(E, 1, pb, 'conteo', ev);
     if (E.score[0] >= 40 || E.score[1] >= 40) { terminar(E, E.score[0] >= 40 ? 0 : 1, '40', ev); return; }
-    E.deck = mezclar([...E.table, ...E.captured[0], ...E.captured[1]], rnd);
+    if (!E.justa) E.justa = { rep: 4, r: null, c: null };
+    E.deck = barajaJusta([...E.table, ...E.captured[0], ...E.captured[1]], E.justa, rnd);
     E.table = []; E.captured = [[], []]; E.dealer = 1 - E.dealer; E.section = 1; E.cycle++; E.lastPlayed = null;
     ev.push({ tipo: 'ciclo', ciclo: E.cycle });
     repartir(E, ev);
   }
 
-  return { R, SU, V, crearBaraja, mezclar, semilla, capturasLegales, expandirCaptura, combinaciones, puntosConteo, valorRonda, nueva, opciones, puedeRonda, reclamarRonda, jugar };
+  return { R, SU, V, crearBaraja, mezclar, barajaJusta, semilla, capturasLegales, expandirCaptura, combinaciones, puntosConteo, valorRonda, nueva, opciones, puedeRonda, reclamarRonda, jugar };
 });

@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.42
+CUARENTA · AMIGOS — V2.43
+
+Baraja justa (V2.43 / Solo V1.03.123): antes de usar cada baraja se revisan sus 4 repartidas. Después de una ronda no puede haber otra hasta 20 repartidas después, y después de cuatro cartas iguales no otras hasta 50; si la baraja no cumple, se vuelve a barajar. El conteo empieza de cero en cada partida.
 
 Salir sin repetir el video (V2.42): SALIR y TERMINAR PARTIDA vuelven a Solo con la marca ?desde=amigos; Solo (V1.03.98) la detecta, se salta el video de introducción y abre su ventana principal.
 
