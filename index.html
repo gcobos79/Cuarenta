@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.121</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.122</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1481,7 +1481,7 @@ const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V
 var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.121'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.122'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1501,7 +1501,9 @@ function readMatchWins(){try{const x=JSON.parse(localStorage.getItem(MATCH_WINS_
 let matchWins=readMatchWins();
 
 let currentResultRecorded=false,lastRachaInfo=null;
-let gameMoveHistory=[],resumedMoves=0;
+let gameMoveHistory=[],resumedMoves=0,resumedPlayerMoves=0;
+// V1.03.122: cartas que jugó el jugador (no Don). Si no jugó ninguna, terminar o dejar la partida no quita estrellas.
+function jugadasJugador(){return gameMoveHistory.filter(m=>m&&m.player===0).length+resumedPlayerMoves}
 const DON_LEARNING_KEY='donBarajonLevel5LearningV091';
 function readDonLearning(){
  try{
@@ -2118,7 +2120,7 @@ function prepareNewGame(){preferredAiLevel=Math.max(1,Math.min(preferredAiLevel,
  {const f=document.getElementById('fireworks');if(f)f.remove()} // V1.03.40: se apagan las estrellitas al empezar otra partida
  
  syncDonVoiceControls();
- currentResultRecorded=false;gameMoveHistory=[];resumedMoves=0;currentGameStartedAt=null;updateMatchTimer();currentMatchArchiveId=null;viewingArchivedMatch=null;
+ currentResultRecorded=false;gameMoveHistory=[];resumedMoves=0;resumedPlayerMoves=0;currentGameStartedAt=null;updateMatchTimer();currentMatchArchiveId=null;viewingArchivedMatch=null;
  clearDonSpeechQueue();
  S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
  resetAuditHistory();
@@ -3483,7 +3485,7 @@ setInterval(checkNewVersion,300000);
 $('#modeBtn').onclick=()=>{if(S.started)return;location.href='amigos/?v='+Date.now()}; // V1.03.50: lleva al modo Amigos (página aparte)
 $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.contains('hidden'))return;return $('#endGame').onclick()}if(nivelCerradoVista(Number($('#aiLevel').value)||1)){volverNivelAbierto();return} /* V1.03.99/110: el botón gris devuelve al último nivel abierto */if(finCerrado){finCerrado=false;prepareNewGame()} /* V1.03.45: después de CERRAR la pantalla final */goFullscreen();return start.apply(this,arguments)}; // V1.03.02: pantalla completa (solo celulares/tabletas Android; el iPhone no la permite)
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
-$('#endGame').onclick=async()=>{if(!S.started)return;const end=await gamePanel({title:'TERMINAR PARTIDA',text:'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida.',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(gameMoveHistory.length+resumedMoves>0){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
+$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0;const end=await gamePanel({title:'TERMINAR PARTIDA',text:sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
 $('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las jugadas de la última partida? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
 function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
@@ -4114,7 +4116,7 @@ function snapSave(){
   if(!S.started||S.busy||S.pending||S.paused)return;
   if(!$('#victory').classList.contains('hidden')||!$('#choices').classList.contains('hidden'))return;
   if(!S.hands[0].length&&!S.hands[1].length)return; // entre secciones no se guarda (queda la copia anterior)
-  localStorage.setItem(SNAP_KEY,JSON.stringify({v:1,t:Date.now(),moves:gameMoveHistory.length+resumedMoves,started:currentGameStartedAt,S}));
+  localStorage.setItem(SNAP_KEY,JSON.stringify({v:1,t:Date.now(),moves:gameMoveHistory.length+resumedMoves,pm:jugadasJugador(),started:currentGameStartedAt,S}));
  }catch(e){}
 }
 function snapRead(){
@@ -4129,14 +4131,14 @@ function snapRead(){
   if(!(s.turn===0||s.turn===1)||![1,2,3].includes(Number(s.aiLevel))||!Array.isArray(s.score)||!s.score.every(Number.isFinite)||s.score.some(v=>v<0||v>=40))throw 0;
   if(!(s.section>=1&&s.section<=4)||!Number.isFinite(s.cycleNo))throw 0;
   if(!s.hands[0].length&&!s.hands[1].length)throw 0;
-  x.moves=Math.max(0,x.moves|0);
+  x.moves=Math.max(0,x.moves|0);x.pm=Number.isFinite(x.pm)?Math.max(0,x.pm|0):x.moves; // partidas guardadas antes de V1.03.122: se cuentan todas las jugadas
   return x;
  }catch(e){snapClear();return null}
 }
 function snapRestore(x){
  prepareNewGame();
  S=x.S;S.busy=false;S.pending=null;S.paused=false;S.started=true;
- resumedMoves=x.moves;currentGameStartedAt=x.started||new Date().toISOString();
+ resumedMoves=x.moves;resumedPlayerMoves=x.pm|0;currentGameStartedAt=x.started||new Date().toISOString();
  gameSession++;
  const sl=$('#aiLevel');sl.value=String(S.aiLevel);updateLevelLabel();
  rule38Enabled=!!S.rule38;falta4Enabled=!!S.falta4;setTwoSwitch($('#rule38Switch'),rule38Enabled);setTwoSwitch($('#falta4Switch'),falta4Enabled);
@@ -4157,9 +4159,9 @@ async function offerResume(){
  const lv=NIVEL_NOMBRE[Number(x.S.aiLevel)];
  try{await checkOwner()}catch(e){} // V1.03.71: se confirma si juega el administrador antes de ofrecer la cancelación sin penalizar
  const adm=!!ownerUnlocked;
- const r=await gamePanel({title:'PARTIDA PENDIENTE',text:adm?`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${x.moves>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
+ const r=await gamePanel({title:'PARTIDA PENDIENTE',text:adm?`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
  if(r===false){
-  if(x.moves>0&&!adm){const ri=registrarRacha(false,Number(x.S.aiLevel));if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
+  if(x.pm>0&&!adm){const ri=registrarRacha(false,Number(x.S.aiLevel));if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
   snapClear();
  }else snapRestore(x);
 }

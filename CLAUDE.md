@@ -9,6 +9,7 @@
 - **Niveles:** Normal, Avanzado, Experto y Leyenda. Al empezar solo está abierto Normal. En cada nivel se ganan 3 cartas:
   bronce con 3★, plata con 4★ y oro con 5★ (en Leyenda son cartas de Don Barajón). El As de Bronce de un nivel abre el
   siguiente. Todos los niveles, Leyenda incluida, dan y quitan estrellas. Con la clave de dueño todo está abierto.
+  Terminar o dejar una partida cuenta como derrota solo si el jugador ya jugó al menos una carta (`jugadasJugador()`).
 - **El Palco de Honor** (pestaña GALARDÓN) es una vitrina de 12 premios: una repisa por nivel (Normal, Avanzado, Experto,
   Leyenda) con 3 cartas: bronce (3★), plata (4★) y oro (5★).
   Las imágenes de Don Barajón están en `cartas/don-barajon-{bronce,plata,oro}.webp`.
