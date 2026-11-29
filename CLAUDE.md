@@ -8,7 +8,10 @@
 - Todo el texto para el jugador va en español.
 - **Niveles:** Normal, Avanzado, Experto y Leyenda. Al empezar solo está abierto Normal. El As de Bronce abre Avanzado,
   el de Plata abre Experto y el de Oro abre Leyenda. Un as alto abre los de abajo, pero nunca se regalan ases.
-  Leyenda no da ni quita estrellas. Con la clave de dueño todo está abierto.
+  Leyenda también da y quita estrellas: sus premios son las cartas de Don Barajón (bronce, plata y oro). Con la clave de dueño todo está abierto.
+- **El Palco de Honor** (pestaña GALARDÓN) es una vitrina de 12 premios: 4 repisas (Bronce, Plata, Oro, Leyenda) × 3 cartas (3★, 4★, 5★).
+  Las imágenes de Don Barajón están en `cartas/don-barajon-{bronce,plata,oro}.webp`.
+- **Si este chat no tiene el repo conectado, dilo en la primera respuesta.**
 - **Motor del Nivel 4:** `motor/nivel4.js` (explicado en `motor/LEEME.md`; historia y decisiones en `motor/CONTEXTO.md`).
 - **Antes de cambiar la dificultad** de un nivel, mídela con el simulador: `cd simulador && node torneo.js 4 3 1000 '{"muestrasFijas":24}'`.
   `motor/reglas.js` es una copia de las reglas de `index.html`: si cambian las reglas, actualiza las dos.
