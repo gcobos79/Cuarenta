@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.107</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.108</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.avatar{width:92px;flex:none;text-align:center}.face{width:55px;height:55px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 40% 30%,#e0c28d,#6b5034 60%,#211913);border:2px solid #b28c58}.voice-btn{margin-top:6px;padding:5px 7px;border:1px solid #b99762;border-radius:6px;background:#1b241e;color:#f0d9a9;font:800 8px "DM Sans";letter-spacing:.6px;cursor:pointer;white-space:nowrap}.voice-btn.active{background:#b99157;color:#17120c}.avatar b{display:block;font:700 10px "Barlow Condensed";letter-spacing:1px;color:#e4c58e;margin-top:4px}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
 /* V0.40: opciones de captura con cartas visibles */
 .choice{gap:12px}
 .choice-option{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 10px!important;background:#17231d!important;border:1px solid #c19a5b!important;border-radius:12px!important;color:#f0d9a9}
@@ -35,7 +35,7 @@
 
 @keyframes eventPop{0%{opacity:0;transform:scale(.78)}12%,84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 
-@media(max-width:680px){.layout{width:99vw;margin-top:42px}.board{padding:10px 7px;border-width:6px}.avatar{width:58px}.face{width:42px;height:42px;font-size:25px}.avatar b{font-size:8px}.felt{min-height:145px;border-radius:28px}.score{min-width:70px;padding:6px}.score strong{font-size:24px}}
+@media(max-width:680px){.layout{width:99vw;margin-top:42px}.board{padding:10px 7px;border-width:6px}.felt{min-height:145px;border-radius:28px}.score{min-width:70px;padding:6px}.score strong{font-size:24px}}
 
 /* V0.4: visual review and capture sequence */
 .card{will-change:transform}
@@ -165,7 +165,6 @@
  column-gap:12px!important;
  align-items:center!important;
 }
-.rowhand .avatar,
 .rowhand.player::before{
  width:92px!important;
  min-width:0!important;
@@ -183,7 +182,7 @@
   grid-template-columns:58px minmax(0,1fr) clamp(65px,16vw,82px) 52px!important;
   column-gap:5px!important;
  }
- .rowhand .avatar,.rowhand.player::before{width:58px!important}
+ .rowhand.player::before{width:58px!important}
 }
 
 
@@ -236,7 +235,6 @@
  .scores{width:100%;justify-content:center}
  .board{padding:9px 6px;border-width:5px;border-radius:18px}
  .rowhand{min-height:120px}
- .opponent .avatar{grid-column:1;grid-row:1}
  .opponent #hand1{grid-column:2;grid-row:1}
  .player{min-height:130px}
  .card{width:clamp(48px,15vw,68px);height:clamp(72px,22vw,100px)}
@@ -251,7 +249,6 @@
 /* V0.56 — métricas de capturas integradas al encabezado */
 
 .rowhand{grid-template-columns:110px minmax(0,1fr)!important}
-.opponent .avatar{grid-column:1;grid-row:1}
 .opponent #hand1{grid-column:2;grid-row:1;justify-content:center}
 .player{display:flex!important;justify-content:center!important;align-items:center!important}
 .player .hand{width:100%!important;justify-content:center!important}
@@ -349,10 +346,6 @@
  width:max-content!important;max-width:calc(100% - 280px)!important;
  min-width:0!important;margin:0!important;gap:clamp(5px,.8vw,12px)!important;
 }
-.rowhand.opponent .avatar{
- position:absolute!important;left:2%!important;top:50%!important;
- transform:translateY(-50%)!important;width:92px!important;margin:0!important;
-}
 #pile0,#pile1{
  position:absolute!important;left:auto!important;right:2%!important;
  top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
@@ -368,15 +361,11 @@
 .rowhand .hand .card{flex:0 0 auto!important}
 @media(max-width:850px){
  .rowhand.opponent .hand,.rowhand.player .hand{max-width:calc(100% - 200px)!important}
- .rowhand.opponent .avatar{left:1%!important;width:70px!important}
  #pile0,#pile1{right:1%!important;width:clamp(65px,10vw,82px)!important;height:clamp(96px,15vw,118px)!important}
 }
 @media(max-width:560px){
  .rowhand.opponent,.rowhand.player{min-height:125px!important}
  .rowhand.opponent .hand,.rowhand.player .hand{max-width:calc(100% - 118px)!important;gap:3px!important}
- .rowhand.opponent .avatar{left:1%!important;width:48px!important}
- .rowhand.opponent .avatar .face{width:38px!important;height:38px!important;font-size:23px!important}
- .rowhand.opponent .avatar b,.rowhand.opponent .voice-btn{display:none!important}
  #pile0,#pile1{right:1%!important;width:48px!important;height:72px!important}
  .rowhand .hand .card{width:clamp(39px,12vw,55px)!important;height:clamp(59px,18vw,83px)!important}
 }
@@ -411,8 +400,6 @@
 .settings-option .setup-level-head strong{font-size:11px;color:#f0d9a9}
 .settings-option #aiLevel{width:100%;accent-color:#c69b60}
 .settings-option input[type="text"]{width:100%;box-sizing:border-box;background:#18231b;color:#f3e8d2;border:1px solid #bca16d66;border-radius:8px;padding:10px 12px;font:500 13px "DM Sans",sans-serif}
-.don-level-badge{cursor:pointer;border:1px solid #bca16d66;border-radius:5px;background:#172219;padding:4px 6px!important;font-size:8px!important}.don-level-badge:hover{background:#293a2d;color:#fff0c8}
-.quick-level-panel{width:92px;margin:3px auto 0;padding:4px 5px;background:#101812;border:1px solid #bca16d66;border-radius:6px}.quick-level-panel input{width:100%;accent-color:#c69b60;margin:0}.quick-level-panel small{display:block;color:#e4cfaa;font-size:7px;text-align:center}.quick-level-panel.hidden{display:none!important}
 .settings-option .level-marks{display:flex;justify-content:space-between;color:#a99a7e;font-size:10px}
 .settings-options.locked{opacity:.55}
 .settings-options.locked button,.settings-options.locked input{pointer-events:none}
@@ -427,7 +414,6 @@
 .footer-actions{margin-left:auto!important;justify-content:flex-end!important;flex:0 0 auto!important;}
 #beginGame:disabled{opacity:.48;filter:saturate(.55);cursor:not-allowed}
 @media(max-width:680px){.footer{flex-wrap:wrap!important}.footer #notice.game-message{max-width:100%;flex:1 0 100%;order:2;text-align:left;font-size:11px}.footer-actions{order:1;width:100%;justify-content:flex-end!important}}
-.don-level-badge{display:block;margin-top:3px;color:#d8bd8d;font:700 8px "DM Sans",sans-serif;letter-spacing:.5px;white-space:nowrap}.rowhand.opponent .don-level-badge{display:block!important}@media(max-width:560px){.rowhand.opponent .don-level-badge{font-size:6px;letter-spacing:0;margin-top:2px}}
 /* V0.74 — marcador acumulado de partidas ganadas */
 .wins-line{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;color:#a99778;font-size:7px;font-weight:700;letter-spacing:.65px;white-space:nowrap}.wins-line strong{font:700 13px "Barlow Condensed",sans-serif;color:#e5c993;min-width:10px}.score label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.wins-line{font-size:6px;letter-spacing:.25px}.wins-line strong{font-size:12px}}
 
@@ -573,7 +559,7 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
  .meta.msg-on #round,.meta.msg-on #turn{visibility:hidden}.meta.msg-on .meta-msg{display:block}
  .card.flight{width:var(--fw,105px)!important;height:var(--fh,150px)!important;transform-origin:0 0}
  .rowhand.opponent,.rowhand.player{min-height:0!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;flex:none!important}
- .rowhand.player::before,.rowhand .avatar{display:none!important}
+ .rowhand.player::before{display:none!important}
  #hand0,#hand1,.rowhand.opponent .hand,.rowhand.player .hand{max-width:100%!important;gap:4px!important;min-height:0!important;height:var(--ph)!important}
  .card,.rowhand .hand .card,.rowhand.opponent .hand .card,.rowhand.player .hand .card{width:var(--pw)!important;height:var(--ph)!important;border-radius:6px!important}
  .table .card{width:calc(var(--pw)*var(--ts,.9))!important;height:calc(var(--ph)*var(--ts,.9))!important;border-radius:6px!important}
@@ -817,6 +803,13 @@ html[data-nivel="4"] body .card.back:after{content:none!important;display:none!i
 body.nivel-cerrado .felt .felt-lock{display:block}
 #beginGame.bloqueado{opacity:.55;filter:grayscale(.7)}
 #beginGame.bloqueado::after{display:none!important}
+/* V1.03.108 — SOLO PC Y TABLETAS: flechas para cambiar de nivel a cada lado de las cartas del jugador (mismo estilo que los botones del pie) */
+.niv-flecha{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;place-items:center;padding:0;border-radius:8px;border:1px solid #c9a45c;background:#171b17;color:#f0d9a9;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.niv-flecha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.niv-flecha:hover:not(:disabled){filter:brightness(1.3);background:#232a23}
+.niv-flecha:focus-visible{outline:2px solid #f0d9a9;outline-offset:2px}
+.niv-flecha:disabled{opacity:.35;cursor:default}
+body:not(.ui-celular):not(.en-juego) .niv-flecha{display:grid}
 /* V1.03.106 — SOLO TELÉFONO: el As ganado en el nivel (1, 2 o 3 cartas según las veces ganado) forma parte del tapete, centrado, al 20 % y por detrás de todo */
 #asMesa{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;overflow:hidden}
 #asMesa .as-m{position:absolute;transform-origin:0 100%}
@@ -1184,9 +1177,9 @@ html body .card.foto>*{visibility:hidden!important}
 
 <div class="layout"><div class="ver-flot" id="verFlot" hidden role="status"></div><div class="top"><div class="scores"><div class="score"><label id="playerScoreLabel">TÚ</label><div class="score-line"><span class="pc-i cl"><em>PUNTOS</em><strong id="score0">00</strong></span><span class="pc-i cl" id="cardsBox0"><em>CARTAS</em><strong id="cards0">00</strong></span></div><div class="wins-line"><span>PARTIDAS GANADAS</span><strong id="wins0">0</strong></div></div><div class="score"><label>DON BARAJÓN</label><div class="score-line"><span class="pc-i cl"><em>PUNTOS</em><strong id="score1">00</strong></span><span class="pc-i cl" id="cardsBox1"><em>CARTAS</em><strong id="cards1">00</strong></span></div><div class="wins-line"><span>PARTIDAS GANADAS</span><strong id="wins1">0</strong></div></div></div><div class="credit-neon" aria-hidden="true"></div><div class="settings-stack"><div class="match-elapsed" aria-live="off"><span>TIEMPO DE PARTIDA</span><strong id="matchElapsed">00:00</strong></div></div></div>
 <main class="board">
-<section class="rowhand opponent"><div class="avatar"><div class="face">😎</div><b>DON BARAJÓN</b><button id="donLevelBadge" class="don-level-badge" type="button" title="Cambiar nivel de Don Barajón">NIVEL 1 · NORMAL</button><div id="quickLevelPanel" class="quick-level-panel hidden"><input id="quickAiLevel" type="range" min="1" max="4" step="1" value="1" aria-label="Cambiar nivel rápidamente"><small id="quickLevelText">1 · NORMAL</small></div><button class="voice-btn" id="voiceToggle" type="button">🔊 CONOCERLO</button></div><div id="hand1" class="hand"></div><div class="pile" id="pile1" aria-label="Cartas levantadas de Don Barajón"></div></section>
+<section class="rowhand opponent"><div id="hand1" class="hand"></div><div class="pile" id="pile1" aria-label="Cartas levantadas de Don Barajón"></div></section>
 <section class="felt"><div id="asMesa" aria-hidden="true"></div><div class="meta" id="meta"><span id="round">PARTIDA NUEVA</span><span id="turn">ESPERANDO</span><div class="meta-msg" id="metaMsg" aria-live="polite"><div class="meta-msg-in" id="metaMsgIn"></div></div></div><label>MESA DE JUEGO</label><span class="stars-meter" id="starsMeter" role="img" aria-label="Estrellas del nivel"></span><div id="table" class="table"></div><div class="felt-lock" id="feltLock" aria-hidden="true">🔒</div><div class="lm" id="lm" aria-hidden="true"><i class="lm-c"></i><i class="lm-c"></i><i class="lm-c"></i><i class="lm-c"></i></div></section>
-<section class="rowhand player"><div id="hand0" class="hand"></div><div class="pile" id="pile0" aria-label="Tus cartas levantadas"></div></section>
+<section class="rowhand player"><button class="niv-flecha" id="nivPrev" type="button" aria-label="Nivel anterior" title="Nivel anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="hand0" class="hand"></div><button class="niv-flecha" id="nivNext" type="button" aria-label="Nivel siguiente" title="Nivel siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pile" id="pile0" aria-label="Tus cartas levantadas"></div></section>
 <div class="footer">
  <span id="notice" class="game-message" aria-live="polite">Tus cartas están repartidas. Puedes comenzar cuando quieras.</span>
  <div class="footer-actions">
@@ -1351,7 +1344,7 @@ html body .card.foto>*{visibility:hidden!important}
 })();
 </script>
 <script>
-/* V1.03.68: reversos navideños por nivel (verde y dorado de base + rojo, crema y nieve). Sigue el nivel que muestra #donLevelBadge. */
+/* V1.03.68: reversos navideños por nivel (verde y dorado de base + rojo, crema y nieve). Sigue el nivel de la marca data-nivel de la página. */
 (function(){
  var W="xmlns='http://www.w3.org/2000/svg'";
  function u(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s).replace(/'/g,'%27')+'")'}
@@ -1391,9 +1384,9 @@ html body .card.foto>*{visibility:hidden!important}
   +L+'="3"]'+P+L+'="3"]'+Q+'{background:'+B3+'!important}'
   +'@media (max-width:600px) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (pointer:fine){'+L+']'+P+L+']'+Q+'{background:none!important}}';
  var el=document.createElement('style');el.id='xmasBacks';el.textContent=css;document.head.appendChild(el);
- function sync(){var b=document.getElementById('donLevelBadge'),m=b&&/(\d)/.exec(b.textContent||''),n=m?Number(m[1]):1;if(n>3)n=3;if(n<1)n=1;if(document.body.dataset.xmasLvl!==String(n))document.body.dataset.xmasLvl=String(n)}
+ function sync(){var n=Number(document.documentElement.getAttribute('data-nivel'))||1;if(n>3)n=3;if(n<1)n=1;if(document.body.dataset.xmasLvl!==String(n))document.body.dataset.xmasLvl=String(n)}
  sync();
- var b=document.getElementById('donLevelBadge');if(b&&window.MutationObserver)new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true});
+ if(window.MutationObserver)new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-nivel']}); // V1.03.108: el tema sigue el nivel de la marca de la página (ya no hay insignia de Don)
  setInterval(sync,1500);
 })();
 </script>
@@ -1405,7 +1398,7 @@ const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V
 var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.107'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.108'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1807,10 +1800,9 @@ function donSpeak(text,opts){
 }
 function clearDonSpeechQueue(){stopDonClip();donSpeechToken++;donSpeechQueue=[];donSpeechActive=false;donSpokenRecent=[];donShownRecent=[];if('speechSynthesis' in window)window.speechSynthesis.cancel();}
 function syncDonVoiceControls(){
- const setting=$('#donVoiceSetting'),button=$('#voiceToggle');
+ const setting=$('#donVoiceSetting');
  if(setting)setTwoSwitch(setting,donVoiceEnabled); // derecha = activada (verde)
  {const sv=document.getElementById('soloVoz');if(sv){sv.classList.toggle('off',!donVoiceEnabled);sv.setAttribute('aria-pressed',String(donVoiceEnabled))}}
- if(button){button.classList.toggle('active',donVoiceEnabled);button.textContent=donVoiceEnabled?'🔊 VOZ ACTIVADA':'🔇 VOZ APAGADA';}
 }
 function setDonVoiceEnabled(enabled,announce=true){
  if(!('speechSynthesis' in window)&&!DON_AUDIO_IDS.size){toast('Este navegador no ofrece síntesis de voz. Prueba con Chrome actualizado.',4500,true);return}
@@ -1821,7 +1813,6 @@ function setDonVoiceEnabled(enabled,announce=true){
  else clearDonSpeechQueue();
 }
 function toggleDonVoice(){setDonVoiceEnabled(!donVoiceEnabled,true)}
-$('#voiceToggle').addEventListener('click',toggleDonVoice);
 $('#soloVoz').addEventListener('click',toggleDonVoice);
 $('#donVoiceSetting').addEventListener('click',()=>{setDonVoiceEnabled(!donVoiceEnabled,true)});
 setTwoSwitch($('#donPersonalitySetting'),donPersonality);
@@ -1898,7 +1889,7 @@ function renderStarsMeter(){try{const el=document.getElementById('starsMeter');i
  const lv=Math.max(1,Math.min(3,Number((S.started&&S.aiLevel)||document.getElementById('aiLevel').value||1)));const rr=leerRachas()[lv],M=metaEstrellas(rr.p),r=Math.max(0,Math.min(M,rr.r|0));const k=lv+'-'+r+'-'+M;if(el.dataset.k===k)return;el.dataset.k=k;el.dataset.m=String(M);el.innerHTML='★'.repeat(r)+'<span class="off">'+'★'.repeat(M-r)+'</span>';const tx=`${r} de ${M} estrellas en ${NIVEL_NOMBRE[lv]}`;el.setAttribute('aria-label',tx);el.title=tx}catch(e){}}
 // V1.03.50: botón AMIGOS (destino). Solo lo ve el supervisor por ahora y se bloquea durante una partida
 function syncModeBtn(){const b=document.getElementById('modeBtn');if(!b)return;b.hidden=false;b.disabled=!!S.started} // V1.03.51: el botón AMIGOS lo ve todo el mundo (antes solo el supervisor)
-function syncMainBtn(){renderStarsMeter();try{renderAsMesa()}catch(e){}syncModeBtn();const b=document.getElementById('beginGame');if(!b)return;const v=document.getElementById('victory'),jugando=!!S.started&&(!v||v.classList.contains('hidden'));let cerrado=false;try{cerrado=!jugando&&nivelCerradoVista(Number(document.getElementById('aiLevel').value)||1)}catch(e){}const txt=jugando?'TERMINAR PARTIDA':(cerrado?'🔒 BLOQUEADO':'COMENZAR');if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('is-end',jugando);b.classList.toggle('bloqueado',cerrado);document.body.classList.toggle('nivel-cerrado',cerrado)} /* V1.03.99: nivel cerrado = solo se mira */
+function syncMainBtn(){renderStarsMeter();try{renderAsMesa()}catch(e){}try{colocarFlechas()}catch(e){}syncModeBtn();const b=document.getElementById('beginGame');if(!b)return;const v=document.getElementById('victory'),jugando=!!S.started&&(!v||v.classList.contains('hidden'));let cerrado=false;try{cerrado=!jugando&&nivelCerradoVista(Number(document.getElementById('aiLevel').value)||1)}catch(e){}const txt=jugando?'TERMINAR PARTIDA':(cerrado?'🔒 BLOQUEADO':'COMENZAR');if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('is-end',jugando);b.classList.toggle('bloqueado',cerrado);document.body.classList.toggle('nivel-cerrado',cerrado)} /* V1.03.99: nivel cerrado = solo se mira */
 function render(){ syncMainBtn(); $('#score0').textContent=pad2(S.score[0]);$('#score1').textContent=pad2(S.score[1]);$('#cards0').textContent=pad2(S.captured[0].length);$('#cards1').textContent=pad2(S.captured[1].length);
  [0,1].forEach(p=>{const pile=$('#pile'+p);if(pile){pile.innerHTML=`<span class="capture-card" aria-label="Cartas capturadas"><b>${S.captured[p].length}</b></span>`;}});$('#round').textContent=`CICLO ${S.cycleNo} · SECCIÓN ${S.section} DE 4`;$('#turn').textContent=S.turn===0?'TU TURNO':'DON BARAJÓN PIENSA';$('#hand0').innerHTML=S.hands[0].map(c=>card(c)).join('');$('#hand1').innerHTML=S.hands[1].map(()=>card(null,true)).join('');$('#table').innerHTML=S.table.map(c=>card(c)).join('');$('#hand0').querySelectorAll('[data-id]').forEach(x=>x.onclick=()=>play(0,x.dataset.id));const rondaAvailable=!!S.rounda[0]&&!S.rondaClaimed[0]&&S.hands[0].length===5&&S.turn===0&&!rule38At38(0);$('#claimRonda').disabled=!rondaAvailable;$('#claimRonda').classList.toggle('ronda-alert',rondaAvailable);$('#endGame').disabled=!S.started;}
 function combos(a,k,start=0,cur=[],out=[]){if(cur.length===k){out.push([...cur]);return out}for(let i=start;i<=a.length-(k-cur.length);i++){cur.push(a[i]);combos(a,k,i+1,cur,out);cur.pop()}return out}
@@ -1940,7 +1931,7 @@ function lockSetup(locked){
  document.body.classList.toggle('en-juego',!!locked);setTimeout(()=>{try{refit()}catch(e){}},60); // V1.03.72: sin botón de configuración durante la partida
  setup.classList.toggle('locked',locked);
  $('#firstToggle').disabled=locked;
- $('#aiLevel').disabled=locked;$('#quickAiLevel').disabled=locked;
+ $('#aiLevel').disabled=locked;
  $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
  $('#settingsLockNotice').textContent='Durante la partida solo puedes cambiar las opciones resaltadas en verde: tratamiento, voz, personalidad de Don y sonido de las cartas. Las demás se desbloquean al terminar la partida.';
  $('#settingsLockNotice').hidden=true; // V1.03.25: el aviso se unifica con el subtítulo (un solo mensaje)
@@ -2020,7 +2011,7 @@ function prepareReadyHand(){
  for(let i=0;i<5;i++){hands[first].push(deck.shift());hands[dealer].push(deck.shift());}
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first};
- $('#round').textContent='PARTIDA NUEVA';
+ $('#round').textContent='PARTIDA NUEVA';try{rotuloEspera()}catch(e){}
  $('#notice').textContent='Cartas repartidas';
  $('#claimRonda').disabled=!(first===0&&S.rounda[0]);
  $('#endGame').disabled=true;
@@ -2035,7 +2026,7 @@ function prepareReadyHand(){
 // V1.02 (alternativa C): antes de COMENZAR no se reparte; ambas manos se muestran boca abajo.
 function showPendingDeal(){
  render();
- $('#round').textContent='PARTIDA NUEVA';$('#turn').textContent='ESPERANDO';
+ $('#round').textContent='PARTIDA NUEVA';$('#turn').textContent='ESPERANDO';try{rotuloEspera()}catch(e){}
  $('#hand0').innerHTML=Array.from({length:5},()=>card(null,true)).join('');
  $('#hand1').innerHTML=Array.from({length:5},()=>card(null,true)).join('');
 }
@@ -2050,7 +2041,7 @@ function prepareNewGame(){preferredAiLevel=Math.max(1,Math.min(preferredAiLevel,
  resetAuditHistory();
  $('#auditLog').classList.add('hidden');
  $('#victory').classList.add('hidden');$('#choices').classList.add('hidden');$('#table').innerHTML='';$('#hand0').innerHTML='';$('#hand1').innerHTML='';
- $('#score0').textContent='00';$('#score1').textContent='00';$('#cards0').textContent='00';$('#cards1').textContent='00';$('#round').textContent='PARTIDA NUEVA';$('#turn').textContent='ESPERANDO';
+ $('#score0').textContent='00';$('#score1').textContent='00';$('#cards0').textContent='00';$('#cards1').textContent='00';$('#round').textContent='PARTIDA NUEVA';$('#turn').textContent='ESPERANDO';try{rotuloEspera()}catch(e){}
  $('#notice').textContent='Nueva partida preparada. Revisa la configuración o comienza cuando quieras.';
  // V1.03.17: alternancia: quien comenzó la partida anterior (ganada) no comienza esta; la primera vez comienza el jugador.
  let nextFirst=0,alternated=false;try{const lf=localStorage.getItem(LAST_FIRST_KEY);if(lf==='0'||lf==='1'){nextFirst=1-Number(lf);alternated=true}}catch(e){}
@@ -2063,7 +2054,7 @@ function prepareNewGame(){preferredAiLevel=Math.max(1,Math.min(preferredAiLevel,
  showPendingDeal(); // V1.02: el reparto ocurre al pulsar COMENZAR
 }
 function updateLevelLabel(){const v=Number($('#aiLevel').value);document.documentElement.setAttribute('data-nivel',String(v)); // V1.03.39: color del reverso según el nivel
- const names={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'};const cand=nivelCerradoVista(v)?'🔒 ':'';$('#levelValue').textContent=`${cand}${v} · ${names[v]}`;const badge=$('#donLevelBadge');if(badge)badge.textContent=`${cand}NIVEL ${v} · ${names[v]}`;document.querySelectorAll('.level-marks span').forEach((el,i)=>el.classList.toggle('active',i===v-1));const quick=$('#quickAiLevel');if(quick)quick.value=String(v);const quickText=$('#quickLevelText');if(quickText)quickText.textContent=`${cand}${v} · ${names[v]}`;try{renderLevelLocks()}catch(e){}try{renderAsMesa()}catch(e){}}
+ const names={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'};const cand=nivelCerradoVista(v)?'🔒 ':'';$('#levelValue').textContent=`${cand}${v} · ${names[v]}`;document.querySelectorAll('.level-marks span').forEach((el,i)=>el.classList.toggle('active',i===v-1));try{renderLevelLocks()}catch(e){}try{renderAsMesa()}catch(e){}try{rotuloEspera();colocarFlechas()}catch(e){}}
 function activateGame(){
  if(S.started)return;
  syncDonVoiceControls();
@@ -2833,7 +2824,7 @@ const metaEstrellas=p=>p>=2?5:(p===1?4:3),ESTR_PALABRA={3:'Tres',4:'Cuatro',5:'C
 // que faltan: esos se ganan solo con sus estrellas. Con la clave de dueño, todos los niveles están abiertos. Leyenda no da estrellas.
 function maxOpenLevel(){let own=false;try{own=ownerUnlocked}catch(e){}if(own)return 4;let x;try{x=leerRachas()}catch(e){return 1}const h=[3,2,1].find(l=>x[l]&&x[l].p>0)||0;return h+1}
 // V1.03.99 (SOLO TELÉFONO): los niveles cerrados se pueden mirar (con candado) pero no jugar.
-function nivelCerradoVista(v){try{return esFonoMsg()&&Number(v)>maxOpenLevel()}catch(e){return false}}
+function nivelCerradoVista(v){try{return Number(v)>maxOpenLevel()}catch(e){return false}} // V1.03.108: celular, PC y tabletas pueden mirar los niveles cerrados (no jugarlos)
 function avisoNivel(t){try{if(donVoiceEnabled){clearDonSpeechQueue();donSpeak(t,{exact:true});return} /* V1.03.100: Don lo lee (voz grabada) y el texto sale como subtítulo; cada aviso corta al anterior */if(typeof isPhoneUI==='function'&&isPhoneUI()&&typeof metaMessage==='function'){metaMessage(t,true);return}}catch(e){}toast(t,6500)} // sin voz: el aviso pasa al frente y reemplaza al anterior
 function msgNivelBloqueado(v){const mx=maxOpenLevel(),sig=mx+1;
  if(v===sig)return `Gana el As de ${PREMIO_NOMBRE[mx]} en ${NIVEL_NOMBRE[mx]} para desbloquear el nivel ${NIVEL_NOMBRE[v]} y poder jugar en él.`;
@@ -2982,6 +2973,49 @@ function abrirGalardones(){const s=document.getElementById('settings');s.classLi
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ceremonia').classList.contains('hidden'))cerrarCeremonia()});
 })();
 // Medalla pequeña junto al nombre: el mejor as ganado
+// ===== V1.03.108 (SOLO PC Y TABLETAS): flechas de nivel, aviso de COMENZAR y rótulo de espera =====
+function actualizarUI(){try{document.body.classList.toggle('ui-celular',esFonoMsg())}catch(e){}}
+actualizarUI();window.addEventListener('resize',actualizarUI);window.addEventListener('orientationchange',actualizarUI);
+function rotuloEspera(){try{ // mientras se espera la partida, el rótulo de la mesa dice el nivel y qué hacer
+ if(S.started||esFonoMsg())return;
+ const v=Number($('#aiLevel').value)||1,N={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'};
+ $('#round').textContent=(nivelCerradoVista(v)?'🔒 ':'')+'NIVEL '+v+' · '+N[v];
+ $('#turn').textContent='PULSA COMENZAR PARA EMPEZAR';
+}catch(e){}}
+function colocarFlechas(){try{
+ const a=$('#nivPrev'),b=$('#nivNext'),h=$('#hand0'),row=h&&h.closest('.rowhand');if(!a||!b||!row)return;
+ const v=Number($('#aiLevel').value)||1;a.disabled=v<=1;b.disabled=v>=4;
+ if(esFonoMsg()||S.started)return;
+ const r=row.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!hr.width)return;
+ a.style.left=Math.round(hr.left-r.left-a.offsetWidth-12)+'px';b.style.left=Math.round(hr.right-r.left+12)+'px';
+}catch(e){}}
+function cambiarNivelFlecha(dir){
+ if(S.started||esFonoMsg())return;
+ const sl=$('#aiLevel'),cur=Number(sl.value)||1,sig=cur+dir;
+ if(sig<1||sig>4){if(window.mostrarNivelGrande)mostrarNivelGrande(cur,'edge');return}
+ sl.value=String(sig);sl.oninput();try{renderStarsMeter()}catch(e){}
+ if(window.mostrarNivelGrande)mostrarNivelGrande(sig,dir<0?'from-left':'from-right');
+}
+function avisoComenzar(){try{
+ if(S.started||esFonoMsg())return;
+ const b=$('#beginGame');if(!b)return;
+ if(b.classList.contains('bloqueado')){avisoNivel(msgNivelBloqueado(Number($('#aiLevel').value)||1));return}
+ b.classList.remove('blink-8s');void b.offsetWidth;b.classList.add('blink-8s'); // el botón late unos segundos
+ try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){b.scrollIntoView()}
+ const t='Pulsa COMENZAR para empezar la partida.';
+ if(donVoiceEnabled){clearDonSpeechQueue();donSpeak(t,{exact:true})}else toast(t,3500);
+}catch(e){}}
+$('#nivPrev').onclick=()=>cambiarNivelFlecha(-1);$('#nivNext').onclick=()=>cambiarNivelFlecha(1);
+$('#hand0').addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.card'))avisoComenzar()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ if(esFonoMsg()||S.started||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ const t=e.target;if(t&&t.tagName&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return; // el control de nivel y los campos usan sus propias flechas
+ const cerrado=id=>{const el=document.getElementById(id);return !el||el.classList.contains('hidden')};
+ if(!['victory','settings','choices','gamePanel','ceremonia','help','sharePanel','rondaPanel'].every(cerrado))return;
+ e.preventDefault();cambiarNivelFlecha(e.key==='ArrowLeft'?-1:1);
+});
+window.addEventListener('resize',()=>{try{colocarFlechas()}catch(e){}});
 // V1.03.106/107 (SOLO TELÉFONO; con la partida en curso no se ve): el As ganado en el nivel que se está viendo se dibuja en el tapete, centrado y muy suave. 1 carta si se ganó 1 vez, 2 si 2, 3 si 3 o más (unidas por la esquina inferior izquierda).
 function renderAsMesa(){try{
  const el=document.getElementById('asMesa');if(!el)return;
@@ -3261,9 +3295,7 @@ $('#levelUp').onclick=()=>{const sl=$('#aiLevel');sl.value=String(Number($('#lev
 // V1.02: CANCELAR cierra el diálogo de captura sin jugar; la carta sigue en la mano y el turno no cambia.
 $('#cancelChoice').onclick=()=>{$('#choices').classList.add('hidden');if(S.started&&S.turn===0&&!S.busy)say('Captura cancelada. Puedes elegir otra carta o volver a seleccionar la misma.');};
 $('#firstToggle').onclick=()=>{if(S.started)return;const next=Number($('#firstToggle').dataset.player||0)===0?1:0;$('#firstToggle').dataset.player=String(next);setTwoSwitch($('#firstToggle'),next===1);showPendingDeal();lockSetup(false);}; // V1.02: cambiar quién comienza no reparte
-$('#aiLevel').oninput=()=>{{const want=Number($('#aiLevel').value),mx=maxOpenLevel();if(want>mx&&esFonoMsg()){updateLevelLabel();syncMainBtn();avisoNivel(msgNivelBloqueado(want));return} /* V1.03.99: en teléfono un nivel cerrado se puede mirar (no se guarda ni se juega) */if(want>mx){$('#aiLevel').value=String(mx);const q=$('#quickAiLevel');if(q)q.value=String(mx);toast(lockedLevelMsg(mx+1),6500)}}preferredAiLevel=Number($('#aiLevel').value);try{localStorage.setItem(DON_LEVEL_KEY,String(preferredAiLevel))}catch(e){}updateLevelLabel();S.aiLevel=preferredAiLevel;syncMainBtn();};
-$('#donLevelBadge').onclick=()=>{if(S.started)return;$('#quickLevelPanel').classList.toggle('hidden');};
-$('#quickAiLevel').oninput=()=>{$('#aiLevel').value=$('#quickAiLevel').value;$('#aiLevel').dispatchEvent(new Event('input'));};
+$('#aiLevel').oninput=()=>{{const want=Number($('#aiLevel').value),mx=maxOpenLevel();if(want>mx){updateLevelLabel();syncMainBtn();avisoNivel(msgNivelBloqueado(want));return} /* V1.03.99/108: un nivel cerrado se puede mirar (no se guarda ni se juega) */if(want>mx){$('#aiLevel').value=String(mx);toast(lockedLevelMsg(mx+1),6500)}}preferredAiLevel=Number($('#aiLevel').value);try{localStorage.setItem(DON_LEVEL_KEY,String(preferredAiLevel))}catch(e){}updateLevelLabel();S.aiLevel=preferredAiLevel;syncMainBtn();};
 $('#playerName').oninput=()=>{renderMatchWins();updateOwnerAccess()};
 $('#playerName').onchange=()=>{try{localStorage.setItem(PLAYER_NAME_KEY,rawPlayerName())}catch(e){}renderMatchWins();updateOwnerAccess();};
 $('#playerGender').onclick=()=>{setGender($('#playerGender').dataset.value==='female'?'male':'female');try{localStorage.setItem(PLAYER_GENDER_KEY,$('#playerGender').dataset.value)}catch(e){}};
@@ -3378,6 +3410,7 @@ centerScores();
   let hideT=null,x0=null,y0=null,t0=0;
   const esperando=()=>{try{if(S.started)return false}catch(e){return false}const oculto=id=>{const el=document.getElementById(id);return !el||el.classList.contains('hidden')};return['victory','settings','choices','gamePanel','ceremonia','help','sharePanel','rondaPanel'].every(oculto)};
   const mostrar=(v,cls)=>{box.querySelector('.ls-name').textContent=(nivelCerradoVista(v)?'🔒 ':'')+v+' · '+NAMES[v];box.querySelectorAll('.ls-dots i').forEach((d,i)=>d.classList.toggle('on',i===v-1));box.classList.remove('from-left','from-right','edge');void box.offsetWidth;box.classList.add('show',cls);clearTimeout(hideT);hideT=setTimeout(()=>box.classList.remove('show'),1400)};
+  window.mostrarNivelGrande=mostrar; // V1.03.108: también lo usan las flechas de PC y tabletas
   const paso=dir=>{const sl=document.getElementById('aiLevel');if(!sl)return;const cur=Number(sl.value)||1,sig=cur+dir;if(sig<1||sig>4){mostrar(cur,'edge');return}sl.value=String(sig);sl.oninput();try{renderStarsMeter()}catch(e){}const got=Number(sl.value)||cur;mostrar(got,got===sig?(dir<0?'from-left':'from-right'):'edge')}; // V1.03.84: un nivel cerrado tiembla
   felt.addEventListener('touchstart',e=>{if(!esperando()||e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   felt.addEventListener('touchend',e=>{if(x0===null)return;const tt=e.changedTouches[0],dx=tt.clientX-x0,dy=tt.clientY-y0;x0=null;if(!esperando()||Date.now()-t0>900)return;if(Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.3)paso(dx>0?-1:1)},{passive:true});
