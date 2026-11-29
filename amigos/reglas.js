@@ -32,7 +32,7 @@
   // El conteo empieza de cero en cada partida (E.justa = {rep, r, c}).
   // V2.44 (Solo V1.03.124): también se comparan las dos manos entre sí: tras 4 cartas del mismo valor que el rival, no otras 4
   // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
-  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16, JUSTA_M4_PROB = 0.65, JUSTA_RONDA_PROB = 0.21; // V2.48: una ronda permitida solo se acepta el 21 % de las veces (≈ 1 cada 66 repartidas)
+  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16, JUSTA_M4_PROB = 0.65, JUSTA_RONDA_PROB = 0.21, JUSTA_RONDA_ESPERA_PROB = 0.02; // V2.49: durante la espera de 20 repartidas, una ronda aún puede salir con probabilidad mínima (2 %) // V2.48: una ronda permitida solo se acepta el 21 % de las veces (≈ 1 cada 66 repartidas)
   // V2.47: aunque esté permitida, una mano con 4 iguales al rival solo se acepta el 65 % de las veces (≈ 1 cada 100 repartidas en una partida de 4 barajas)
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
   // V2.45/2.46 (Solo V1.03.125/126) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 100; si sale 100, la baraja se
@@ -46,7 +46,7 @@
         const manos = [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)];
         for (const h of manos) {
           const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m));
-          if (mx === 3) { if (!libre && ((r != null && idx - r < JUSTA_RONDA) || (rnd || azarSeguro)() >= JUSTA_RONDA_PROB)) { ok = false; break; } r = idx; }
+          if (mx === 3) { if (!libre && (r != null && idx - r < JUSTA_RONDA ? (rnd || azarSeguro)() >= JUSTA_RONDA_ESPERA_PROB : (rnd || azarSeguro)() >= JUSTA_RONDA_PROB)) { ok = false; break; } r = idx; }
           if (mx === 4) { if (!libre && c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
         }
         if (!ok) break;

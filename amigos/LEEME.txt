@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.48
+CUARENTA · AMIGOS — V2.49
+
+Ronda durante la espera (V2.49 / Solo V1.03.129): aunque acabe de salir una ronda, dentro de las 20 repartidas de espera otra ronda todavía puede salir con una probabilidad mínima (2 %). Pasada la espera, sigue la regla normal.
 
 Ronda ≈ 1 cada 66 repartidas (V2.48 / Solo V1.03.128): además de la espera de 20 repartidas, una ronda permitida solo se acepta el 21 % de las veces.
 
