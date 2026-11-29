@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.115</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.116</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -784,7 +784,7 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 @keyframes masAbajoLate{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){#masAbajo.on{animation:none}}
 /* V1.03.115 — mano «desliza» sobre la mesa (solo teléfono, antes de comenzar): indica que deslizar el dedo cambia el nivel */
-.felt .swipe-mano{position:absolute;left:50%;bottom:9%;z-index:7;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.felt .swipe-mano{position:absolute;left:50%;bottom:15%;z-index:7;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .felt.swipe-pre .swipe-mano{opacity:.85;visibility:visible;transition:opacity .35s ease}
 .felt .swipe-mano svg{width:54px;height:54px;overflow:visible;filter:drop-shadow(0 2px 4px #000c)}
 .felt .swipe-mano .sm-mano{animation:smVaiven 2.2s ease-in-out infinite}
@@ -1125,6 +1125,15 @@ html body .card.foto>*{visibility:hidden!important}
 .felt{touch-action:pan-y}
 .level-swipe{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;transition:opacity .25s}
 .level-swipe.show{opacity:1}
+.level-swipe .ls-premio[hidden]{display:none}
+.level-swipe .ls-premio{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:14px;background:#0008;max-width:92%}
+.level-swipe .lp-m{display:flex;gap:4px;flex:none}
+.level-swipe .lp-m b{width:10px;height:14px;border-radius:2px;border:1px solid #e4c58e88;background:transparent}
+.level-swipe .lp-m b.on.bronce{background:linear-gradient(135deg,#7a4220,#f6c597 45%,#c9783a);border-color:#f0b27a}
+.level-swipe .lp-m b.on.plata{background:linear-gradient(135deg,#6f7a88,#fff 45%,#b8c2ce);border-color:#fff}
+.level-swipe .lp-m b.on.oro{background:linear-gradient(135deg,#8f600c,#fff2b8 45%,#e0b13a);border-color:#ffe27a}
+.level-swipe .lp-t{font:700 12px/1.3 "DM Sans",sans-serif;color:#f0d9a9;text-shadow:0 1px 4px #000}
+
 .level-swipe .ls-name{font:800 clamp(34px,7vw,64px)/1 "Barlow Condensed",sans-serif;letter-spacing:5px;color:#f0d9a9;text-shadow:0 4px 16px #000,0 0 22px #d3a45e99}
 .level-swipe .ls-sub{font:700 10px "DM Sans",sans-serif;letter-spacing:3px;color:#d9cba8}
 .level-swipe .ls-dots{display:flex;gap:8px;margin-top:4px}
@@ -1443,7 +1452,7 @@ const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V
 var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.115'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.116'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3079,7 +3088,8 @@ window.addEventListener('resize',()=>{try{colocarFlechas()}catch(e){}});
 function renderAsMesa(){try{
  const el=document.getElementById('asMesa');if(!el)return;
  let k='',n=0;
- if(esFonoMsg()&&!S.started){const v=Number(document.getElementById('aiLevel').value)||1;if(v>=1&&v<=3&&!nivelCerradoVista(v)){const x=leerRachas()[v];if(x&&x.p>0){n=Math.min(3,x.p);k=DB_METAL[n-1]}}}
+ if(false&&esFonoMsg()&&!S.started){const v=Number(document.getElementById('aiLevel').value)||1; // V1.03.116: el as del tapete se quitó; el avance se cuenta en el letrero del nivel
+ if(v>=1&&v<=3&&!nivelCerradoVista(v)){const x=leerRachas()[v];if(x&&x.p>0){n=Math.min(3,x.p);k=DB_METAL[n-1]}}}
  if(!k){if(el.dataset.k){el.dataset.k='';el.innerHTML='';el.classList.remove('on')}return}
  const ref=document.querySelector('#hand0 .card'),w=ref?Math.round(ref.getBoundingClientRect().width):64;
  const key=k+'|'+n+'|'+w;if(el.dataset.k===key)return;el.dataset.k=key;
@@ -3482,13 +3492,23 @@ centerScores();
  const marc=document.querySelector('.scores');let tm=null;const quitarM=()=>{clearTimeout(tm);tm=null;ver.hidden=true};
  marc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;quitarM();tm=setTimeout(()=>{ver.hidden=false;try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}},1000)});
  ['pointerup','pointercancel','pointerleave'].forEach(n=>marc.addEventListener(n,quitarM));}
+
+// V1.03.116: línea del letrero de nivel con el avance de premios de ese nivel
+function textoPremioNivel(v){
+ const x=leerRachas()[v]||{p:0},p=x.p|0,ley=v===4,art=ley?'la carta':'el',n=Math.min(3,p);
+ if(nivelCerradoVista(v))return null; // nivel cerrado: ya lo explica el aviso de arriba
+ if(p<=0)return{t:`Gana 3 estrellas para ${art} ${nombrePremio(v,0)}`,n};
+ if(p===1)return{t:ley?`Ya tienes la carta Don Barajón de Bronce · Vas por la de Plata`:`Ya tienes el As de Bronce · ${NIVEL_NOMBRE[v+1]} está abierto`,n};
+ if(p===2)return{t:ley?`Ya tienes la carta Don Barajón de Plata · Vas por la de Oro`:`Ya tienes el As de Plata · Vas por el de Oro`,n};
+ return{t:ley?'¡Ya tienes las tres cartas de Don Barajón!':'¡Ya tienes los tres ases de este nivel!',n};
+}
 // V1.03.81 — deslizar el dedo sobre el tapete cambia el nivel de Don Barajón mientras se espera una partida (derecha = nivel anterior, izquierda = siguiente)
 {const felt=document.querySelector('.felt');
  if(felt){const NAMES={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'},box=document.createElement('div');box.className='level-swipe';
-  box.innerHTML='<div class="ls-sub">NIVEL DE DON BARAJÓN</div><div class="ls-name"></div><div class="ls-dots"><i></i><i></i><i></i><i></i></div>';felt.appendChild(box);
+  box.innerHTML='<div class="ls-sub">NIVEL DE DON BARAJÓN</div><div class="ls-name"></div><div class="ls-dots"><i></i><i></i><i></i><i></i></div><div class="ls-premio"><span class="lp-m"><b class="bronce"></b><b class="plata"></b><b class="oro"></b></span><span class="lp-t"></span></div>';felt.appendChild(box);
   let hideT=null,x0=null,y0=null,t0=0;
   const esperando=()=>{try{if(S.started)return false}catch(e){return false}const oculto=id=>{const el=document.getElementById(id);return !el||el.classList.contains('hidden')};return['victory','settings','choices','gamePanel','ceremonia','help','sharePanel','rondaPanel'].every(oculto)};
-  const mostrar=(v,cls)=>{box.querySelector('.ls-name').textContent=(nivelCerradoVista(v)?'🔒 ':'')+v+' · '+NAMES[v];box.querySelectorAll('.ls-dots i').forEach((d,i)=>d.classList.toggle('on',i===v-1));box.classList.remove('from-left','from-right','edge');void box.offsetWidth;box.classList.add('show',cls);clearTimeout(hideT);hideT=setTimeout(()=>box.classList.remove('show'),3200)}; // V1.03.115: antes 1,4 s; ahora da tiempo de leerlo
+  const mostrar=(v,cls)=>{box.querySelector('.ls-name').textContent=(nivelCerradoVista(v)?'🔒 ':'')+v+' · '+NAMES[v];box.querySelectorAll('.ls-dots i').forEach((d,i)=>d.classList.toggle('on',i===v-1));try{const r=textoPremioNivel(v),lp=box.querySelector('.ls-premio');lp.hidden=!r;if(r){box.querySelector('.lp-t').textContent=r.t;box.querySelectorAll('.lp-m b').forEach((b,i)=>b.classList.toggle('on',i<r.n))}}catch(e){}box.classList.remove('from-left','from-right','edge');void box.offsetWidth;box.classList.add('show',cls);clearTimeout(hideT);hideT=setTimeout(()=>box.classList.remove('show'),3200)}; // V1.03.115: antes 1,4 s; ahora da tiempo de leerlo
   window.mostrarNivelGrande=mostrar; // V1.03.108: también lo usan las flechas de PC y tabletas
   const paso=dir=>{const sl=document.getElementById('aiLevel');if(!sl)return;const cur=Number(sl.value)||1,sig=cur+dir;if(sig<1||sig>4){mostrar(cur,'edge');return}sl.value=String(sig);sl.oninput();try{renderStarsMeter()}catch(e){}const got=Number(sl.value)||cur;mostrar(got,got===sig?(dir<0?'from-left':'from-right'):'edge')}; // V1.03.84: un nivel cerrado tiembla
   felt.addEventListener('touchstart',e=>{if(!esperando()||e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
