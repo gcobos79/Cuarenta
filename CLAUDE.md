@@ -20,3 +20,4 @@
 - **Comentarios de jugadores:** tabla `comentarios` (se escribe solo con `comentario_enviar`; el administrador lee con
   `comentarios_listar`, en HISTÓRICOS → COMENTARIOS). Invitación como mensaje del día tras 10 días de uso, luego cada
   30 días (60 si comentó). Botón fijo en Preferencias.
+- **Invitación a compartir:** mensaje del día tras 5 días de uso, cada 21 días (60 si pulsó COMPARTIR); abre `openShare()`.
