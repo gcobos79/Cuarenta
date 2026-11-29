@@ -34,8 +34,10 @@
   // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
   const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16;
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
+  // V2.45 (Solo V1.03.125) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 50; si sale 50, la baraja se
+  // entrega tal cual, sin aplicar estas reglas (lo que salga igual se anota, para que las esperas sigan contando desde ahí).
   function barajaJusta(cartas, est, rnd) {
-    let d = null;
+    let d = null; const libre = Math.floor((rnd || azarSeguro)() * 50) + 1 === 50;
     for (let t = 0; t < 3000; t++) {
       d = mezclar(cartas, rnd); let r = est.r, c = est.c, m4 = est.m4, m3 = est.m3, ok = true;
       for (let k = 0; k < 4 && ok; k++) {
@@ -43,13 +45,13 @@
         const manos = [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)];
         for (const h of manos) {
           const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m));
-          if (mx === 3) { if (r != null && idx - r < JUSTA_RONDA) { ok = false; break; } r = idx; }
-          if (mx === 4) { if (c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
+          if (mx === 3) { if (!libre && r != null && idx - r < JUSTA_RONDA) { ok = false; break; } r = idx; }
+          if (mx === 4) { if (!libre && c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
         }
         if (!ok) break;
         const co = coincidencias(manos[0], manos[1]);
-        if (co === 4) { if (m4 != null && idx - m4 < JUSTA_M4) { ok = false; break; } m4 = idx; }
-        if (co === 3) { if (m3 != null && idx - m3 < JUSTA_M3) { ok = false; break; } m3 = idx; }
+        if (co === 4) { if (!libre && m4 != null && idx - m4 < JUSTA_M4) { ok = false; break; } m4 = idx; }
+        if (co === 3) { if (!libre && m3 != null && idx - m3 < JUSTA_M3) { ok = false; break; } m3 = idx; }
       }
       if (ok) { est.r = r; est.c = c; est.m4 = m4; est.m3 = m3; break; }
     }
