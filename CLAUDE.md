@@ -14,7 +14,7 @@
   después; tras cuatro iguales, no otras hasta 50. Entre las dos manos (cartas del mismo valor que el rival): tras 4
   coincidencias, no otras 4 hasta 100 repartidas; tras 3, no otras 3 hasta 16; 5 coincidencias, libres.
   Si la baraja no cumple, se baraja otra vez. El conteo empieza de cero en cada partida.
-  Incertidumbre: en cada barajado se sortea 1–50; si sale 50, la baraja va sin estas reglas (lo que salga se anota igual).
+  Incertidumbre: en cada barajado se sortea 1–100; si sale 100, la baraja va sin estas reglas (lo que salga se anota igual).
 - **El Palco de Honor** (pestaña GALARDÓN) es una vitrina de 12 premios: una repisa por nivel (Normal, Avanzado, Experto,
   Leyenda) con 3 cartas: bronce (3★), plata (4★) y oro (5★).
   Las imágenes de Don Barajón están en `cartas/don-barajon-{bronce,plata,oro}.webp`.

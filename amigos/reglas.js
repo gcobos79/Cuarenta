@@ -34,10 +34,10 @@
   // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
   const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16;
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
-  // V2.45 (Solo V1.03.125) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 50; si sale 50, la baraja se
+  // V2.45/2.46 (Solo V1.03.125/126) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 100; si sale 100, la baraja se
   // entrega tal cual, sin aplicar estas reglas (lo que salga igual se anota, para que las esperas sigan contando desde ahí).
   function barajaJusta(cartas, est, rnd) {
-    let d = null; const libre = Math.floor((rnd || azarSeguro)() * 50) + 1 === 50;
+    let d = null; const libre = Math.floor((rnd || azarSeguro)() * 100) + 1 === 100;
     for (let t = 0; t < 3000; t++) {
       d = mezclar(cartas, rnd); let r = est.r, c = est.c, m4 = est.m4, m3 = est.m3, ok = true;
       for (let k = 0; k < 4 && ok; k++) {

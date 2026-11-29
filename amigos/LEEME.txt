@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.45
+CUARENTA · AMIGOS — V2.46
+
+Incertidumbre 1 de 100 (V2.46 / Solo V1.03.126): el sorteo de la regla de incertidumbre pasa a ser del 1 al 100; solo si sale 100 la baraja va sin las reglas de la baraja justa.
 
 Regla de incertidumbre (V2.45 / Solo V1.03.125): en cada barajado se sortea un número del 1 al 50; si sale 50, la baraja se entrega sin aplicar las reglas de la baraja justa (así nadie puede dar por seguro que no habrá ronda). Lo que salga igual se anota para las esperas siguientes.
 
