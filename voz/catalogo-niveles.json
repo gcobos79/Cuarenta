@@ -7,6 +7,9 @@
   "Gana el As de Plata en Avanzado para desbloquear el nivel Experto y poder jugar en él.",
   "Desbloquea primero el nivel Experto (gana el As de Plata en Avanzado) para poder jugar en el nivel Leyenda.",
   "Gana el As de Oro en Experto para desbloquear el nivel Leyenda y poder jugar en él.",
-  "Pulsa COMENZAR para empezar la partida."
+  "Pulsa COMENZAR para empezar la partida.",
+  "Volviste al nivel Normal. Pulsa COMENZAR.",
+  "Volviste al nivel Avanzado. Pulsa COMENZAR.",
+  "Volviste al nivel Experto. Pulsa COMENZAR."
  ]
 }
