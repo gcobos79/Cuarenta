@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.47
+CUARENTA · AMIGOS — V2.48
+
+Ronda ≈ 1 cada 66 repartidas (V2.48 / Solo V1.03.128): además de la espera de 20 repartidas, una ronda permitida solo se acepta el 21 % de las veces.
 
 4 iguales al rival más raras (V2.47 / Solo V1.03.127): además de la espera de 100 repartidas, una repartida con 4 cartas del mismo valor que el rival solo se acepta el 65 % de las veces; así sale ≈ 1 cada 100 repartidas también en partidas cortas.
 
