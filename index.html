@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.116</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.117</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -791,6 +791,19 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 .felt .swipe-mano small{font:700 9px/1 "DM Sans",sans-serif;letter-spacing:2px;color:#f0d9a9;text-shadow:0 1px 4px #000;white-space:nowrap}
 @keyframes smVaiven{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
 @media(prefers-reduced-motion:reduce){.felt .swipe-mano .sm-mano{animation:none}}
+/* V1.03.117 — comentarios de los jugadores */
+#comentPanel{z-index:90}
+#comentPanel textarea{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:10px 12px;border-radius:10px;border:1px solid #c9a45c;background:#0f1411;color:#f3ead9;font:15px/1.4 "DM Sans",sans-serif;resize:vertical;min-height:120px}
+#comentPanel textarea:focus{outline:2px solid #e0b13a;outline-offset:1px}
+#comentPanel .cp-cuenta{text-align:right;font-size:10px;color:#bba27b;margin-bottom:8px}
+#comentPanel .gp-actions{justify-content:center}
+#comentPanel .gp-actions .btn{flex:0 0 auto;width:auto;padding:10px 22px;font-size:10px}
+#comentPanel .btn:disabled{opacity:.45}
+#settings .hdb-vista{font-size:9.5px!important;letter-spacing:.02em!important;padding:9px 2px!important}
+.hdb-com{padding:9px 10px;margin:6px 0;border:1px solid #d9c18e55;border-radius:10px;background:#07142b99}
+.hdb-com .hc-cab{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#c9b795;margin-bottom:4px}
+.hdb-com .hc-cab b{color:#fff4d6;font-size:12px}
+.hdb-com .hc-txt{white-space:pre-wrap;word-break:break-word;color:#e8eefb;font-size:13px;line-height:1.45}
 /* --- Ceremonia / visor de galardones --- */
 #ceremonia{z-index:60;background:radial-gradient(ellipse at 50% 38%,#3a0c17f2 0,#14050aef 62%,#050102f5 100%);overflow:hidden}
 #ceremonia .cer-rayos{position:absolute;left:50%;top:38%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;opacity:.5;
@@ -1243,6 +1256,7 @@ html body .card.foto>*{visibility:hidden!important}
   <button class="btn danger" id="endGame" disabled hidden>TERMINAR PARTIDA</button>
  </div>
 </div><div class="reviewbar" id="reviewbar"><span class="step" id="reviewstep">REVISIÓN DE JUGADA</span><span class="hint" id="reviewhint">Primero viaja tu carta; después se identifica la combinación y se recogen las cartas.</span><button class="btn secondary" id="continueTurn" disabled hidden>CONTINUAR</button></div></main></div></div>
+<div class="panel-wrap hidden" id="comentPanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="cpTitle"><h3 id="cpTitle">TU COMENTARIO</h3><p>¿Qué te gusta del juego? ¿Qué no? ¿Qué cambiarías? Escribe lo que quieras.</p><textarea id="cpTexto" maxlength="2000" rows="6" placeholder="Escribe aquí tu comentario…"></textarea><div class="cp-cuenta" id="cpCuenta">0 / 2000</div><div class="gp-actions"><button class="btn secondary" id="cpCancelar" type="button">CANCELAR</button><button class="btn start-btn" id="cpEnviar" type="button" disabled>ENVIAR</button></div></div></div>
 <div class="panel-wrap hidden" id="gamePanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="gpTitle"><h3 id="gpTitle"></h3><p id="gpText"></p><input id="gpInput" type="text" maxlength="20" autocomplete="off" hidden><div class="gp-actions"><button class="btn secondary" id="gpExtra" type="button" hidden></button><button class="btn secondary" id="gpNo" type="button"></button><button class="btn start-btn" id="gpYes" type="button"></button></div></div></div>
 <div class="overlay hidden" id="settings">
  <div class="dialog settings-dialog">
@@ -1308,6 +1322,10 @@ html body .card.foto>*{visibility:hidden!important}
     <span class="setup-label">COMPARTIR EL JUEGO</span>
     <button class="btn start-btn" id="shareBtn" type="button" aria-label="Compartir el juego por WhatsApp, mensajes, Messenger o correo">📤 COMPARTIR</button>
    </div>
+   <div class="settings-option">
+    <span class="setup-label">TU OPINIÓN</span>
+    <button class="btn start-btn" id="comentBtn" type="button">💬 DEJAR UN COMENTARIO</button>
+   </div>
   </section>
   <section class="settings-tabpanel" id="panelPremios" role="tabpanel">
    <div class="palco" id="palco" aria-label="El Palco de Honor: tus galardones"></div>
@@ -1329,7 +1347,7 @@ html body .card.foto>*{visibility:hidden!important}
     <p class="panel-note">Solo resultados (marcador, ganador y nivel) de las partidas de Solo y de Amigos. El detalle de cada partida no se guarda en el servidor. Solo lo ves tú, como administrador.</p>
     <div class="hdb-chips" role="group" aria-label="Periodo"><button type="button" class="hdb-chip on" data-d="1">HOY</button><button type="button" class="hdb-chip" data-d="3">3 DÍAS</button><button type="button" class="hdb-chip" data-d="5">5 DÍAS</button><button type="button" class="hdb-chip" data-d="0">TODOS</button></div>
     <label class="hdb-opc"><input type="checkbox" id="hdbSinAdmin" checked><span>Ocultar al administrador (mis partidas)</span></label>
-    <div class="hdb-vistas" role="tablist" aria-label="Vista"><button type="button" class="hdb-vista on" data-v="res" role="tab">RESUMEN</button><button type="button" class="hdb-vista" data-v="par" role="tab">PARTIDAS</button><button type="button" class="hdb-vista" data-v="jug" role="tab">JUGADORES</button></div>
+    <div class="hdb-vistas" role="tablist" aria-label="Vista"><button type="button" class="hdb-vista on" data-v="res" role="tab">RESUMEN</button><button type="button" class="hdb-vista" data-v="par" role="tab">PARTIDAS</button><button type="button" class="hdb-vista" data-v="jug" role="tab">JUGADORES</button><button type="button" class="hdb-vista" data-v="com" role="tab">COMENTARIOS</button></div>
     <div id="hdbVres" aria-live="polite"></div>
     <div id="hdbVpar" hidden>
      <div id="hdbLista" aria-live="polite"></div>
@@ -1339,6 +1357,7 @@ html body .card.foto>*{visibility:hidden!important}
      <h4 class="hdb-h4">CONTROL DE ASES</h4>
      <div id="hdbAses" aria-live="polite"></div>
     </div>
+    <div id="hdbVcom" hidden><div id="hdbComentarios" aria-live="polite"></div></div>
     <button class="btn secondary" id="hdbActualizar" type="button">ACTUALIZAR HISTORIAL</button>
    </div>
    <div class="admin-pruebas" id="adminPruebas" hidden>
@@ -1452,7 +1471,7 @@ const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V
 var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.116'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.117'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3317,7 +3336,7 @@ function hdbRenderJugadores(){
  const l=Object.entries(m).sort((a,b)=>b[1].n-a[1].n);
  box.innerHTML=l.length?`<div class="gx-caja"><h5>Jugadores de Solo</h5><p>Partidas contra Don Barajón en este periodo.</p>${l.map(([n,j])=>`<div class="gx-fila"><span class="gx-et" title="${hdbEsc(n)}">${hdbEsc(n)}</span>${`<div class="gx-barra"><i class="gx-g" style="width:${hdbPct(j.g,j.n)}%"></i><i class="gx-d" style="width:${100-hdbPct(j.g,j.n)}%"></i></div>`}<span class="gx-n">${j.g}–${j.n-j.g}</span></div>`).join('')}<p class="gx-nota">Verde: victorias del jugador sobre Don; rojo: derrotas. Total de partidas por jugador: ${l.map(([n,j])=>`${hdbEsc(n)} ${j.n}`).join(' · ')}.</p></div>`:'<p class="gx-vacio">No hay jugadores de Solo en este periodo.</p>';
 }
-function hdbMostrarVista(v){hdbVista=v;document.querySelectorAll('.hdb-vista').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});$('#hdbVres').hidden=v!=='res';$('#hdbVpar').hidden=v!=='par';$('#hdbVjug').hidden=v!=='jug'}
+function hdbMostrarVista(v){hdbVista=v;document.querySelectorAll('.hdb-vista').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});$('#hdbVres').hidden=v!=='res';$('#hdbVpar').hidden=v!=='par';$('#hdbVjug').hidden=v!=='jug';$('#hdbVcom').hidden=v!=='com';if(v==='com')hdbCargarComentarios()}
 async function hdbCargar(){
  const box=$('#hdbLista');if(!box||!ownerUnlocked)return;const seq=++hdbSeq;box.innerHTML='<p class="hdb-vacio">Cargando…</p>';$('#hdbVres').innerHTML='<p class="gx-vacio">Cargando…</p>';
  document.querySelectorAll('.hdb-chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.d)===hdbDias));
@@ -3594,6 +3613,68 @@ async function flushResultQueue(){
 function queueResult(r){writeResultQueue([...readResultQueue(),r]);flushResultQueue()}
 window.addEventListener('online',flushResultQueue);
 flushResultQueue();
+
+// ===== V1.03.117: COMENTARIOS DE LOS JUGADORES =====
+// Se guardan en Supabase (tabla comentarios, función comentario_enviar). Si no hay conexión, esperan en el dispositivo y se reintentan.
+const comDia=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const COMENT_COLA_KEY='donBarajonComentColaV1',COMENT_KEY='donBarajonComentV1';
+function comentCola(){try{const a=JSON.parse(localStorage.getItem(COMENT_COLA_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function comentColaGuardar(a){try{localStorage.setItem(COMENT_COLA_KEY,JSON.stringify(a.slice(-10)))}catch(e){}}
+let comentEnviando=false;
+async function comentVaciarCola(){
+ if(comentEnviando)return;comentEnviando=true;
+ try{for(const c of comentCola()){
+  let ok=false;
+  try{const r=await fetch('https://pzfddyfmvjxelwmugfvo.supabase.co/rest/v1/rpc/comentario_enviar',{method:'POST',keepalive:true,headers:{apikey:RESULT_DB.key,'Content-Type':'application/json'},body:JSON.stringify({p_jugador:c.jugador,p_texto:c.texto,p_version:c.version,p_admin:!!c.admin})});
+   ok=r.ok||(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429)}catch(e){ok=false}
+  if(ok)comentColaGuardar(comentCola().filter(x=>x.id!==c.id));else break;
+ }}finally{comentEnviando=false}
+}
+window.addEventListener('online',comentVaciarCola);setTimeout(comentVaciarCola,4000);
+function comentEstado(){try{const r=JSON.parse(localStorage.getItem(COMENT_KEY)||'null');if(r&&typeof r==='object'&&r.desde)return r}catch(e){}const r={desde:comDia(new Date()),prox:''};try{localStorage.setItem(COMENT_KEY,JSON.stringify(r))}catch(e){}return r}
+function comentGuardarEstado(r){try{localStorage.setItem(COMENT_KEY,JSON.stringify(r))}catch(e){}}
+function diaMas(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return comDia(x)}
+comentEstado(); // anota el primer día de uso
+// la invitación sale como mensaje del día: tras 10 días de uso, como mucho una vez al mes (dos meses si ya comentó)
+function comentToca(){const r=comentEstado(),hoy=comDia(new Date());return hoy>=diaMas(r.desde,10)&&(!r.prox||hoy>=r.prox)}
+function comentAplazar(dias){const r=comentEstado();r.prox=diaMas(comDia(new Date()),dias);comentGuardarEstado(r)}
+function abrirComentario(){
+ return new Promise(resolve=>{
+  const w=$('#comentPanel'),ta=$('#cpTexto'),env=$('#cpEnviar'),can=$('#cpCancelar'),cu=$('#cpCuenta');
+  ta.value='';cu.textContent='0 / 2000';env.disabled=true;
+  ta.oninput=()=>{cu.textContent=ta.value.length+' / 2000';env.disabled=!ta.value.trim()};
+  const fin=v=>{w.classList.add('hidden');env.onclick=can.onclick=w.onclick=null;document.removeEventListener('keydown',tecla,true);try{resetZoomIfNeeded()}catch(e){}refreshExpected();resolve(v)};
+  const tecla=e=>{if(e.key==='Escape'){e.preventDefault();fin(false)}};
+  can.onclick=()=>fin(false);
+  w.onclick=e=>{if(e.target===w&&!ta.value.trim())fin(false)};
+  env.onclick=()=>{const t=ta.value.trim();if(!t)return;
+   comentColaGuardar([...comentCola(),{id:newResultId(),jugador:playerName()||'Sin nombre',texto:t.slice(0,2000),version:GAME_VERSION,admin:!!ownerUnlocked}]);comentVaciarCola();fin(true)};
+  document.addEventListener('keydown',tecla,true);
+  w.classList.remove('hidden');refreshExpected();
+  setTimeout(()=>{try{ta.focus({preventScroll:true})}catch(e){}},80);
+ });
+}
+async function flujoComentario(){
+ const enviado=await abrirComentario();
+ if(!enviado)return false;
+ comentAplazar(60);
+ await gamePanel({title:'¡MUCHAS GRACIAS!',text:'Tu comentario está enviado. Me ayuda mucho a mejorar el juego. ¡Gracias por tomarte el tiempo!',right:{label:'CONTINUAR',value:true},dismiss:true});
+ return true;
+}
+async function invitarComentario(){
+ comentAplazar(30);
+ const r=await gamePanel({title:'¿QUÉ TE PARECE EL JUEGO?',text:'Me gustaría saber tu opinión: lo que te gusta, lo que no o lo que cambiarías. Si quieres, déjame un comentario.',left:{label:'AHORA NO',value:false},right:{label:'DEJAR UN COMENTARIO',value:true},dismiss:false});
+ if(r===true)await flujoComentario();
+}
+$('#comentBtn').onclick=()=>flujoComentario();
+async function hdbCargarComentarios(){
+ const box=$('#hdbComentarios');if(!box)return;box.innerHTML='<p class="hdb-vacio">Cargando…</p>';
+ try{
+  const lista=await hdbLlamar('comentarios_listar',{});
+  const vis=lista.filter(c=>!($('#hdbSinAdmin').checked&&c.admin));
+  box.innerHTML=vis.length?vis.map(c=>{const d=new Date(c.creada),f=`${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;return`<div class="hdb-com"><div class="hc-cab"><b>${hdbEsc(c.jugador)}</b><span>${f}${c.version?' · '+hdbEsc(c.version):''}</span></div><div class="hc-txt">${hdbEsc(c.texto)}</div></div>`}).join(''):'<p class="hdb-vacio">Todavía no hay comentarios.</p>';
+ }catch(e){box.innerHTML=`<p class="hdb-vacio">${hdbMsgError(e)}</p>`}
+}
 // ===== V1.03.13 =====
 const isPhoneUI=()=>window.matchMedia('(max-width:600px) and (pointer:coarse)').matches;
 // V1.03.23: restablece el zoom si la página quedó ampliada por enfocar un campo (truco del viewport; no actúa si no hay ampliación)
@@ -4003,7 +4084,7 @@ function dailyPick(){
  st.last=today;st.seen[idx]=today;try{localStorage.setItem(DAILY_KEY,JSON.stringify(st))}catch(e){}
  return idx;
 }
-function dailyBusy(){return !$('#gamePanel').classList.contains('hidden')||!$('#rondaPanel').classList.contains('hidden')||!$('#settings').classList.contains('hidden')||!$('#victory').classList.contains('hidden')||!$('#help').classList.contains('hidden')||!$('#sharePanel').classList.contains('hidden')||(!!$('#introVideo')&&!$('#introVideo').classList.contains('hidden'))||S.started}
+function dailyBusy(){return !$('#gamePanel').classList.contains('hidden')||!$('#comentPanel').classList.contains('hidden')||!$('#rondaPanel').classList.contains('hidden')||!$('#settings').classList.contains('hidden')||!$('#victory').classList.contains('hidden')||!$('#help').classList.contains('hidden')||!$('#sharePanel').classList.contains('hidden')||(!!$('#introVideo')&&!$('#introVideo').classList.contains('hidden'))||S.started}
 // ===== V1.03.43: PARTIDA PENDIENTE. Se guarda en este mismo dispositivo para poder retomarla si se cierra la app. =====
 // Nota de privacidad: la copia guardada incluye las cartas de ambos jugadores y el mazo solo para restaurar la partida; no se muestran ni se usan para decidir jugadas.
 const SNAP_KEY='donBarajonPartidaV1';
@@ -4146,6 +4227,7 @@ function msgElegir(){
 async function tryMensajes(n=0){
  if(n>8)return;
  if(dailyBusy()){setTimeout(()=>tryMensajes(n+1),2500);return}
+ if(comentToca()){const st=msgEstado(),hoy=dayStr(new Date());if(st.last!==hoy){st.last=hoy;msgGuardar(st);await invitarComentario();return}} // V1.03.117
  const m=msgElegir();if(!m)return;
  const text=m.pair?fillName(m.pair[donPersonality?0:1]):m.text;
  const r=await gamePanel({title:m.title,text,left:{label:'ENTENDIDO',value:'entendido'},right:{label:'CERRAR',value:'cerrar'},extra:m.extra||null,dismiss:'cerrar'});

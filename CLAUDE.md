@@ -17,3 +17,6 @@
 - **Antes de cambiar la dificultad** de un nivel, mídela con el simulador: `cd simulador && node torneo.js 4 3 1000 '{"muestrasFijas":24}'`.
   `motor/reglas.js` es una copia de las reglas de `index.html`: si cambian las reglas, actualiza las dos.
 - **Resultados:** Supabase, proyecto `cuarenta-amigos`, tabla `partidas`.
+- **Comentarios de jugadores:** tabla `comentarios` (se escribe solo con `comentario_enviar`; el administrador lee con
+  `comentarios_listar`, en HISTÓRICOS → COMENTARIOS). Invitación como mensaje del día tras 10 días de uso, luego cada
+  30 días (60 si comentó). Botón fijo en Preferencias.
