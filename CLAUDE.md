@@ -12,7 +12,7 @@
   Terminar o dejar una partida cuenta como derrota solo si el jugador ya jugó al menos una carta (`jugadasJugador()`).
 - **Baraja justa** (`barajaJusta` en `index.html` y en `amigos/reglas.js`): tras una ronda no hay otra hasta 20 repartidas
   después; tras cuatro iguales, no otras hasta 50. Entre las dos manos (cartas del mismo valor que el rival): tras 4
-  coincidencias, no otras 4 hasta 100 repartidas; tras 3, no otras 3 hasta 16; 5 coincidencias, libres.
+  coincidencias, no otras 4 hasta 100 repartidas (y aun permitidas solo se aceptan el 65 %: ≈ 1 cada 100); tras 3, no otras 3 hasta 16; 5 coincidencias, libres.
   Si la baraja no cumple, se baraja otra vez. El conteo empieza de cero en cada partida.
   Incertidumbre: en cada barajado se sortea 1–100; si sale 100, la baraja va sin estas reglas (lo que salga se anota igual).
 - **El Palco de Honor** (pestaña GALARDÓN) es una vitrina de 12 premios: una repisa por nivel (Normal, Avanzado, Experto,

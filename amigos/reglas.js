@@ -32,7 +32,7 @@
   // El conteo empieza de cero en cada partida (E.justa = {rep, r, c}).
   // V2.44 (Solo V1.03.124): también se comparan las dos manos entre sí: tras 4 cartas del mismo valor que el rival, no otras 4
   // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
-  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16;
+  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16, JUSTA_M4_PROB = 0.65; // V2.47: aunque esté permitida, una mano con 4 iguales al rival solo se acepta el 65 % de las veces (≈ 1 cada 100 repartidas en una partida de 4 barajas)
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
   // V2.45/2.46 (Solo V1.03.125/126) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 100; si sale 100, la baraja se
   // entrega tal cual, sin aplicar estas reglas (lo que salga igual se anota, para que las esperas sigan contando desde ahí).
@@ -50,7 +50,7 @@
         }
         if (!ok) break;
         const co = coincidencias(manos[0], manos[1]);
-        if (co === 4) { if (!libre && m4 != null && idx - m4 < JUSTA_M4) { ok = false; break; } m4 = idx; }
+        if (co === 4) { if (!libre && ((m4 != null && idx - m4 < JUSTA_M4) || (rnd || azarSeguro)() >= JUSTA_M4_PROB)) { ok = false; break; } m4 = idx; }
         if (co === 3) { if (!libre && m3 != null && idx - m3 < JUSTA_M3) { ok = false; break; } m3 = idx; }
       }
       if (ok) { est.r = r; est.c = c; est.m4 = m4; est.m3 = m3; break; }

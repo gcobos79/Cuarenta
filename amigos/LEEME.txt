@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.46
+CUARENTA · AMIGOS — V2.47
+
+4 iguales al rival más raras (V2.47 / Solo V1.03.127): además de la espera de 100 repartidas, una repartida con 4 cartas del mismo valor que el rival solo se acepta el 65 % de las veces; así sale ≈ 1 cada 100 repartidas también en partidas cortas.
 
 Incertidumbre 1 de 100 (V2.46 / Solo V1.03.126): el sorteo de la regla de incertidumbre pasa a ser del 1 al 100; solo si sale 100 la baraja va sin las reglas de la baraja justa.
 
