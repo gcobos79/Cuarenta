@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.129</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.130</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1480,8 +1480,9 @@ const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V
 // V1.03.20: estado de la línea de avisos (se declara al principio para que prepareNewGame pueda usarlo durante el arranque)
 var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.129'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.130'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1583,33 +1584,29 @@ function ordenaMano(h){h.sort((a,b)=>a.value-b.value||SU.indexOf(a.suit)-SU.inde
 // V1.03.77: el azar sale del generador criptográfico del navegador (crypto.getRandomValues) y se descartan los valores que darían sesgo (muestreo con rechazo)
 function randInt(n){const c=window.crypto;if(c&&c.getRandomValues){const lim=Math.floor(4294967296/n)*n,b=new Uint32Array(1);do{c.getRandomValues(b)}while(b[0]>=lim);return b[0]%n}return Math.floor(Math.random()*n)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=randInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-// V1.03.123 — BARAJA JUSTA: se revisan las 4 repartidas de la baraja antes de usarla. Después de una ronda (3 iguales en una mano)
-// no puede haber otra hasta 20 repartidas después; después de cuatro iguales, no otras hasta 50 repartidas después.
-// V1.03.124: también se comparan las dos manos entre sí (cartas del mismo valor que el rival): tras 4 coincidencias, no otras 4
-// hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias se dejan salir libres.
-// Si la baraja no cumple, se vuelve a barajar. El conteo empieza de cero en cada partida (est={rep,r,c,m4,m3}).
-const JUSTA_RONDA=20,JUSTA_CUATRO=50,JUSTA_M4=100,JUSTA_M3=16,JUSTA_M4_PROB=0.65,JUSTA_RONDA_PROB=0.21,JUSTA_RONDA_ESPERA_PROB=0.02; // V1.03.129: durante la espera de 20 repartidas, una ronda aún puede salir con una probabilidad mínima (2 %) // V1.03.128: una ronda permitida solo se acepta el 21 % de las veces (≈ 1 ronda cada 66 repartidas)
- // V1.03.127: aunque esté permitida, una mano con 4 iguales al rival solo se acepta el 65 % de las veces (≈ 1 cada 100 repartidas en una partida de 4 barajas)
+// V1.03.130 — BARAJADO JUSTO («una sí, una no»). Antes de comenzar y cada vez que se baraja, ANTES de repartir, se revisan las 4 repartidas
+// de 5 cartas de la baraja. Hay una bandera por jugador para la RONDA (3 iguales en una mano; Don Barajón incluido) y una sola bandera
+// para las COINCIDENCIAS (4 o 5 cartas de una mano con el mismo valor que las de la otra, en una misma repartida). Bandera 0 = si el evento sale,
+// se baraja de nuevo y la bandera pasa a 1. Bandera 1 = el evento se deja pasar y la bandera vuelve a 0: se salta una, sale la siguiente.
+// Una bandera solo pasa a 1 si su evento provocó la nueva barajada, y solo vuelve a 0 cuando se acepta una baraja que trae ese evento.
+// Cuatro iguales en una mano no tiene regla. Las banderas empiezan en 0 en cada partida. est={r:[0,0],c:0}. dealer = quién reparte esa baraja.
 function coincidencias(a,b){const m={};a.forEach(x=>{m[x.value]=(m[x.value]||0)+1});let n=0;b.forEach(x=>{if(m[x.value]>0){m[x.value]--;n++}});return n}
-// V1.03.125/126 — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 100; si sale 100, la baraja se entrega tal cual,
-// sin aplicar estas reglas (lo que salga igual se anota, para que las esperas sigan contando desde ahí).
-function barajaJusta(cartas,est,primeraAlterna){
- let d=null;const libre=randInt(100)+1===100;
+function banderasNuevas(){return{r:[0,0],c:0}}
+function barajaJusta(cartas,est,dealer){
+ if(!est||!Array.isArray(est.r))est=banderasNuevas();
+ const first=1-dealer;let d=null;
  for(let t=0;t<3000;t++){
-  d=shuffle(cartas);let r=est.r,c=est.c,m4=est.m4,m3=est.m3,ok=true;
-  for(let k=0;k<4&&ok;k++){
-   const b=d.slice(10*k,10*k+10),manos=(k===0&&primeraAlterna)?[b.filter((_,i)=>i%2===0),b.filter((_,i)=>i%2===1)]:[b.slice(0,5),b.slice(5)],idx=est.rep+k+1;
-   for(const h of manos){const m={};h.forEach(x=>{m[x.value]=(m[x.value]||0)+1});const mx=Math.max(...Object.values(m));
-    if(mx===3){if(!libre&&(r!=null&&idx-r<JUSTA_RONDA?randInt(1000)>=JUSTA_RONDA_ESPERA_PROB*1000:randInt(1000)>=JUSTA_RONDA_PROB*1000)){ok=false;break}r=idx}
-    if(mx===4){if(!libre&&c!=null&&idx-c<JUSTA_CUATRO){ok=false;break}c=idx}}
-   if(!ok)break;
-   const co=coincidencias(manos[0],manos[1]);
-   if(co===4){if(!libre&&((m4!=null&&idx-m4<JUSTA_M4)||randInt(1000)>=JUSTA_M4_PROB*1000)){ok=false;break}m4=idx}
-   if(co===3){if(!libre&&m3!=null&&idx-m3<JUSTA_M3){ok=false;break}m3=idx}
+  d=shuffle(cartas);const ronda=[false,false];let coin=false;
+  for(let k=0;k<4;k++){
+   const b=d.slice(10*k,10*k+10),manos=[b.slice(0,5),b.slice(5)],dueno=[first,dealer];
+   manos.forEach((h,q)=>{const m={};h.forEach(x=>{m[x.value]=(m[x.value]||0)+1});if(Math.max(...Object.values(m))===3)ronda[dueno[q]]=true});
+   if(coincidencias(manos[0],manos[1])>=4)coin=true;
   }
-  if(ok){est.r=r;est.c=c;est.m4=m4;est.m3=m3;break}
+  const rehacer=[0,1].some(p=>ronda[p]&&est.r[p]===0)||(coin&&est.c===0);
+  if(rehacer){[0,1].forEach(p=>{if(ronda[p]&&est.r[p]===0)est.r[p]=1});if(coin&&est.c===0)est.c=1;continue}
+  [0,1].forEach(p=>{if(ronda[p])est.r[p]=0});if(coin)est.c=0;break;
  }
- est.rep+=4;return d;
+ return d;
 }
 function figSVG(c){return `<svg class="fig" viewBox="0 0 200 280" aria-hidden="true"><use href="#fig${c.rank}"/></svg>`}
 const isFace=c=>c.rank==='J'||c.rank==='Q'||c.rank==='K';
@@ -2120,8 +2117,8 @@ function prepareReadyHand(){
  donSecHist=[];
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
- const justa={rep:0,r:null,c:null},deck=barajaJusta(makeDeck(),justa,true),hands=[[],[]],dealer=1-first;
- for(let i=0;i<5;i++){hands[first].push(deck.shift());hands[dealer].push(deck.shift());}
+ const justa=banderasNuevas(),dealer=1-first,deck=barajaJusta(makeDeck(),justa,dealer),hands=[[],[]];
+ for(let i=0;i<5;i++)hands[first].push(deck.shift());for(let i=0;i<5;i++)hands[dealer].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first,justa};
  $('#round').textContent='PARTIDA NUEVA';try{rotuloEspera()}catch(e){}
@@ -2853,8 +2850,8 @@ async function endCycle(){
  if(pb>0)await showEventMessage(`¡DON BARAJÓN GANA ${pb} PUNTOS!\nPOR CONTEO DE CARTAS\nAHORA TIENE ${scoreNow(1)} PUNTOS`,5500);
  if(!sessionActive())return;
 
- if(!S.justa)S.justa={rep:4,r:null,c:null}; // partidas guardadas antes de V1.03.123
- S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,false);
+ if(!S.justa||!Array.isArray(S.justa.r))S.justa=banderasNuevas(); // partidas guardadas con la baraja justa anterior
+ S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer); // el repartidor del ciclo siguiente
  S.table=[];S.captured=[[],[]];S.dealer=1-S.dealer;S.section=1;S.cycleNo++;S.lastPlayed=null;
 
  if(S.score[0]>=40||S.score[1]>=40){

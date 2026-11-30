@@ -10,11 +10,15 @@
   bronce con 3★, plata con 4★ y oro con 5★ (en Leyenda son cartas de Don Barajón). El As de Bronce de un nivel abre el
   siguiente. Todos los niveles, Leyenda incluida, dan y quitan estrellas. Con la clave de dueño todo está abierto.
   Terminar o dejar una partida cuenta como derrota solo si el jugador ya jugó al menos una carta (`jugadasJugador()`).
-- **Baraja justa** (`barajaJusta` en `index.html` y en `amigos/reglas.js`): tras una ronda no hay otra hasta 20 repartidas
-  después salvo con probabilidad mínima (2 %); pasada la espera, una ronda solo se acepta el 21 % (≈ 1 cada 66 repartidas); tras cuatro iguales, no otras hasta 50. Entre las dos manos (cartas del mismo valor que el rival): tras 4
-  coincidencias, no otras 4 hasta 100 repartidas (y aun permitidas solo se aceptan el 65 %: ≈ 1 cada 100); tras 3, no otras 3 hasta 16; 5 coincidencias, libres.
-  Si la baraja no cumple, se baraja otra vez. El conteo empieza de cero en cada partida.
-  Incertidumbre: en cada barajado se sortea 1–100; si sale 100, la baraja va sin estas reglas (lo que salga se anota igual).
+- **Barajado justo «una sí, una no»** (`barajaJusta` en `index.html` y en `amigos/reglas.js`, desde Solo V1.03.130 / Amigos V2.50): antes de
+  comenzar y cada vez que se baraja, ANTES de repartir, se revisan las 4 repartidas de 5 cartas. Una bandera por jugador para la
+  **ronda** (3 iguales en una mano; Don Barajón incluido) y una sola bandera para las **coincidencias** (4 o 5 cartas de una mano con el mismo
+  valor que las de la otra, en la misma repartida). Bandera 0: si el evento sale, se baraja de nuevo y la bandera pasa a 1. Bandera 1: se deja
+  pasar y vuelve a 0. Una bandera solo pasa a 1 si su evento provocó la nueva barajada y solo vuelve a 0 cuando se acepta una baraja que trae
+  ese evento. Cuatro iguales en una mano no tiene regla. Las banderas empiezan en 0 en cada partida (y en la revancha de Amigos).
+  Medido (6.000 partidas): ronda ≈ 1,1 % de las manos (1 cada 45 repartidas), coincidencias de 4 ≈ 1 cada 366 repartidas.
+  Reparto: primero las 5 cartas seguidas de quien comienza y luego las 5 de quien reparte, también en la primera mano.
+- **Caras de las cartas sin conexión:** `sw.js` (service worker) guarda las 40 caras WebP; solo toca `cartas/*.webp`.
 - **El Palco de Honor** (pestaña GALARDÓN) es una vitrina de 12 premios: una repisa por nivel (Normal, Avanzado, Experto,
   Leyenda) con 3 cartas: bronce (3★), plata (4★) y oro (5★).
   Las imágenes de Don Barajón están en `cartas/don-barajon-{bronce,plata,oro}.webp`.

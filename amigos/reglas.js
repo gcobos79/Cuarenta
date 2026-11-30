@@ -27,36 +27,28 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  // V2.43 (Solo V1.03.123) — BARAJA JUSTA: se revisan las 4 repartidas antes de usar la baraja. Tras una ronda (3 iguales en una mano)
-  // no puede haber otra hasta 20 repartidas después; tras cuatro iguales, no otras hasta 50. Si no cumple, se baraja otra vez.
-  // El conteo empieza de cero en cada partida (E.justa = {rep, r, c}).
-  // V2.44 (Solo V1.03.124): también se comparan las dos manos entre sí: tras 4 cartas del mismo valor que el rival, no otras 4
-  // hasta 100 repartidas después; tras 3, no otras 3 hasta 16 después. Las 5 coincidencias salen libres.
-  const JUSTA_RONDA = 20, JUSTA_CUATRO = 50, JUSTA_M4 = 100, JUSTA_M3 = 16, JUSTA_M4_PROB = 0.65, JUSTA_RONDA_PROB = 0.21, JUSTA_RONDA_ESPERA_PROB = 0.02; // V2.49: durante la espera de 20 repartidas, una ronda aún puede salir con probabilidad mínima (2 %) // V2.48: una ronda permitida solo se acepta el 21 % de las veces (≈ 1 cada 66 repartidas)
-  // V2.47: aunque esté permitida, una mano con 4 iguales al rival solo se acepta el 65 % de las veces (≈ 1 cada 100 repartidas en una partida de 4 barajas)
+  // V2.50 (Solo V1.03.130) — BARAJADO JUSTO («una sí, una no»). Antes de repartir, cada vez que se baraja, se revisan las 4 repartidas de 5 cartas.
+  // Una bandera por jugador para la RONDA (3 iguales en una mano) y una sola para las COINCIDENCIAS (4 o 5 cartas de una mano con el mismo valor
+  // que las de la otra, en una misma repartida). Bandera 0: si el evento sale, se baraja de nuevo y la bandera pasa a 1. Bandera 1: el evento se
+  // deja pasar y la bandera vuelve a 0. Una bandera solo pasa a 1 si su evento provocó la nueva barajada. Cuatro iguales en una mano no tiene
+  // regla. Las banderas empiezan en 0 en cada partida (y en la revancha). E.justa = { r: [0, 0], c: 0 }.
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
-  // V2.45/2.46 (Solo V1.03.125/126) — REGLA DE INCERTIDUMBRE: en cada barajado se sortea un número del 1 al 100; si sale 100, la baraja se
-  // entrega tal cual, sin aplicar estas reglas (lo que salga igual se anota, para que las esperas sigan contando desde ahí).
-  function barajaJusta(cartas, est, rnd) {
-    let d = null; const libre = Math.floor((rnd || azarSeguro)() * 100) + 1 === 100;
+  function banderasNuevas() { return { r: [0, 0], c: 0 }; }
+  function barajaJusta(cartas, est, dealer, rnd) {
+    if (!est || !Array.isArray(est.r)) est = banderasNuevas();
+    const first = 1 - dealer; let d = null;
     for (let t = 0; t < 3000; t++) {
-      d = mezclar(cartas, rnd); let r = est.r, c = est.c, m4 = est.m4, m3 = est.m3, ok = true;
-      for (let k = 0; k < 4 && ok; k++) {
-        const idx = est.rep + k + 1;
-        const manos = [d.slice(10 * k, 10 * k + 5), d.slice(10 * k + 5, 10 * k + 10)];
-        for (const h of manos) {
-          const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m));
-          if (mx === 3) { if (!libre && (r != null && idx - r < JUSTA_RONDA ? (rnd || azarSeguro)() >= JUSTA_RONDA_ESPERA_PROB : (rnd || azarSeguro)() >= JUSTA_RONDA_PROB)) { ok = false; break; } r = idx; }
-          if (mx === 4) { if (!libre && c != null && idx - c < JUSTA_CUATRO) { ok = false; break; } c = idx; }
-        }
-        if (!ok) break;
-        const co = coincidencias(manos[0], manos[1]);
-        if (co === 4) { if (!libre && ((m4 != null && idx - m4 < JUSTA_M4) || (rnd || azarSeguro)() >= JUSTA_M4_PROB)) { ok = false; break; } m4 = idx; }
-        if (co === 3) { if (!libre && m3 != null && idx - m3 < JUSTA_M3) { ok = false; break; } m3 = idx; }
+      d = mezclar(cartas, rnd); const ronda = [false, false]; let coin = false;
+      for (let k = 0; k < 4; k++) {
+        const b = d.slice(10 * k, 10 * k + 10), manos = [b.slice(0, 5), b.slice(5)], dueno = [first, dealer];
+        manos.forEach((h, q) => { const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); if (Math.max(...Object.values(m)) === 3) ronda[dueno[q]] = true; });
+        if (coincidencias(manos[0], manos[1]) >= 4) coin = true;
       }
-      if (ok) { est.r = r; est.c = c; est.m4 = m4; est.m3 = m3; break; }
+      const rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0);
+      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; continue; }
+      [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; break;
     }
-    est.rep += 4; return d;
+    return d;
   }
   function semilla(n) { // generador repetible para las pruebas
     return function () { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -120,12 +112,12 @@
     op = op || {}; const rnd = op.rnd || azarSeguro;
     const E = {
       v: 1, opts: { rule38: !!op.rule38, falta4: !!op.falta4 },
-      justa: { rep: 0, r: null, c: null }, deck: null, hands: [[], []], table: [], captured: [[], []], score: [0, 0],
+      justa: banderasNuevas(), deck: null, hands: [[], []], table: [], captured: [[], []], score: [0, 0],
       dealer: (op.dealer === 0 || op.dealer === 1) ? op.dealer : (rnd() < 0.5 ? 0 : 1), turn: 0, section: 1, cycle: 1, lastPlayed: null,
       rounda: [false, false], rondaVal: [null, null], rondaClaimed: [false, false], rondaFall: [false, false], s1Captured: [false, false],
       estado: 'jugando', ganador: null, motivo: ''
     };
-    E.deck = barajaJusta(crearBaraja(), E.justa, rnd);
+    E.deck = barajaJusta(crearBaraja(), E.justa, E.dealer, rnd);
     E.dealerInicial = E.dealer; // quién repartió primero (en la revancha reparte el otro)
     const ev = []; repartir(E, ev); E.eventosIniciales = ev; return E;
   }
@@ -209,8 +201,8 @@
     if (pa > 0) sumar(E, 0, pa, 'conteo', ev);
     if (pb > 0) sumar(E, 1, pb, 'conteo', ev);
     if (E.score[0] >= 40 || E.score[1] >= 40) { terminar(E, E.score[0] >= 40 ? 0 : 1, '40', ev); return; }
-    if (!E.justa) E.justa = { rep: 4, r: null, c: null };
-    E.deck = barajaJusta([...E.table, ...E.captured[0], ...E.captured[1]], E.justa, rnd);
+    if (!E.justa || !Array.isArray(E.justa.r)) E.justa = banderasNuevas();
+    E.deck = barajaJusta([...E.table, ...E.captured[0], ...E.captured[1]], E.justa, 1 - E.dealer, rnd);
     E.table = []; E.captured = [[], []]; E.dealer = 1 - E.dealer; E.section = 1; E.cycle++; E.lastPlayed = null;
     ev.push({ tipo: 'ciclo', ciclo: E.cycle });
     repartir(E, ev);
