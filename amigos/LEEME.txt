@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.50
+CUARENTA · AMIGOS — V2.51
+
+Nombre sin flechitas (V2.51 / Solo V1.03.136): el nombre nunca lleva « ni » al grabarse o mostrarse, aunque falte una de las dos marcas. La clave de administrador se sigue escribiendo entre « » en el campo de Solo.
 
 Barajado justo «una sí, una no» (V2.50 / Solo V1.03.130): sustituye a la baraja justa anterior. Antes de repartir, cada vez que se baraja, se revisan las 4 repartidas. Una bandera por jugador para la ronda y una sola para las coincidencias de 4 o 5 cartas de igual valor entre las dos manos: con la bandera en 0 el evento obliga a barajar de nuevo (la bandera pasa a 1); con la bandera en 1 se deja pasar (vuelve a 0). Cuatro iguales en una mano no tiene regla. Las banderas empiezan en 0 en cada partida y en la revancha.
 

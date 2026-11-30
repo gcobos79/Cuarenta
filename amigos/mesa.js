@@ -7,7 +7,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.50', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  const VERSION = 'V2.51', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
   let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
@@ -39,7 +39,7 @@
   const clonar = o => JSON.parse(JSON.stringify(o));
 
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  const limpia = t => (t || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  const limpia = t => (t || '').replace(/[«»]/g, '').trim().replace(/\s+/g, ' ').slice(0, 20); // V2.51: el nombre nunca lleva « ni »
   const yo = () => (modo === 'red' ? S.asiento : 0);          // quién escucha y mira (en la prueba local, el de abajo)
   const abajo = () => yo(), arriba = () => 1 - abajo();
   const jugadorEn = dom => (dom === 0 ? abajo() : arriba());
