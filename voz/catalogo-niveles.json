@@ -10,6 +10,9 @@
   "Pulsa COMENZAR para empezar la partida.",
   "Volviste al nivel Normal. Pulsa COMENZAR.",
   "Volviste al nivel Avanzado. Pulsa COMENZAR.",
-  "Volviste al nivel Experto. Pulsa COMENZAR."
+  "Volviste al nivel Experto. Pulsa COMENZAR.",
+  "Gana el As de Bronce en Avanzado para desbloquear el nivel Experto y poder jugar en él.",
+  "Gana el As de Bronce en Experto para desbloquear el nivel Leyenda y poder jugar en él.",
+  "Desbloquea primero el nivel Experto (gana el As de Bronce en Avanzado) para poder jugar en el nivel Leyenda."
  ]
 }
