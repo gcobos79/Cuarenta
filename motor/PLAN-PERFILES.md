@@ -84,6 +84,8 @@ Cada medida se calcula **solo en jugadas con alternativas reales**: si el jugado
 
 **Resultado de la etapa 0 (01-12-2026): no pasa a la etapa 1.** Leyenda (24 muestras por jugada, 400 partidas por rival, sin regla del 38 ni «4 de falta», barajado uniforme) gana: aleatorio 99,5 %, carta alta 99,8 %, carta baja 99,5 %, codicioso 91,0 %, captura mínima 90,3 %, «cae en cebos» 87,8 %, **defensivo 76,5 %** (IC95 72,3–80,7). No pierde ni empata con ninguno. Límites: los rivales son bots simples, no humanos; no se midió el barajado «una sí, una no». Scripts: `simulador/arquetipos.js` y `simulador/etapa0.js` (`node etapa0.js 4 400 '{"muestrasFijas":24}'`). Siguiente paso útil si se quiere insistir: un bot defensivo más fuerte.
 
+**Estado (Solo V1.03.138): etapa 1 en versión experimental.** Interruptor «Perfil de juego (experimental)» en Preferencias, apagado por defecto. Registra por nombre y por nivel (Normal, Avanzado, Experto, Leyenda, cada uno aparte) solo estos contadores: protección, «levanta pudiendo soltar», carta más alta / más baja, y mayor / menor captura. Se calcula al terminar la sección con las 5 jugadas del jugador (una sección incompleta no cuenta). Clave local `donBarajonPerfilV1` (activación: `donBarajonPerfilOnV1`). Botones VER y BORRAR MI PERFIL. Don Barajón **no los usa**. «Protege» es aproximado: solo cuenta como vistas las cartas de la mesa, las jugadas de esa sección y las propias. Amigos no registra nada.
+
 **Etapa 1 — Registrar** (solo contadores, sin usarlos).
 - A, B, C y D en todos los niveles, por nombre, en el dispositivo. Los niveles bajos se etiquetan aparte, porque el jugador juega distinto contra un rival débil.
 - Duración: unas semanas de partidas reales.

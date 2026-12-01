@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.137</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.138</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1323,6 +1323,12 @@ html body .card.foto>*{visibility:hidden!important}
     <span class="setup-label">SONIDO DE CARTAS</span>
     <div class="switch-row"><span class="switch-side" data-for="cardSoundSwitch" data-right="0">Apagado</span><button class="two-switch green" id="cardSoundSwitch" type="button" role="switch" aria-checked="false" aria-label="Sonido al llegar las cartas a la mesa: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side active" data-for="cardSoundSwitch" data-right="1">Activado</span></div>
    </div>
+   <div class="settings-option" id="perfilOpt">
+    <span class="setup-label">PERFIL DE JUEGO (EXPERIMENTAL)</span>
+    <div class="switch-row"><span class="switch-side active" data-for="perfilSwitch" data-right="0">Apagado</span><button class="two-switch green" id="perfilSwitch" type="button" role="switch" aria-checked="false" aria-label="Perfil de juego experimental: apagado o encendido"><span class="ts-thumb"></span></button><span class="switch-side" data-for="perfilSwitch" data-right="1">Encendido</span></div>
+    <div id="perfilTxt" style="font-size:.78rem;line-height:1.35;margin:6px 0;opacity:.9">Solo anota contadores de tu estilo en este dispositivo. Don Barajón no los usa y no se suben a ningún sitio.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="perfilVer" type="button">VER MI PERFIL</button><button class="btn" id="perfilBorrar" type="button">BORRAR MI PERFIL</button></div>
+   </div>
    <div class="settings-option">
     <span class="setup-label">COMPARTIR EL JUEGO</span>
     <button class="btn start-btn" id="shareBtn" type="button" aria-label="Compartir el juego por WhatsApp, mensajes, Messenger o correo">📤 COMPARTIR</button>
@@ -1448,7 +1454,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.137'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.138'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1892,6 +1898,56 @@ function toggleDonVoice(){setDonVoiceEnabled(!donVoiceEnabled,true)}
 $('#soloVoz').addEventListener('click',toggleDonVoice);
 $('#donVoiceSetting').addEventListener('click',()=>{setDonVoiceEnabled(!donVoiceEnabled,true)});
 setTwoSwitch($('#donPersonalitySetting'),donPersonality);
+/* V1.03.138 — PERFIL DE JUEGO (EXPERIMENTAL). Solo registra contadores del jugador humano, por nombre y por nivel, en este dispositivo.
+   Don Barajón NO los usa. Se calcula al terminar la sección, con las 5 cartas del jugador ya jugadas (nunca durante la sección). No se guardan cartas ni jugadas. */
+const PERFIL_ON_KEY='donBarajonPerfilOnV1',PERFIL_KEY='donBarajonPerfilV1';
+let perfilOn=false;try{perfilOn=localStorage.getItem(PERFIL_ON_KEY)==='1'}catch(e){}
+function perfilLeer(){try{return JSON.parse(localStorage.getItem(PERFIL_KEY)||'{}')||{}}catch(e){return{}}}
+function perfilGuardar(d){try{localStorage.setItem(PERFIL_KEY,JSON.stringify(d))}catch(e){}}
+function perfilNombre(){return (playerName()||'Jugador').toLowerCase()}
+let perfilUlt=null;
+function perfilSeccion(){
+ if(!perfilOn||!S||!donSecHist||perfilUlt===donSecHist)return;
+ const mis=donSecHist.filter(x=>x.p===0);
+ if(mis.length<5)return; // sección incompleta: no se cuenta
+ perfilUlt=donSecHist;
+ const lv=String(Number(S.aiLevel||preferredAiLevel)||1),d=perfilLeer(),nom=perfilNombre();
+ const u=((d[nom]=d[nom]||{})[lv]=d[nom][lv]||{s:0,o:0,ata:0,ocP:0,prot:0,ocV:0,alta:0,baja:0,ocC:0,cod:0,min:0});
+ u.s++;
+ const vistas=[];let k=0;
+ for(const h of donSecHist){
+  if(h.p===0){
+   const mano=mis.slice(k).map(x=>x.c);k++;
+   const alts=[];mano.forEach(c=>{const op=legalCaptures(c,h.mesaAntes);if(op.length)op.forEach(o=>alts.push({c,cap:true,n:o.length}));else alts.push({c,cap:false,n:0})});
+   const vis=new Map();[...h.mesaAntes,...vistas,...mano].forEach(x=>vis.set(x.id,x)); // cartas distintas ya vistas (mesa, jugadas de la sección y las propias)
+   const visVal=v=>[...vis.values()].filter(x=>x.value===v).length;
+   const riesgo=a=>a.cap?0:(4-visVal(a.c.value)>0?1:0);
+   if(alts.length>1){
+    u.o++;
+    if(h.capturo&&alts.some(a=>!a.cap))u.ata++;
+    const rs=alts.map(riesgo);
+    if(Math.min(...rs)!==Math.max(...rs)){u.ocP++;const ch=alts.find(a=>a.c.id===h.c.id&&a.cap===h.capturo&&(!a.cap||a.n===h.n))||alts.find(a=>a.c.id===h.c.id);if(ch&&riesgo(ch)===0)u.prot++}
+    const vals=mano.map(c=>c.value);
+    if(Math.max(...vals)!==Math.min(...vals)){u.ocV++;if(h.c.value===Math.max(...vals))u.alta++;if(h.c.value===Math.min(...vals))u.baja++}
+    const prop=alts.filter(a=>a.c.id===h.c.id&&a.cap);
+    if(h.capturo&&prop.length>1){const ns=prop.map(a=>a.n);if(Math.max(...ns)!==Math.min(...ns)){u.ocC++;if(h.n===Math.max(...ns))u.cod++;if(h.n===Math.min(...ns))u.min++}}
+   }
+  }
+  vistas.push(h.c);
+ }
+ perfilGuardar(d);
+}
+function perfilTexto(){
+ const u=perfilLeer()[perfilNombre()];if(!u||!Object.keys(u).length)return'Todavía no hay datos de este nombre. Enciende el interruptor y juega.';
+ const pc=(a,b)=>b?Math.round(100*a/b)+'% ('+b+')':'sin datos';
+ const N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'};
+ return Object.keys(u).sort().map(l=>{const x=u[l];return N[l]+' · '+x.s+' secciones — protege: '+pc(x.prot,x.ocP)+' · levanta pudiendo soltar: '+pc(x.ata,x.o)+' · juega la carta más alta: '+pc(x.alta,x.ocV)+', la más baja: '+pc(x.baja,x.ocV)+' · de varias capturas, la mayor: '+pc(x.cod,x.ocC)+', la menor: '+pc(x.min,x.ocC)}).join('\n')+'\n(Entre paréntesis, las veces que tuviste de dónde elegir. Con menos de 30 todavía no es fiable.)';
+}
+setTwoSwitch($('#perfilSwitch'),perfilOn);
+$('#perfilSwitch').addEventListener('click',()=>{perfilOn=!perfilOn;try{localStorage.setItem(PERFIL_ON_KEY,perfilOn?'1':'0')}catch(e){}setTwoSwitch($('#perfilSwitch'),perfilOn)});
+$('#perfilVer').addEventListener('click',()=>{const t=$('#perfilTxt');t.style.whiteSpace='pre-line';t.textContent=perfilTexto()});
+$('#perfilBorrar').addEventListener('click',()=>{if(!confirm('¿Borrar el perfil guardado de este nombre en este dispositivo?'))return;const d=perfilLeer();delete d[perfilNombre()];perfilGuardar(d);const t=$('#perfilTxt');t.style.whiteSpace='normal';t.textContent='Perfil borrado.'});
+
 $('#donPersonalitySetting').addEventListener('click',()=>{donPersonality=!donPersonality;try{localStorage.setItem(DON_PERSONALITY_KEY,String(donPersonality))}catch(e){}setTwoSwitch($('#donPersonalitySetting'),donPersonality)});
 // V1.02: líneas de la nota estratégica que dependen de la mano oculta de Don; se ocultan mientras la partida está en curso.
 const AUDIT_LINES_HIDDEN_DURING_GAME=['Valor estimado de la mejor respuesta futura de Don Barajón','Riesgo estimado de respuesta inmediata','Riesgo estimado de caída rival','Riesgo estimado de limpia rival','Probabilidad estimada de que el rival tenga una carta del mismo valor'];
@@ -2008,7 +2064,7 @@ function lockSetup(locked){
  setup.classList.toggle('locked',locked);
  $('#firstToggle').disabled=locked;
  $('#aiLevel').disabled=locked;
- $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
+ $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
  $('#settingsLockNotice').textContent='Durante la partida solo puedes cambiar las opciones resaltadas en verde: tratamiento, voz, personalidad de Don y sonido de las cartas. Las demás se desbloquean al terminar la partida.';
  $('#settingsLockNotice').hidden=true; // V1.03.25: el aviso se unifica con el subtítulo (un solo mensaje)
  { const sub=$('#settingsSubtitle'); // V1.03.25: con partida en curso el subtítulo explica qué se puede cambiar y se ve más brillante
@@ -2460,7 +2516,7 @@ async function commit(p,c,take,choiceAudit=null){
  if(pts){S.score[p]+=pts;animatePoints(p,pts)}
  rule38After(p,before38);
  S.lastPlayed={player:p,card:c};
- donSecHist.push({p,c,capturo:take.length>0,mesaAntes:tableBefore}); // V1.03.84: jugadas públicas de la sección, para el Nivel 4
+ donSecHist.push({p,c,capturo:take.length>0,n:take.length,mesaAntes:tableBefore}); // V1.03.84: jugadas públicas de la sección, para el Nivel 4
  if(take.length&&S.section===1&&S.s1Captured)S.s1Captured[p]=true; // V1.03: quién levantó cartas en la primera mano
  if(caida&&S.rondaClaimed[1-p]&&S.rondaVal&&S.rondaVal[1-p]===c.value)S.rondaFall[p]=true; // V1.03: caída sobre una carta de la ronda reclamada
  S.turn=1-p;
@@ -2738,7 +2794,7 @@ async function confirmRondas(session){
  if(S.score[0]>=40||S.score[1]>=40){finish(S.score[0]>=40?0:1,'¡40 PUNTOS!');return true}
  return false;
 }
-async function endSection(){const session=gameSession;if(await confirmRondas(session))return;if(session!==gameSession||!S.started)return;if(await applyFalta4(session))return;if(session!==gameSession||!S.started)return;if(S.section<4){S.section++;setTimeout(()=>{if(session===gameSession&&S.started)dealSection()},450)}else endCycle()} // V1.02: comprobar la sesión
+async function endSection(){const session=gameSession;try{perfilSeccion()}catch(e){}if(await confirmRondas(session))return;if(session!==gameSession||!S.started)return;if(await applyFalta4(session))return;if(session!==gameSession||!S.started)return;if(S.section<4){S.section++;setTimeout(()=>{if(session===gameSession&&S.started)dealSection()},450)}else endCycle()} // V1.02: comprobar la sesión
 function cardCountPoints(n){if(n<=19)return 0;if(n===20)return 6;let raw=n-14;return raw%2===0?raw:raw+1}
 function appendCycleAudit(report){
  const status=report.issues.length?'⚠️ AUDITORÍA DEL CICLO · REVISAR':'✓ AUDITORÍA DEL CICLO · CORRECTA';
@@ -3200,7 +3256,7 @@ function lanzarFuegos(grande){
  }
  requestAnimationFrame(cuadro);
 }
-function finish(p,title){
+function finish(p,title){try{perfilSeccion()}catch(e){}
  snapClear();
  try{if(S.firstPlayer===0||S.firstPlayer===1)localStorage.setItem(LAST_FIRST_KEY,String(S.firstPlayer))}catch(e){} // V1.03.17: se recuerda quién comenzó esta partida para alternar en la siguiente
  const analysis=analyzeCompletedGame(p);
