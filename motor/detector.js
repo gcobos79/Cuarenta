@@ -116,6 +116,27 @@
     return unicos.slice(0, maxItems);
   }
 
+  // Probabilidad estimada de que el jugador juegue cada valor (1..10) en un contexto, mezclando las pistas con más datos.
+  // Es el «modelo del jugador»: sirve para razonar qué cartas pudo tener, nunca para ver su mano. Devuelve un arreglo de 11 posiciones (0 sin uso).
+  function distribucion(est, ctx, alfa = 3) {
+    const Hv = (est && est.h && est.h.v) || {};
+    const base = ((Hv.base || {})[''] || { c: {} }).c, tb = total(base) || 1;
+    const pb = v => ((base[v] || 0) + 0.5) / (tb + 5);
+    const num = new Array(11).fill(0); let den = 0;
+    for (const combo of COMBOS) {
+      if (!combo.length) continue;
+      const r = (Hv[combo.join('+')] || {})[claveDe(combo, ctx)];
+      if (!r) continue;
+      const t = total(r.c); if (!t) continue;
+      for (let v = 1; v <= 10; v++) num[v] += t * ((r.c[v] || 0) + alfa * pb(v)) / (t + alfa);
+      den += t;
+    }
+    const out = new Array(11).fill(0); let sum = 0;
+    for (let v = 1; v <= 10; v++) { out[v] = den ? (num[v] + 2 * pb(v)) / (den + 2) : pb(v); sum += out[v]; }
+    for (let v = 1; v <= 10; v++) out[v] = Math.max(0.02, out[v] / sum);
+    return out;
+  }
+
   // Estado compacto para guardar en el dispositivo: solo contextos con al menos 2 observaciones.
   function compactar(est) {
     const o = { n: est.n, h: {} };
@@ -130,6 +151,6 @@
     return o;
   }
 
-  const api = { PISTAS, VALOR, contexto, nuevo, aprender, informe, compactar, constantes: { MIN_CLAVE, MIN_PRED, Z_MIN } };
+  const api = { PISTAS, VALOR, contexto, nuevo, aprender, informe, compactar, distribucion, constantes: { MIN_CLAVE, MIN_PRED, Z_MIN } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DonDetector = api;
 })(typeof self !== 'undefined' ? self : this);

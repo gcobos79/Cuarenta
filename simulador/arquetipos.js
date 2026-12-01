@@ -9,6 +9,7 @@ function jugadas(v) {
     const opts = legalCaptures(c, v.table);
     if (opts.length) for (const o of opts) out.push({ c, o }); else out.push({ c, o: [] });
   }
+  if (v.filtroJugadas) { const f = out.filter(v.filtroJugadas); if (f.length) return f; } // opcional: restringe las jugadas (para jugadores con hábitos)
   return out;
 }
 const mejor = (js, f, rnd) => { // elige el de mayor f; desempata al azar

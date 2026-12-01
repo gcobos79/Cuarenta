@@ -20,6 +20,7 @@
     muestrasFijas: 0,    // >0: usa exactamente estas muestras, sin reloj (para el torneo)
     conteoEsperado: false,// true: estima el conteo final con una binomial (en el torneo no rindió mejor)
     sobranMesa: 2,       // cartas que suelen quedar en la mesa al cerrar el ciclo
+    modeloRival: null,   // opcional: función (V) → para cada jugada del rival en la sección, un arreglo p[valor] con la probabilidad de que la juegue (perfil del jugador). El juego no lo usa todavía
     creerSoltar: 0.25,   // probabilidad de aceptar una mano en la que el rival soltó carta pudiendo levantar
   };
 
@@ -70,6 +71,17 @@
             for (const c of [...hand, ...despues]) if (legalCaptures(c, h.mesaAntes).length) { raro = true; break; }
           }
           if (raro && rnd() > P.creerSoltar) continue;
+        }
+        if (P.modeloRival && hist.length && t < 250) {
+          // Con el perfil del rival: una mano es más creíble si explica sus jugadas de esta sección mejor que el azar (elige entre las cartas que tenía).
+          const qs = P.modeloRival(V); let razon = 1;
+          for (let j = 0; j < hist.length && j < qs.length; j++) {
+            const q = qs[j]; if (!q) continue;
+            const tenia = [...hand, ...hist.slice(j + 1).map(x => x.c)];
+            let den = 0; for (const c of tenia) den += q[c.value];
+            razon *= den > 0 ? q[hist[j].c.value] * tenia.length / den : 1;
+          }
+          if (rnd() > Math.min(1, razon / 2)) continue;
         }
         return hand;
       }
