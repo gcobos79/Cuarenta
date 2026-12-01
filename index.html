@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.140</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.141</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -381,7 +381,7 @@
 .match-history{margin-top:16px;padding:14px;border:1px solid #bca16d55;border-radius:12px;background:#101812;text-align:left}
 .match-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .match-history-head strong{font-size:12px;letter-spacing:1.2px;color:#f0d9a9}
-.match-history-list{display:grid;gap:8px;max-height:260px;overflow:auto;padding-right:3px}
+.match-history-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-height:none;overflow:visible;padding-right:3px} /* V1.03.141: sin tope de alto (las tarjetas se despliegan) y sin ensanchar la columna */
 .match-history-item{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:10px;border:1px solid #bca16d33;border-radius:9px;background:#18231b}
 .match-history-winner{font-size:12px;font-weight:800;color:#f3e8d2}
 .match-history-score{font-size:13px;font-weight:800;color:#e4c58d;white-space:nowrap}
@@ -448,6 +448,24 @@
 .audit-game-header strong{display:block;font-size:17px;margin-bottom:5px}
 .audit-report-entry{list-style:none!important;margin:18px 0 6px -20px;padding:12px!important;border:1px solid #9bc6a0;border-radius:9px;background:#15231c;color:#d9ead9}
 .match-history-item{cursor:pointer;text-align:left;width:100%;font:inherit}
+/* V1.03.141 — historial por tarjetas: partida > ciclo > sección > jugadas */
+body:not(.es-admin) .solo-admin{display:none!important}
+.hp,.hc,.hs{border:1px solid #bca16d44;border-radius:10px;background:#18231b;margin:0 0 8px}
+.hc{background:#13201a;margin:6px 0}.hs{background:#0f1a15;margin:6px 0}
+.hp>summary,.hc>summary,.hs>summary,.hj>summary{cursor:pointer;list-style:none;padding:10px 12px}
+.hp>summary::-webkit-details-marker,.hc>summary::-webkit-details-marker,.hs>summary::-webkit-details-marker,.hj>summary::-webkit-details-marker{display:none}
+.hp>summary{font-weight:700;color:#f0dca6;line-height:1.3}.hp>summary:before,.hc>summary:before,.hs-t:before{content:'▸ ';color:#d9c18e}
+.hp[open]>summary:before,.hc[open]>summary:before,.hs[open] .hs-t:before{content:'▾ '}
+.hp-in{padding:0 10px 10px}.hc>summary{font-weight:700;color:#e8c978}
+.hs-t{font-weight:700;color:#f0dca6;margin-bottom:6px}.hs-t small{font-weight:400;opacity:.75}
+.hm{display:flex;align-items:center;gap:6px;margin:3px 0}.hm-n{flex:0 0 76px;font-size:.72rem;line-height:1.15;opacity:.92}
+.hm-c{display:flex;gap:3px;flex-wrap:nowrap}
+.mc{display:inline-block;width:38px;height:57px;border-radius:4px;background:#fff center/100% 100% no-repeat;box-shadow:0 1px 3px #000a}
+.hj{border-top:1px solid #bca16d22}.hj>summary{display:flex;align-items:center;gap:7px;padding:7px 4px;font-size:.84rem;line-height:1.25}
+.hj .ic{flex:0 0 22px;text-align:center}.hj .tx{flex:1;min-width:0}.hj .pt{color:#ffd45a;font-weight:700}.hj .mk{flex:0 0 auto;opacity:.8;font-variant-numeric:tabular-nums}
+.hj pre{margin:0 0 8px;padding:8px;white-space:pre-wrap;font:inherit;font-size:.76rem;background:#0008;border-radius:6px;opacity:.92}
+.ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.uj{margin:4px 0 8px}.uj .hj{border:1px solid #bca16d33;border-radius:8px;background:#18231b;margin:0 0 6px;padding:0 6px}
 .match-history-item:hover,.match-history-item:focus-visible{border-color:#c49b61;background:#223126;outline:2px solid #c49b61;outline-offset:1px}
 @media(max-width:680px){#settings.audit-mode .settings-dialog{padding:18px}#settings.audit-mode .settings-title h2{font-size:27px}#settings.audit-mode #auditLog{padding:10px;margin-top:8px}}
 /* V0.91 — diagnóstico posterior a la partida */
@@ -1346,11 +1364,12 @@ html body .card.foto>*{visibility:hidden!important}
     <div class="match-history-head"><strong>MIS PARTIDAS</strong></div>
     <p class="panel-note">Tus partidas se guardan solo en este dispositivo y solo tú las ves.</p>
     <div class="match-history-head"><strong>PARTIDA ACTUAL</strong></div>
-    <div class="hdb-acciones"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
+    <div class="hdb-acciones solo-admin"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
+    <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
     <p class="panel-note" id="viewCurrentNote"></p>
-    <div class="match-history-head"><strong>PARTIDA ANTERIOR</strong></div>
-    <div class="match-history-list" id="matchHistoryList"><div class="match-history-empty">Todavía no hay una partida anterior.</div></div>
-    <div class="hdb-acciones"><button class="btn secondary" id="copyLastMatch" type="button">COPIAR</button><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR</button></div>
+    <div class="match-history-head"><strong>ÚLTIMAS 5 PARTIDAS</strong></div>
+    <div class="match-history-list" id="matchHistoryList"><div class="match-history-empty">Todavía no hay partidas guardadas.</div></div>
+    <div class="hdb-acciones"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div>
    </div>
    <div class="hdb" id="histDb" hidden>
     <div class="match-history-head"><strong>RESULTADOS DE TODOS LOS JUGADORES · ADMINISTRADOR</strong></div>
@@ -1454,7 +1473,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.140'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.141'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1493,7 +1512,7 @@ try{localStorage.removeItem('donBarajonLevel6AuditV1')}catch(e){} // V1.03: la a
 function renderMatchWins(){const label=firstName();$('#playerScoreLabel').textContent=label?label.toLocaleUpperCase():'TÚ';$('#wins0').textContent=String(matchWins.player);$('#wins1').textContent=String(matchWins.don);}
 function saveMatchWins(){try{localStorage.setItem(MATCH_WINS_KEY,JSON.stringify(matchWins))}catch(e){}renderMatchWins();}
 const MATCH_HISTORY_KEY='donBarajonMatchHistoryV092';
-function readMatchHistory(){try{let raw=localStorage.getItem(MATCH_HISTORY_KEY);if(raw===null){const legacy=JSON.parse(localStorage.getItem('donBarajonMatchHistoryV088')||'[]');if(Array.isArray(legacy)&&legacy.length){const migrated=legacy.filter(x=>x&&typeof x.id==='string'&&typeof x.date==='string'&&[0,1].includes(x.winner)&&Array.isArray(x.score)).map(x=>({...x,legacySummary:true,records:[{kind:'header',text:'PARTIDA ANTERIOR A V0.92\nEste registro conserva el resultado, pero la versión anterior no almacenaba el detalle completo de los movimientos.'},{kind:'result',text:`Resultado conservado: ${x.score[0]} – ${x.score[1]}\nGanador: ${x.winner===0?(x.playerName||'Jugador'):'DON BARAJÓN'}\nFecha: ${x.date}`}]}));localStorage.setItem(MATCH_HISTORY_KEY,JSON.stringify(migrated));raw=JSON.stringify(migrated);}}const rows=JSON.parse(raw||'[]');return Array.isArray(rows)?rows.filter(x=>x&&typeof x.id==='string'&&typeof x.date==='string'&&[0,1].includes(x.winner)&&Array.isArray(x.score)).slice(-1).map(x=>x.levelSwap?x:{...x,level:(x.levelV103?{1:1,2:3,3:2}:{4:1,5:3,6:2})[Number(x.level)]||1,levelSwap:true}):[]}catch(e){return []}} // V1.03: solo se conserva la última partida; el nivel antiguo se convierte a los 3 niveles
+function readMatchHistory(){try{let raw=localStorage.getItem(MATCH_HISTORY_KEY);if(raw===null){const legacy=JSON.parse(localStorage.getItem('donBarajonMatchHistoryV088')||'[]');if(Array.isArray(legacy)&&legacy.length){const migrated=legacy.filter(x=>x&&typeof x.id==='string'&&typeof x.date==='string'&&[0,1].includes(x.winner)&&Array.isArray(x.score)).map(x=>({...x,legacySummary:true,records:[{kind:'header',text:'PARTIDA ANTERIOR A V0.92\nEste registro conserva el resultado, pero la versión anterior no almacenaba el detalle completo de los movimientos.'},{kind:'result',text:`Resultado conservado: ${x.score[0]} – ${x.score[1]}\nGanador: ${x.winner===0?(x.playerName||'Jugador'):'DON BARAJÓN'}\nFecha: ${x.date}`}]}));localStorage.setItem(MATCH_HISTORY_KEY,JSON.stringify(migrated));raw=JSON.stringify(migrated);}}const rows=JSON.parse(raw||'[]');return Array.isArray(rows)?rows.filter(x=>x&&typeof x.id==='string'&&typeof x.date==='string'&&[0,1].includes(x.winner)&&Array.isArray(x.score)).slice(-5).map(x=>x.levelSwap?x:{...x,level:(x.levelV103?{1:1,2:3,3:2}:{4:1,5:3,6:2})[Number(x.level)]||1,levelSwap:true}):[]}catch(e){return []}} // V1.03: solo se conserva la última partida; el nivel antiguo se convierte a los 3 niveles
 let matchHistory=readMatchHistory();
 let auditRecords=[];
 let currentGameStartedAt=null;
@@ -1508,12 +1527,71 @@ if(matchTimerInterval)clearInterval(matchTimerInterval);
 matchTimerInterval=setInterval(updateMatchTimer,250);
 let currentMatchArchiveId=null;
 let viewingArchivedMatch=null;
-function saveMatchHistory(){try{localStorage.setItem(MATCH_HISTORY_KEY,JSON.stringify(matchHistory));renderMatchHistory();return true}catch(e){say('No se pudo guardar el historial completo. El navegador puede haber alcanzado su espacio disponible. No inicies otra partida hasta exportar o liberar espacio.');return false}}
+function saveMatchHistory(){for(;;){try{localStorage.setItem(MATCH_HISTORY_KEY,JSON.stringify(matchHistory));renderMatchHistory();return true}catch(e){if(matchHistory.length>1){matchHistory=matchHistory.slice(1);continue} /* V1.03.141: si no cabe, se descarta la más antigua */ break}}try{say('No se pudo guardar el historial completo. El navegador puede haber alcanzado su espacio disponible. No inicies otra partida hasta exportar o liberar espacio.');}catch(e){}return false}
+/* V1.03.141 — HISTORIAL POR TARJETAS. Cada partida se abre en ciclos, cada ciclo en secciones (con las manos repartidas en cartas reales) y cada sección en jugadas. */
+const nombreCarta=id=>{const q=String(id).split('.');return q[0]+(SU[Number(q[1])]||'')};
+const cartaTxt=id=>`<span class="ct${[1,2].includes(Number(String(id).split('.')[1]))?' rojo':''}">${nombreCarta(id)}</span>`;
+const miniCarta=id=>`<span class="mc" style="background-image:url(cartas/${id}.webp)" role="img" aria-label="${nombreCarta(id)}"></span>`;
+function lineaJugada(r){
+ const don=r.p===1,quien=don?'Don':'Tú',v=(a,b)=>don?a:b,tom=r.t||[];
+ let ic,tx;
+ if(!tom.length){ic='⬇';tx=`<b>${quien}</b> ${v('soltó','soltaste')} ${cartaTxt(r.c)}`}
+ else{ic='⬆';tx=`<b>${quien}</b> ${v('levantó','levantaste')} ${tom.length<=2?tom.map(cartaTxt).join(' '):tom.length+' cartas'} ${v('con su','con tu')} ${cartaTxt(r.c)}`}
+ if(r.ca&&r.li){ic='⭐';tx='Caída y limpia · '+tx}else if(r.ca){ic='⭐';tx='Caída · '+tx}else if(r.li){ic='🧹';tx='Limpia · '+tx}
+ const sc=r.sc||[0,0];
+ return `<span class="ic">${ic}</span><span class="tx">${tx}</span>${r.pt?`<span class="pt">+${r.pt}</span>`:''}<span class="mk">${sc[0]}–${sc[1]}</span>`;
+}
+const escHtml=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function filaJugada(r,archived=true){
+ const d=document.createElement('details');d.className='hj';
+ if(r.p===0||r.p===1){d.innerHTML=`<summary>${lineaJugada(r)}</summary><pre>${escHtml(auditTextForDisplay(r.text||'',archived))}</pre>`}
+ else{const l=String(r.text||'').split('\n').filter(x=>x.trim()),t=(l[1]||l[0]||'').trim();d.innerHTML=`<summary><span class="ic">ℹ️</span><span class="tx">${escHtml(t)}</span></summary><pre>${escHtml(auditTextForDisplay(r.text||'',archived))}</pre>`}
+ return d;
+}
+function manoFila(rotulo,ids){
+ const ord=[...ids].sort((a,b)=>V[a.split('.')[0]]-V[b.split('.')[0]]||a.localeCompare(b));
+ return `<div class="hm"><div class="hm-n">${rotulo}</div><div class="hm-c">${ord.map(miniCarta).join('')}</div></div>`;
+}
+function tarjetaPartida(it){
+ const rec=(it.records||[]).filter(r=>r.kind!=='comment');
+ if(!rec.some(r=>r.kind==='section'&&r.mano))return null; // partida guardada con una versión anterior: se ve como lista larga
+ const ciclos={};
+ rec.forEach(r=>{
+  if(r.kind==='section'){(ciclos[r.cycle]=ciclos[r.cycle]||{secs:{},res:[]}).secs[r.section]={mano:r.mano,mov:[]}}
+  else if(r.kind==='move'){const c=ciclos[r.cycle],sc=c&&c.secs[r.section];if(sc)sc.mov.push(r)}
+  else if(r.kind==='cycle'){const c=ciclos[r.cycle];if(c)c.res.push(r)}
+ });
+ const nom=it.playerName||'Jugador',d=new Date(it.endedAt||it.date),f=Number.isNaN(d.getTime())?'':`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+ const root=document.createElement('details');root.className='hp';
+ root.innerHTML=`<summary>${escHtml(nom)} ${it.score[0]} – ${it.score[1]} Don Barajón · Nivel ${it.level} · ${f}</summary>`;
+ const cuerpo=document.createElement('div');cuerpo.className='hp-in';
+ const acc=document.createElement('div');acc.className='hp-acc';
+ const bv=document.createElement('button');bv.type='button';bv.className='btn secondary';bv.textContent='VER REGISTRO COMPLETO';bv.onclick=()=>openArchivedMatch(it.id);
+ const bc=document.createElement('button');bc.type='button';bc.className='btn secondary';bc.textContent='COPIAR';
+ bc.onclick=async()=>{const ok=await hdbCopiarTexto(textoPartida(it.records,true,`PARTIDA · ${nom} · ${it.score[0]}–${it.score[1]} · Nivel ${it.level} · ${new Date(it.endedAt||it.date).toLocaleString('es-419')}`));toast(ok?'Partida copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
+ acc.append(bv,bc);cuerpo.append(acc);
+ Object.keys(ciclos).map(Number).sort((a,b)=>a-b).forEach(cn=>{
+  const c=ciclos[cn],hc=document.createElement('details');hc.className='hc';
+  hc.innerHTML=`<summary>Ciclo ${cn}</summary>`;
+  Object.keys(c.secs).map(Number).sort((a,b)=>a-b).forEach(sn=>{
+   const sc=c.secs[sn],m=sc.mano||{},hs=document.createElement('details');hs.className='hs';
+   const quienes=['Tú','Don Barajón'],top=m.rep,bot=m.com;
+   hs.innerHTML=`<summary><div class="hs-t">Sección ${sn} <small>· reparte ${quienes[top]===undefined?'':quienes[top]} · comienza ${quienes[bot]===undefined?'':quienes[bot]}</small></div>${m.h?manoFila(`${quienes[top]}<br><small>reparte</small>`,m.h[top])+manoFila(`${quienes[bot]}<br><small>comienza</small>`,m.h[bot]):''}</summary>`;
+   const lista=document.createElement('div');sc.mov.forEach(r=>lista.append(filaJugada(r)));hs.append(lista);hc.append(hs);
+  });
+  c.res.forEach(r=>{const x=document.createElement('details');x.className='hj';x.innerHTML=`<summary><span class="ic">📊</span><span class="tx">Resumen del ciclo ${cn}</span></summary><pre>${escHtml(r.text||'')}</pre>`;hc.append(x)});
+  cuerpo.append(hc);
+ });
+ root.append(cuerpo);return root;
+}
 function renderMatchHistory(){
- const list=$('#matchHistoryList');if(!list)return; // V1.03: ya no hay historial, solo las jugadas de la última partida
- if(!matchHistory.length){list.innerHTML='<div class="match-history-empty">Todavía no hay una última partida.</div>';return;}
+ const list=$('#matchHistoryList');if(!list)return;
+ if(!matchHistory.length){list.innerHTML='<div class="match-history-empty">Todavía no hay partidas guardadas.</div>';return;}
  list.innerHTML='';
  [...matchHistory].reverse().forEach(item=>{
+  let t=null;try{t=tarjetaPartida(item)}catch(e){t=null}
+  if(t){list.append(t);return}
+  // Partida guardada con una versión anterior: se mantiene la fila de siempre (lista larga).
   const date=new Date(item.endedAt||item.date);const dateText=Number.isNaN(date.getTime())?item.date:date.toLocaleString('es-419',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
   const row=document.createElement('button');row.type='button';row.className='match-history-item';
   const winner=document.createElement('div');winner.className='match-history-winner';winner.textContent=item.winner===0?(item.playerName||'TÚ'):'DON BARAJÓN';
@@ -1522,6 +1600,16 @@ function renderMatchHistory(){
   row.append(winner,score,meta);row.onclick=()=>openArchivedMatch(item.id);list.append(row);
  });
 }
+/* Partida en curso: solo las dos últimas jugadas de la mesa (para quien se distrajo o duda de algo). El registro completo queda para el dueño. */
+function renderUltimasJugadas(){
+ const box=$('#ultimasJugadas');if(!box)return;
+ const mov=auditRecords.filter(r=>r.kind==='move'&&(r.p===0||r.p===1)).slice(-2);
+ box.innerHTML='';
+ if(!S.started||!mov.length)return;
+ const t=document.createElement('div');t.className='panel-note';t.textContent='Últimas dos jugadas:';box.append(t);
+ mov.forEach(r=>box.append(filaJugada(r,false)));
+}
+
 function archiveCurrentMatch(winner,analysis){
  const endedAt=new Date().toISOString();
  const startedAt=currentGameStartedAt||endedAt;
@@ -1530,7 +1618,7 @@ function archiveCurrentMatch(winner,analysis){
  records.push({kind:'result',text:`GANADOR: ${winner===0?(playerName()||'Jugador'):'DON BARAJÓN'}\nMARCADOR FINAL: ${score[0]} – ${score[1]}\nFecha y hora de finalización: ${new Date(endedAt).toLocaleString('es-419')}`});
  records.push({kind:'analysis',text:analysis.html});
  const item={id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,winner,playerName:playerName()||'Jugador',score,level:Number(S.aiLevel||preferredAiLevel),date:endedAt,startedAt,endedAt,records,analysisHtml:analysis.html,levelSwap:true};
- matchHistory=[item]; // V1.03: el historial solo guarda la última partida
+ matchHistory=[...matchHistory,item].slice(-5); // V1.03.141: se guardan las últimas 5 partidas (la más reciente al final)
  saveMatchHistory();
  return item;
 }
@@ -2001,8 +2089,9 @@ function renderAuditRecords(records=auditRecords,archived=false,item=null){
  $('#auditCount').textContent=String(records.filter(x=>!['cycle-marker','stage','section','header'].includes(x.kind)).length);
  list.scrollTop=list.scrollHeight;
 }
-function appendAuditRecord(text,className='',section=S.section,cycle=S.cycleNo){
+function appendAuditRecord(text,className='',section=S.section,cycle=S.cycleNo,extra=null){
  const row={kind:className==='cycle-audit-entry'?'cycle':'move',cycle:Number(cycle)||1,section:Number(section)||1,text:String(text)};
+ if(extra)Object.assign(row,extra); // V1.03.141: datos de la jugada para la vista por tarjetas del historial
  auditRecords.push(row);renderAuditRecords();
 }
 function appendCycleSectionMarkers(cycle,section){
@@ -2011,10 +2100,13 @@ function appendCycleSectionMarkers(cycle,section){
  renderAuditRecords();
 }
 function resetAuditHistory(){auditRecords=[];viewingArchivedMatch=null;renderAuditRecords();}
-function logMove(t){
+function logMove(t,extra){
  // El historial de consulta registra jugadas públicas, nunca las manos ocultas.
- appendAuditRecord(t,'',S.section,S.cycleNo);
+ appendAuditRecord(t,'',S.section,S.cycleNo,extra);
+ try{if(typeof renderUltimasJugadas==='function')renderUltimasJugadas()}catch(e){}
 }
+/* V1.03.141: las manos repartidas se guardan en el registro de la sección, pero solo se muestran cuando la partida ya terminó. */
+function adjuntaMano(){if(!S||S.hands[0].length!==5||S.hands[1].length!==5)return;const sr=[...auditRecords].reverse().find(r=>r.kind==='section');if(sr&&!sr.mano)sr.mano={rep:S.dealer,com:1-S.dealer,h:[S.hands[0].map(x=>x.id),S.hands[1].map(x=>x.id)]}}
 let toastTimer=null;
 function toast(t,duration=2300,warning=false){
  if(!warning&&typeof isPhoneUI==='function'&&isPhoneUI()&&typeof metaMessage==='function'){metaMessage(t);return} // V1.03.13: en el celular vertical los avisos salen en la línea superior de la mesa
@@ -2223,7 +2315,7 @@ function activateGame(){
   const preStartRecords=auditRecords.filter(r=>r.kind==='move');
   auditRecords=[];
   auditRecords.push({kind:'header',text:`NUEVO JUEGO\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${S.aiLevel}${S.rule38?'\nRegla «38 que no juegan»: activada':''}${S.falta4?'\nRegla «4 de falta»: activada':''}\nFecha y hora de inicio: ${started.toLocaleString('es-419')}`});
-  appendCycleSectionMarkers(S.cycleNo,S.section);
+  appendCycleSectionMarkers(S.cycleNo,S.section);try{adjuntaMano()}catch(e){}
   auditRecords.push(...preStartRecords);
  }
  lockSetup(true);
@@ -2255,7 +2347,7 @@ function terminateGame(){
 }
 
 function dealSection(){if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
-let first=1-S.dealer;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[first].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[S.dealer].push(S.deck.shift()); /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
+let first=1-S.dealer;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[first].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[S.dealer].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
 function miniCard(c){
  return `<div class="card ${c.color}${isFace(c)?' figcard':''} foto" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${pipOrFig(c)}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
 }
@@ -2576,7 +2668,7 @@ CAÍDA: ${caida?'SÍ (+2)':'NO'} · LIMPIA: ${limpia?(blocked38?'SÍ (sin puntos
 PUNTOS DE LA JUGADA: ${pts}
 MARCADOR ANTES: ${scoreBefore[0]}–${scoreBefore[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}
 ${detail}`;
-  logMove(auditMove);
+  logMove(auditMove,{p,c:c.id,t:take.map(x=>x.id),ca:!!caida,li:!!limpia,pt:pts,sc:[S.score[0],S.score[1]]});
  if(p===0){
   const pendingDon=[...gameMoveHistory].reverse().find(x=>x.player===1&&!x.response);
   if(pendingDon){
@@ -3444,7 +3536,7 @@ $('#hdbActualizar').onclick=hdbCargar;
 $('#hdbSinAdmin').onchange=hdbCargar;
 document.querySelectorAll('.hdb-chip').forEach(c=>{c.onclick=()=>{hdbDias=Number(c.dataset.d);hdbCargar()}});
 document.querySelectorAll('.hdb-vista').forEach(b=>{b.onclick=()=>hdbMostrarVista(b.dataset.v)});
-function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';$('#copyLastMatch').disabled=!matchHistory.length;$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();}
+function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();}
 $('#settingsBtn').onclick=()=>{$('#settings').classList.remove('hidden');viewingArchivedMatch=null;setAuditMode(false);setPanelView(null);setSettingsTab(S.started?'prefs':settingsTab);renderMatchHistory();blink8($('#helpBtn'))};
 $('#closeSettings').onclick=()=>{$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)};
 $('#settings').addEventListener('click',e=>{if(e.target.id==='settings'){ $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)}});
@@ -3453,7 +3545,6 @@ $('#falta4Switch').onclick=()=>{if(S.started)return;falta4Enabled=!falta4Enabled
 $('#settingsTabs').addEventListener('click',e=>{const b=e.target.closest('.settings-tab');if(b&&!b.hidden)setSettingsTab(b.dataset.tab)});
 const textoPartida=(records,archived,cab)=>cab+'\n\n'+(records||[]).filter(r=>r.kind!=='comment').map(r=>r.kind==='analysis'?plainFromHtml(r.text):(r.kind==='cycle-marker'||r.kind==='section')?'\n'+r.text:auditTextForDisplay(r.text||'',archived)).join('\n').trim();
 $('#copyCurrentLog').onclick=async()=>{if(!auditRecords.length)return;const d=currentGameStartedAt?new Date(currentGameStartedAt).toLocaleString('es-419'):'';const ok=await hdbCopiarTexto(textoPartida(auditRecords,false,`PARTIDA ACTUAL · ${playerName()||'Jugador'} · Nivel ${S.aiLevel||preferredAiLevel}${d?' · Inicio: '+d:''}`));toast(ok?'Partida actual copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
-$('#copyLastMatch').onclick=async()=>{const it=matchHistory[0];if(!it)return;const ok=await hdbCopiarTexto(textoPartida(it.records,true,`PARTIDA ANTERIOR · ${it.playerName||'Jugador'} · ${it.score[0]}–${it.score[1]} · Nivel ${it.level} · ${new Date(it.endedAt||it.date).toLocaleString('es-419')}`));toast(ok?'Partida anterior copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
 $('#viewCurrentLog').onclick=()=>{viewingArchivedMatch=null;setPanelView(null);setAuditMode(true)};
 $('#viewBack').onclick=()=>{if($('#settings').classList.contains('audit-mode')){setAuditMode(false);setPanelView(null);setSettingsTab('hist')}else setPanelView(null)};
 
@@ -3553,7 +3644,7 @@ $('#modeBtn').onclick=()=>{if(S.started)return;location.href='amigos/?v='+Date.n
 $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.contains('hidden'))return;return $('#endGame').onclick()}if(nivelCerradoVista(Number($('#aiLevel').value)||1)){volverNivelAbierto();return} /* V1.03.99/110: el botón gris devuelve al último nivel abierto */if(finCerrado){finCerrado=false;prepareNewGame()} /* V1.03.45: después de CERRAR la pantalla final */goFullscreen();return start.apply(this,arguments)}; // V1.03.02: pantalla completa (solo celulares/tabletas Android; el iPhone no la permite)
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
 $('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0;const end=await gamePanel({title:'TERMINAR PARTIDA',text:sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
-$('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las jugadas de la última partida? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
+$('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las partidas guardadas? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
 function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
 render();$('#aiLevel').value=String(preferredAiLevel);updateLevelLabel();renderMatchWins();
