@@ -32,3 +32,4 @@
   30 días (60 si comentó). Botón fijo en Preferencias.
 - **Invitación a compartir:** mensaje del día tras 5 días de uso, cada 21 días (60 si pulsó COMPARTIR); abre `openShare()`.
 - **Perfil de juego (Solo V1.03.139):** siempre activo, sin interruptor; botón VER MI PERFIL en Preferencias. Solo registra contadores del jugador, por nombre y nivel, en `localStorage` (`donBarajonPerfilV1`); Don Barajón no los usa. Se calcula al terminar la sección (`perfilSeccion()`), nunca con cartas ocultas. Plan y etapas en `motor/PLAN-PERFILES.md`.
+- **Detector de patrones (Solo V1.03.140, modo sombra):** `motor/detector.js` + `detObservar()` en `play()`; solo datos públicos, predice antes y aprende después; se muestra en VER MI PERFIL; Don no lo usa. Prueba: `node simulador/detector-prueba.js 30 60`.
