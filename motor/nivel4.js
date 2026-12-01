@@ -244,7 +244,9 @@
       }
       return resultado(ctx);
     }
-    return { elegir, elegirSinTrabar, config: P };
+    // Valor de una jugada contra una mano concreta del rival (con las cartas ya a la vista). Solo para evaluar a posteriori; el juego nunca lo usa para decidir.
+    function valor(V, cand, manoRival) { return crearBuscador(V).evaluar(cand, manoRival); }
+    return { elegir, elegirSinTrabar, valor, config: P };
   }
 
   const api = { crear, DEFAULTS };

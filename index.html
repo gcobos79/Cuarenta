@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.142</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.143</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -464,7 +464,8 @@ body:not(.es-admin) .solo-admin{display:none!important}
 .hj{border-top:1px solid #bca16d22}.hj>summary{display:flex;align-items:center;gap:7px;padding:7px 4px;font-size:.84rem;line-height:1.25}
 .hj .ic{flex:0 0 22px;text-align:center}.hj .tx{flex:1;min-width:0}.hj .pt{color:#ffd45a;font-weight:700}.hj .mk{flex:0 0 auto;opacity:.8;font-variant-numeric:tabular-nums}
 .hj pre{margin:0 0 8px;padding:8px;white-space:pre-wrap;font:inherit;font-size:.76rem;background:#0008;border-radius:6px;opacity:.92}
-.ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:nowrap;margin:8px 0 2px}.hp-acc .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:.78rem}
+.ev-informe{white-space:pre-wrap;font:inherit;font-size:.8rem;line-height:1.4;background:#0008;border:1px solid #bca16d33;border-radius:8px;padding:10px;margin:0 0 12px}
 .uj{margin:4px 0 8px}.uj .hj{border:1px solid #bca16d33;border-radius:8px;background:#18231b;margin:0 0 6px;padding:0 6px}
 .match-history-item:hover,.match-history-item:focus-visible{border-color:#c49b61;background:#223126;outline:2px solid #c49b61;outline-offset:1px}
 @media(max-width:680px){#settings.audit-mode .settings-dialog{padding:18px}#settings.audit-mode .settings-title h2{font-size:27px}#settings.audit-mode #auditLog{padding:10px;margin-top:8px}}
@@ -1372,6 +1373,9 @@ html body .card.foto>*{visibility:hidden!important}
     <div class="hdb-acciones"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div>
    </div>
    <div class="hdb" id="histDb" hidden>
+    <div class="match-history-head"><strong>EVALUACIÓN DEL PERFIL · EXPERIMENTAL</strong></div>
+    <div class="hdb-acciones"><button class="btn secondary" id="evalCopiar" type="button">COPIAR INFORME</button></div>
+    <pre class="ev-informe" id="evalPerfil"></pre>
     <div class="match-history-head"><strong>RESULTADOS DE TODOS LOS JUGADORES · ADMINISTRADOR</strong></div>
     <p class="panel-note">Solo resultados (marcador, ganador y nivel) de las partidas de Solo y de Amigos. El detalle de cada partida no se guarda en el servidor. Solo lo ves tú, como administrador.</p>
     <div class="hdb-chips" role="group" aria-label="Periodo"><button type="button" class="hdb-chip on" data-d="1">HOY</button><button type="button" class="hdb-chip" data-d="3">3 DÍAS</button><button type="button" class="hdb-chip" data-d="5">5 DÍAS</button><button type="button" class="hdb-chip" data-d="0">TODOS</button></div>
@@ -1464,8 +1468,8 @@ html body .card.foto>*{visibility:hidden!important}
 })();
 </script>
 <script src="audio/index.js"></script>
-<script src="motor/detector.js?v=V1.03.140"></script><!-- V1.03.140: detector de patrones en modo sombra (motor/detector.js) -->
-<script src="motor/nivel4.js?v=V1.03.85"></script><!-- V1.03.84: Nivel 4 · Leyenda (motor/nivel4.js) -->
+<script src="motor/detector.js?v=V1.03.143"></script><!-- V1.03.140: detector de patrones en modo sombra (motor/detector.js) -->
+<script src="motor/nivel4.js?v=V1.03.143"></script><!-- V1.03.84: Nivel 4 · Leyenda (motor/nivel4.js) -->
 <script>
 const R=['A','2','3','4','5','6','7','J','Q','K'],SU=['♠','♥','♦','♣'],V=Object.fromEntries(R.map((r,i)=>[r,i+1]));
 // V1.03.20: estado de la línea de avisos (se declara al principio para que prepareNewGame pueda usarlo durante el arranque)
@@ -1473,7 +1477,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.142'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.143'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1569,7 +1573,7 @@ function tarjetaPartida(it){
  const bv=document.createElement('button');bv.type='button';bv.className='btn secondary';bv.textContent='VER REGISTRO COMPLETO';bv.onclick=()=>openArchivedMatch(it.id);
  const bc=document.createElement('button');bc.type='button';bc.className='btn secondary';bc.textContent='COPIAR';
  bc.onclick=async()=>{const ok=await hdbCopiarTexto(textoPartida(it.records,true,`PARTIDA · ${it.playerName||'Jugador'} · ${it.score[0]}–${it.score[1]} · Nivel ${it.level} · ${new Date(it.endedAt||it.date).toLocaleString('es-419')}`));toast(ok?'Partida copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
- acc.append(bv,bc);cuerpo.append(acc);
+ acc.append(bv,bc); /* V1.03.143: los botones van al final de la partida, debajo de los ciclos */
  Object.keys(ciclos).map(Number).sort((a,b)=>a-b).forEach(cn=>{
   const c=ciclos[cn],hc=document.createElement('details');hc.className='hc';
   hc.innerHTML=`<summary>Ciclo ${cn}</summary>`;
@@ -1582,7 +1586,7 @@ function tarjetaPartida(it){
   c.res.forEach(r=>{const x=document.createElement('details');x.className='hj';x.innerHTML=`<summary><span class="ic">📊</span><span class="tx">Resumen del ciclo ${cn}</span></summary><pre>${escHtml(r.text||'')}</pre>`;hc.append(x)});
   cuerpo.append(hc);
  });
- root.append(cuerpo);return root;
+ cuerpo.append(acc);root.append(cuerpo);return root;
 }
 function renderMatchHistory(){
  const list=$('#matchHistoryList');if(!list)return;
@@ -1997,6 +2001,7 @@ let perfilUlt=null;
 function perfilSeccion(){
  if(!perfilOn||!S||!donSecHist||perfilUlt===donSecHist)return;
  try{detGuardar()}catch(e){}
+ try{evCerrarSeccion()}catch(e){}
  const mis=donSecHist.filter(x=>x.p===0);
  if(mis.length<5)return; // sección incompleta: no se cuenta
  perfilUlt=donSecHist;
@@ -2049,6 +2054,121 @@ function detTexto(){
  Object.keys(g).sort().forEach(l=>{const inf=DonDetector.informe(g[l],4);out.push(N[l]+' · '+g[l].n+' jugadas observadas: '+(inf.length?'\n'+inf.map(x=>'  • '+x.texto+' (acertó '+x.aciertos+' de '+x.predicciones+')').join('\n'):'todavía no veo un patrón fiable.'))});
  return out.length?'\n\nPatrones que he detectado en ti (solo observo; todavía no los uso para jugar):\n'+out.join('\n'):'';
 }
+/* V1.03.143 — EVALUACIÓN DEL PERFIL (modo sombra, experimental). Don Barajón NO usa el perfil para jugar.
+   Al terminar cada sección, con las cartas de los dos ya a la vista, se repasa cada decisión de Don con el motor de Leyenda DOS veces: sin perfil y con el modelo del jugador
+   (la base de patrones tal como estaba al empezar la sección). Si eligen distinto, se comparan las dos jugadas con la mano real del rival: ¿cuál habría salido mejor?
+   También se califica cada jugada del jugador (pérdida frente a la mejor) para dar más peso a quien juega bien. Solo cuentan las partidas terminadas. Informe en HISTÓRICOS (solo dueño). */
+const EVAL_KEY='donBarajonEvalPerfilV1',EV_MUESTRAS=32,EV_META=200;
+let evSnaps=[],evEstIni=null,evCola=Promise.resolve(),evJuego=[];
+function evSnap(p){
+ if(!perfilOn||!S||!S.started)return;
+ const c=a=>(a||[]).slice(),k=donSecHist.length;
+ if(evSnaps.length&&evSnaps[evSnaps.length-1].k===k)evSnaps.pop(); // misma jugada intentada otra vez
+ evSnaps.push({k,p,hands:[c(S.hands[0]),c(S.hands[1])],table:c(S.table),captured:[c(S.captured[0]),c(S.captured[1])],score:c(S.score),section:S.section,cycleNo:S.cycleNo,dealer:S.dealer,
+  rule38:!!S.rule38,falta4:!!S.falta4,rondaClaimed:c(S.rondaClaimed),rondaVal:c(S.rondaVal),rondaFall:c(S.rondaFall),s1Captured:c(S.s1Captured||[false,false]),
+  hist:donSecHist.map(x=>({p:x.p,c:x.c,capturo:x.capturo,n:x.n,mesaAntes:x.mesaAntes})),last:S.lastPlayed?{player:S.lastPlayed.player,card:S.lastPlayed.card}:null});
+}
+function evIniciarSeccion(){
+ evSnaps=[];evEstIni=null;
+ if(!perfilOn||!window.DonDetector)return;
+ try{evEstIni=JSON.parse(JSON.stringify(detEstado()))}catch(e){evEstIni=null} // el perfil tal como estaba al empezar la sección (sin mirar hacia adelante)
+}
+const evJug=(hand,table)=>{const o=[];for(const c of hand){const op=legalCaptures(c,table);if(op.length)op.forEach(x=>o.push({c,o:x}));else o.push({c,o:[]})}return o};
+const evMismo=(a,b)=>a.c.id===b.c.id&&a.o.map(x=>x.id).sort().join()===b.o.map(x=>x.id).sort().join();
+const evRng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function evVista(sn,dummyRival,miSeat){ // vista para el motor: «yo» es el asiento 1; el rival solo aporta cuántas cartas le quedan
+ const sw=a=>miSeat===1?[a[0],a[1]]:[a[1],a[0]],fl=x=>miSeat===1?x:1-x,hist=sn.hist.map(x=>({...x,p:fl(x.p)}));
+ const hands=sw(sn.hands).map((h,i)=>i===1?h:(dummyRival||h));
+ return{table:sn.table,section:sn.section,cycleNo:sn.cycleNo,rule38:sn.rule38,falta4:sn.falta4,hands,captured:sw(sn.captured),score:sw(sn.score),
+  rondaClaimed:sw(sn.rondaClaimed),rondaVal:sw(sn.rondaVal),rondaFall:sw(sn.rondaFall),s1Captured:sw(sn.s1Captured),dealer:fl(sn.dealer),
+  lastPlayed:sn.last?{player:fl(sn.last.player),card:sn.last.card}:null,historial:hist,played:[0,1].map(q=>hist.filter(x=>x.p===q).map(x=>x.c))};
+}
+function evModelo(est){
+ return V=>{const all=V.historial||[],out=[];
+  all.forEach((h,i)=>{if(h.p!==0)return;out.push(DonDetector.distribucion(est,DonDetector.contexto({abre:i===0,mesaN:h.mesaAntes.length,sec:V.section,ult:i>0&&all[i-1].p===1?all[i-1].c.value:0,dif:V.score[0]-V.score[1],jug:all.slice(0,i).filter(x=>x.p===0).length})))});
+  return out};
+}
+const evPausa=()=>new Promise(r=>setTimeout(r,25));
+async function evSeccion(snaps,moves,est,nivel){
+ if(!window.DonNivel4||!window.DonDetector||!est)return null;
+ if(moves.filter(m=>m.p===0).length<5||moves.filter(m=>m.p===1).length<5)return null; // sección incompleta
+ const reglas={makeDeck,legalCaptures,conteo:(a,b,d)=>cardCountPointsExpected(a,b,d)};
+ const mk=(seed,modelo)=>DonNivel4.crear(reglas,{muestrasFijas:EV_MUESTRAS,random:evRng(seed),modeloRival:modelo||null});
+ const base=mk(1);if(!base.valor)return null; // motor viejo en caché
+ const r={nivel,N:0,adv:[],loss:{sum:0,n:0,near:0,grave:0}};
+ for(const sn of snaps){
+  const j=sn.k,mv=moves[j];if(!mv||mv.p!==sn.p)continue;
+  if(sn.p===1){ // decisión de Don: sin perfil frente a con perfil
+   const cand=evJug(sn.hands[1],sn.table);
+   if(cand.length<2||!sn.hist.some(x=>x.p===0))continue;
+   const rival=moves.filter((m,q)=>q>j&&m.p===0).map(m=>m.c);
+   const V=evVista(sn,new Array(sn.hands[0].length).fill(null).map(()=>({})),1); // del rival solo se usa cuánto le queda
+   const A=mk(7+j).elegir(V),B=mk(7+j,evModelo(est)).elegir(V);
+   r.N++;
+   if(!evMismo(A,B)){const e=mk(1);r.adv.push(e.valor(evVista(sn,rival,1),B,rival)-e.valor(evVista(sn,rival,1),A,rival))}
+  }else{ // jugada del jugador: ¿qué tan cerca de la mejor?
+   const cand=evJug(sn.hands[0],sn.table);
+   if(cand.length<2)continue;
+   const rival=moves.filter((m,q)=>q>j&&m.p===1).map(m=>m.c),V=evVista(sn,rival,0),e=mk(1);
+   const ids=(mv.t||[]).slice().sort().join(),vals=cand.map(x=>e.valor(V,x,rival));
+   const ix=cand.findIndex(x=>x.c.id===mv.c.id&&x.o.map(y=>y.id).sort().join()===ids);
+   if(ix<0)continue;
+   const L=Math.max(...vals)-vals[ix];r.loss.sum+=L;r.loss.n++;if(L<0.15)r.loss.near++;if(L>1)r.loss.grave++;
+  }
+  await evPausa();
+ }
+ return r;
+}
+const evPesoNivel=n=>({1:.25,2:.5,3:1,4:1}[n]||.25);
+function evCerrarSeccion(){
+ if(!perfilOn||!window.DonNivel4||!window.DonDetector)return;
+ const snaps=evSnaps.slice(),moves=donSecHist.map(x=>({p:x.p,c:x.c,t:x.t||[]})),est=evEstIni,nivel=Number(S.aiLevel||preferredAiLevel)||1;
+ evSnaps=[];
+ if(!est)return;
+ evCola=evCola.then(()=>evSeccion(snaps,moves,est,nivel)).then(r=>{if(r)evJuego.push(r)}).catch(()=>{});
+}
+function evLeer(){try{return JSON.parse(localStorage.getItem(EVAL_KEY)||'{}')||{}}catch(e){return{}}}
+function evCerrarJuego(ganador){
+ const nom=perfilNombre(),puntos=[Math.min(40,S.score[0]),Math.min(40,S.score[1])];
+ evCola=evCola.then(()=>{
+  const juego=evJuego;evJuego=[];if(!juego.length)return;
+  const dif=puntos[1]-puntos[0],wRes=ganador===0?1:(dif<=8?.7:.3);
+  const d=evLeer(),g=(d[nom]=d[nom]||{});
+  juego.forEach(r=>{
+   const u=g[r.nivel]=g[r.nivel]||{secs:0,N:0,D:0,mej:0,pe:0,ig:0,w:0,w2:0,wa:0,wa2:0,ls:0,ln:0,near:0,grave:0};
+   const lm=r.loss.n?r.loss.sum/r.loss.n:null,wCal=lm===null?.5:lm<.4?1:lm<1?.6:.25,w=evPesoNivel(r.nivel)*wCal*wRes;
+   u.secs++;u.N+=r.N;u.ls+=r.loss.sum;u.ln+=r.loss.n;u.near+=r.loss.near;u.grave+=r.loss.grave;
+   r.adv.forEach(a=>{u.D++;if(a>.01)u.mej++;else if(a<-.01)u.pe++;else u.ig++;u.w+=w;u.w2+=w*w;u.wa+=w*a;u.wa2+=w*a*a});
+  });
+  try{localStorage.setItem(EVAL_KEY,JSON.stringify(d))}catch(e){}
+ }).catch(()=>{});
+}
+function evInforme(){
+ const nom=perfilNombre(),g=evLeer()[nom]||{},N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'},niv=Object.keys(g).sort();
+ const t={secs:0,N:0,D:0,mej:0,pe:0,ig:0,w:0,w2:0,wa:0,wa2:0,ls:0,ln:0,near:0,grave:0};
+ niv.forEach(l=>Object.keys(t).forEach(k=>t[k]+=g[l][k]||0));
+ const pc=(a,b)=>b?Math.round(100*a/b)+' %':'—',f=(x,n=2)=>(x>=0?'+':'')+x.toFixed(n);
+ const out=['EVALUACIÓN DEL PERFIL · '+(nom||'jugador')+' · Don Barajón NO lo usa para jugar'];
+ if(!t.secs)return out.concat(['','Todavía no hay secciones evaluadas. Se evalúan al terminar cada sección de una partida terminada, en cualquier nivel.']).join('\n');
+ const m=t.w?t.wa/t.w:0,varp=t.w?Math.max(0,t.wa2/t.w-m*m):0,neff=t.w2?t.w*t.w/t.w2:0,se=neff?Math.sqrt(varp/neff):0,lo=m-1.96*se,hi=m+1.96*se;
+ let ver;
+ if(t.w<EV_META)ver='SIN DATOS SUFICIENTES — van '+Math.round(t.w)+' de '+EV_META+' ocasiones ponderadas (ocasiones en que el perfil habría decidido distinto)';
+ else if(lo>0)ver='SIRVE — el perfil mejora a Leyenda con confianza del 95 %';
+ else ver='NO SIRVE — no se demuestra una mejora (no se usa)';
+ out.push('','VEREDICTO: '+ver,'');
+ out.push('Regla fijada de antemano: se usaría solo con al menos '+EV_META+' ocasiones ponderadas y ventaja media positiva con el 95 % de confianza por encima de cero.','');
+ out.push('Decisiones de Don evaluadas: '+t.N+' (en '+t.secs+' secciones).');
+ out.push('En '+t.D+' ('+pc(t.D,t.N)+') el perfil habría decidido distinto.');
+ out.push('De esas: mejor '+t.mej+' ('+pc(t.mej,t.D)+') · peor '+t.pe+' ('+pc(t.pe,t.D)+') · igual '+t.ig+' ('+pc(t.ig,t.D)+').');
+ if(t.D)out.push('Ventaja media (ponderada) por decisión distinta: '+f(m)+' puntos, intervalo 95 %: '+f(lo)+' a '+f(hi)+'. Por decisión evaluada: '+f(t.N?m*t.D/t.N:0,3)+' puntos.');
+ if(t.ln)out.push('','Calidad del jugador: pérdida media '+(t.ls/t.ln).toFixed(2)+' puntos por jugada · casi óptimas '+pc(t.near,t.ln)+' · errores graves '+pc(t.grave,t.ln)+' (sobre '+t.ln+' jugadas con alternativas).');
+ out.push('','Por nivel (peso del nivel: Normal 0,25 · Avanzado 0,5 · Experto 1 · Leyenda 1; además pesan la calidad de las jugadas y el resultado de la partida):');
+ niv.forEach(l=>{const u=g[l];out.push('  '+N[l]+': '+u.secs+' secciones · '+u.D+' decisiones distintas ('+u.mej+' mejor, '+u.pe+' peor, '+u.ig+' igual) · peso acumulado '+u.w.toFixed(1)+(u.ln?' · pérdida media '+(u.ls/u.ln).toFixed(2):''))});
+ out.push('','Limitaciones: es una medición con la mano real del rival y con el motor de Leyenda como juez; una jugada suelta no prueba nada. Los datos son de este dispositivo.');
+ try{const dt=detTexto();if(dt)out.push(dt)}catch(e){}
+ return out.join('\n');
+}
+function evPintar(){const el=$('#evalPerfil');if(el)el.textContent=evInforme()}
 function perfilTexto(){
  const u=perfilLeer()[perfilNombre()];if(!u||!Object.keys(u).length)return'Todavía no hay datos de este nombre. Juega unas partidas.';
  const pc=(a,b)=>b?Math.round(100*a/b)+'% ('+b+')':'sin datos';
@@ -2346,7 +2466,7 @@ function terminateGame(){
  prepareNewGame();
 }
 
-function dealSection(){if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
+function dealSection(){if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);try{evIniciarSeccion()}catch(e){}if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
 let first=1-S.dealer;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[first].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[S.dealer].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
 function miniCard(c){
  return `<div class="card ${c.color}${isFace(c)?' figcard':''} foto" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${pipOrFig(c)}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
@@ -2555,6 +2675,7 @@ async function commit(p,c,take,choiceAudit=null){
  if(!S.started)return;
  const session=gameSession;
  lockSetup(true);
+ try{evSnap(p)}catch(e){} /* V1.03.143: foto del estado antes de la jugada, para evaluar el perfil al terminar la sección */
  const handBefore=[...S.hands[p]];
  const tableBefore=[...S.table];
  const scoreBefore=[...S.score];
@@ -2630,7 +2751,7 @@ async function commit(p,c,take,choiceAudit=null){
  rule38After(p,before38);
  S.lastPlayed={player:p,card:c};
  if(p===0)try{detObservar(c,take,tableBefore,before38)}catch(e){} /* V1.03.140: el detector observa la jugada del jugador (modo sombra) */
- donSecHist.push({p,c,capturo:take.length>0,n:take.length,mesaAntes:tableBefore}); // V1.03.84: jugadas públicas de la sección, para el Nivel 4
+ donSecHist.push({p,c,capturo:take.length>0,n:take.length,t:take.map(x=>x.id),mesaAntes:tableBefore}); // V1.03.84: jugadas públicas de la sección, para el Nivel 4
  if(take.length&&S.section===1&&S.s1Captured)S.s1Captured[p]=true; // V1.03: quién levantó cartas en la primera mano
  if(caida&&S.rondaClaimed[1-p]&&S.rondaVal&&S.rondaVal[1-p]===c.value)S.rondaFall[p]=true; // V1.03: caída sobre una carta de la ronda reclamada
  S.turn=1-p;
@@ -3370,7 +3491,7 @@ function lanzarFuegos(grande){
  }
  requestAnimationFrame(cuadro);
 }
-function finish(p,title){try{perfilSeccion()}catch(e){}
+function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catch(e){}
  snapClear();
  try{if(S.firstPlayer===0||S.firstPlayer===1)localStorage.setItem(LAST_FIRST_KEY,String(S.firstPlayer))}catch(e){} // V1.03.17: se recuerda quién comenzó esta partida para alternar en la siguiente
  const analysis=analyzeCompletedGame(p);
@@ -3536,7 +3657,7 @@ $('#hdbActualizar').onclick=hdbCargar;
 $('#hdbSinAdmin').onchange=hdbCargar;
 document.querySelectorAll('.hdb-chip').forEach(c=>{c.onclick=()=>{hdbDias=Number(c.dataset.d);hdbCargar()}});
 document.querySelectorAll('.hdb-vista').forEach(b=>{b.onclick=()=>hdbMostrarVista(b.dataset.v)});
-function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();}
+function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(ownerUnlocked)evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();}
 $('#settingsBtn').onclick=()=>{$('#settings').classList.remove('hidden');viewingArchivedMatch=null;setAuditMode(false);setPanelView(null);setSettingsTab(S.started?'prefs':settingsTab);renderMatchHistory();blink8($('#helpBtn'))};
 $('#closeSettings').onclick=()=>{$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)};
 $('#settings').addEventListener('click',e=>{if(e.target.id==='settings'){ $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)}});
@@ -3545,6 +3666,7 @@ $('#falta4Switch').onclick=()=>{if(S.started)return;falta4Enabled=!falta4Enabled
 $('#settingsTabs').addEventListener('click',e=>{const b=e.target.closest('.settings-tab');if(b&&!b.hidden)setSettingsTab(b.dataset.tab)});
 const textoPartida=(records,archived,cab)=>cab+'\n\n'+(records||[]).filter(r=>r.kind!=='comment').map(r=>r.kind==='analysis'?plainFromHtml(r.text):(r.kind==='cycle-marker'||r.kind==='section')?'\n'+r.text:auditTextForDisplay(r.text||'',archived)).join('\n').trim();
 $('#copyCurrentLog').onclick=async()=>{if(!auditRecords.length)return;const d=currentGameStartedAt?new Date(currentGameStartedAt).toLocaleString('es-419'):'';const ok=await hdbCopiarTexto(textoPartida(auditRecords,false,`PARTIDA ACTUAL · ${playerName()||'Jugador'} · Nivel ${S.aiLevel||preferredAiLevel}${d?' · Inicio: '+d:''}`));toast(ok?'Partida actual copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
+$('#evalCopiar').onclick=async()=>{const ok=await hdbCopiarTexto(evInforme());toast(ok?'Informe copiado.':'No se pudo copiar. Prueba otra vez.',3000)};
 $('#viewCurrentLog').onclick=()=>{viewingArchivedMatch=null;setPanelView(null);setAuditMode(true)};
 $('#viewBack').onclick=()=>{if($('#settings').classList.contains('audit-mode')){setAuditMode(false);setPanelView(null);setSettingsTab('hist')}else setPanelView(null)};
 
