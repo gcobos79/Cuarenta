@@ -1,0 +1,119 @@
+# Plan de perfiles de jugador — Cuarenta · Don Barajón
+
+Estado: **plan, sin código.** Nada de esto está en el juego. Redactado el 01-12-2026 a partir de las conversaciones con el dueño del proyecto.
+
+## 1. Alcance
+
+- **Uno contra uno** (Solo contra Don Barajón y Amigos). No hay parejas ni cuatro jugadores.
+- **Reglas del juego tal como están** (ronda de 2 puntos, regla del 38, 4 de falta, escaleras, caída, limpia, conteo). El plan no discute reglas.
+- Objetivo a largo plazo: que Don Barajón (Experto y Leyenda) **conozca el estilo de cada jugador y lo aproveche**, sin hacer trampa.
+
+## 2. Reglas que no se rompen
+
+1. **Don nunca usa las cartas ocultas del jugador para decidir.** Tampoco para auditorías. Lo que Don sepa de la mano del jugador viene solo de lo que ya se vio en la mesa.
+2. **Todo cálculo que necesite la mano completa se hace al terminar la sección**, cuando las 5 cartas de cada jugador ya están a la vista, y se aplica solo a las secciones y partidas siguientes. Nunca en la sección en curso.
+3. **Datos locales:** contadores por nombre, guardados en el dispositivo. No se suben a la base de datos.
+4. **Sin manipulación psicológica.** Quedan fuera del plan los mensajes pensados para desequilibrar al jugador y la lectura de frustración para explotarla. Si se detecta frustración, el uso permitido es suavizar el tono de Don.
+5. **Una jugada aislada no prueba nada.** Un patrón existe solo si se repite y mejora la predicción.
+
+## 3. Qué se mide
+
+Cada medida se calcula **solo en jugadas con alternativas reales**: si el jugador tenía una única jugada posible, no cuenta. Cada una guarda dos contadores: ocasiones y veces. Mínimo de ocasiones antes de considerarla fiable: **30**.
+
+### A. Estilo (describe cómo juega; no mide si juega bien)
+
+| Id | Patrón | Fórmula | Se calcula |
+|---|---|---|---|
+| A1 | Protección | Jugadas que no dejan caída ni limpia al rival ÷ jugadas con alternativas | Fin de sección |
+| A2 | Ataque | Jugadas que arriesgan por más puntos o cartas ÷ jugadas con alternativas | Fin de sección |
+| A3 | Carta alta o baja | Posición de la carta jugada entre sus 5 cartas | Fin de sección |
+| A4 | Codicia | Veces que elige la captura que levanta más cartas ÷ ocasiones con varias capturas | Al jugar |
+| A5 | Captura mínima | Veces que elige levantar menos cartas ÷ ocasiones con varias capturas | Al jugar |
+| A6 | Reserva | Turnos que conserva un valor antes de jugarlo | Fin de sección |
+| A7 | Construcción de mesa | Jugadas que dejan parejas, sumas o escaleras ÷ jugadas con alternativas | Al jugar |
+| A8 | Bloqueo | Jugadas que interrumpen una escalera de la mesa ÷ ocasiones | Al jugar |
+| A9 | Cambio de estilo | Diferencia entre su estilo de la última sección y su perfil | Fin de sección |
+
+### B. Efectividad (si el estilo le da resultados)
+
+| Id | Patrón | Fórmula |
+|---|---|---|
+| B1 | Caídas por ocasión | Caídas ÷ veces que tuvo una carta que la permitía |
+| B2 | Limpias por ocasión | Limpias ÷ veces que la mesa podía quedar vacía |
+| B3 | Caídas cortadas | Veces que el rival le cortó un plan armado ÷ planes armados |
+| B4 | Caída por valor | Tasa de caída de cada valor |
+| B5 | Cartas levantadas por sección | Promedio contra el esperado |
+
+### C. Habilidad (cuánto se acerca a la mejor jugada)
+
+| Id | Patrón | Fórmula |
+|---|---|---|
+| C1 | **Pérdida esperada por jugada** | El motor de Leyenda evalúa cada jugada del jugador al terminar la sección, con todas las cartas ya a la vista, y calcula los puntos esperados perdidos frente a la mejor alternativa. Se guarda un promedio por partida. **Es la medida principal de habilidad.** |
+| C2 | Jugadas casi óptimas | % de jugadas con pérdida menor a 0,15 puntos |
+| C3 | Errores graves | % de jugadas con pérdida mayor a 1 punto |
+
+### D. Memoria (estimación, no medición exacta)
+
+| Id | Patrón | Fórmula |
+|---|---|---|
+| D1 | Cartas agotadas | Si ya salieron las 4 copias de un valor, ¿deja ese valor en la mesa sin protegerlo? Se compara con quien no recuerda. |
+| D2 | Riesgo según lo que queda | ¿Se protege más cuando quedan copias sin ver? |
+| D3 | Conteo de cartas | En la última sección, ¿busca levantar 20 o 21 cuando le conviene? |
+
+### E. Marcador
+
+| Id | Patrón | Fórmula |
+|---|---|---|
+| E1 | Riesgo según marcador | Su nivel de ataque cuando gana, empata y pierde |
+| E2 | Cierre | Su comportamiento cerca de 38 y de 40 |
+
+## 4. Lo que se descarta, y por qué
+
+- **Parejas (10 patrones):** el juego es uno contra uno.
+- **Tiempo de respuesta y lectura de frustración:** señales ruidosas (teléfono bloqueado, llamadas). Se podrán registrar más adelante solo para suavizar el tono, nunca para explotar.
+- **Psicología de engaño y «detector de trampas» como patrón propio:** con los datos de un jugador no se distingue una trampa de un descarte normal. Se estudiará solo con simulación.
+- **Fórmulas genéricas de valor** (V = P + C + D + E − R): sin parámetros medidos no sirven. Se usa el motor de Leyenda, que ya calcula puntos esperados.
+- **Reconstruir «matrices de probabilidad»:** Leyenda ya lo hace muestreando manos posibles.
+
+## 5. Etapas y criterios de paso
+
+**Etapa 0 — Medir si hay algo que ganar (sin tocar el juego).**
+- Crear con el simulador jugadores de prueba: defensivo, codicioso, carta alta, carta baja, «cae en cebos», aleatorio.
+- Medir cuánto gana hoy Leyenda contra cada uno.
+- **Pasa a la etapa 1 solo si** Leyenda pierde o empata de forma clara con alguno (huecos explotables).
+
+**Etapa 1 — Registrar** (solo contadores, sin usarlos).
+- A, B, C y D en todos los niveles, por nombre, en el dispositivo. Los niveles bajos se etiquetan aparte, porque el jugador juega distinto contra un rival débil.
+- Duración: unas semanas de partidas reales.
+- **Pasa a la etapa 2 cuando** haya al menos 20 partidas de un mismo jugador.
+
+**Etapa 2 — Analizar.**
+- ¿Qué patrones son estables entre partidas? ¿Cuáles **predicen** la jugada siguiente mejor que un modelo sin perfil?
+- **Pasa a la etapa 3 si** el perfil mejora la predicción de forma clara en al menos 3 patrones.
+
+**Etapa 3 — Usar** (solo Experto y Leyenda).
+- Ponderar las manos posibles del rival según su perfil, con pesos pequeños al inicio, que crecen con la evidencia y envejecen si el jugador cambia.
+- Verificar con el simulador antes de publicar: no puede empeorar contra un jugador sin perfil.
+- Se aplica la regla de `CLAUDE.md`: medir con `simulador/torneo.js` antes de cambiar la dificultad.
+
+**Etapa 4 (opcional) — Planes que cruzan secciones.**
+- Hoy Leyenda calcula hasta el final de la sección. Armar la mesa para cobrar varias secciones después (por ejemplo, dejar 1, 2, 4, 5, 6, 7, J, Q, K y jugar un 3) requeriría mirar más lejos, con costo de tiempo. Solo si la etapa 0 y los datos reales muestran que ocurre a menudo.
+
+## 6. Datos y privacidad
+
+- Se guarda por nombre: contadores (ocasiones y veces) y un promedio de pérdida esperada por partida. Unos pocos KB.
+- No se guardan jugadas completas ni cartas.
+- Todo queda en el dispositivo. Usar partidas de otros jugadores para buscar patrones de «buenos jugadores» **requiere aviso visible y permiso**, nombres fuera, y no se hará sin eso. Hoy la base solo guarda resultados de unas 150 partidas: no alcanza.
+
+## 7. Ideas del dueño que quedan registradas
+
+- Armar la mesa para cobrar una gran limpia con una carta final (ver etapa 4).
+- Trampas con cebos (ver etapa 0).
+- Memoria del jugador como señal de habilidad (ver D).
+- Distinguir al jugador defensivo del de ataque (ver A1, A2).
+
+## 8. Sin decidir
+
+- Cuántos nombres distintos soporta un mismo dispositivo antes de mezclarse.
+- Si el perfil debe olvidarse con el tiempo, y en cuánto.
+- Si el jugador puede ver o borrar su perfil (recomendado: sí, en Configuración).
