@@ -82,6 +82,8 @@ Cada medida se calcula **solo en jugadas con alternativas reales**: si el jugado
 - Medir cuánto gana hoy Leyenda contra cada uno.
 - **Pasa a la etapa 1 solo si** Leyenda pierde o empata de forma clara con alguno (huecos explotables).
 
+**Resultado de la etapa 0 (01-12-2026): no pasa a la etapa 1.** Leyenda (24 muestras por jugada, 400 partidas por rival, sin regla del 38 ni «4 de falta», barajado uniforme) gana: aleatorio 99,5 %, carta alta 99,8 %, carta baja 99,5 %, codicioso 91,0 %, captura mínima 90,3 %, «cae en cebos» 87,8 %, **defensivo 76,5 %** (IC95 72,3–80,7). No pierde ni empata con ninguno. Límites: los rivales son bots simples, no humanos; no se midió el barajado «una sí, una no». Scripts: `simulador/arquetipos.js` y `simulador/etapa0.js` (`node etapa0.js 4 400 '{"muestrasFijas":24}'`). Siguiente paso útil si se quiere insistir: un bot defensivo más fuerte.
+
 **Etapa 1 — Registrar** (solo contadores, sin usarlos).
 - A, B, C y D en todos los niveles, por nombre, en el dispositivo. Los niveles bajos se etiquetan aparte, porque el jugador juega distinto contra un rival débil.
 - Duración: unas semanas de partidas reales.
