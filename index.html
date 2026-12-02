@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.144</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.145</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -465,6 +465,10 @@ body:not(.es-admin) .solo-admin{display:none!important}
 .hj .ic{flex:0 0 22px;text-align:center}.hj .tx{flex:1;min-width:0}.hj .pt{color:#ffd45a;font-weight:700}.hj .mk{flex:0 0 auto;opacity:.8;font-variant-numeric:tabular-nums}
 .hj pre{margin:0 0 8px;padding:8px;white-space:pre-wrap;font:inherit;font-size:.76rem;background:#0008;border-radius:6px;opacity:.92}
 .ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:nowrap;margin:8px 0 2px}.hp-acc .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:.78rem}
+.hsubtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#settings .hsub-tab{flex:1 1 30%;width:auto!important;min-width:0;padding:9px 6px;border-radius:10px!important;border:1px solid #c9a45c!important;background:#171b17!important;color:#f0d9a9!important;font:800 10.5px "DM Sans",sans-serif;letter-spacing:.05em;cursor:pointer}
+#settings .hsub-tab.active{background:linear-gradient(180deg,#ffe27a,#e0b13a)!important;color:#2a1706!important;border-color:#fff3b0!important}
+#panelHist .hsub-off,#settings .hsub-tab[hidden]{display:none!important}
 .ev-informe{white-space:pre-wrap;font:inherit;font-size:.8rem;line-height:1.4;background:#0008;border:1px solid #bca16d33;border-radius:8px;padding:10px;margin:0 0 12px}
 .uj{margin:4px 0 8px}.uj .hj{border:1px solid #bca16d33;border-radius:8px;background:#18231b;margin:0 0 6px;padding:0 6px}
 .match-history-item:hover,.match-history-item:focus-visible{border-color:#c49b61;background:#223126;outline:2px solid #c49b61;outline-offset:1px}
@@ -1361,7 +1365,15 @@ html body .card.foto>*{visibility:hidden!important}
   </section>
   <button id="masAbajo" type="button" aria-label="Ver más abajo" tabindex="-1">↓</button>
   <section class="settings-tabpanel" id="panelHist" role="tabpanel">
-   <div class="mis-partidas" id="misPartidas">
+   <div class="hsubtabs" id="histSubtabs" role="tablist" aria-label="Secciones del historial">
+    <button type="button" class="hsub-tab active" data-st="mis" role="tab" aria-selected="true">MIS PARTIDAS</button>
+    <button type="button" class="hsub-tab" data-st="perfil" role="tab" aria-selected="false">PERFIL</button>
+    <button type="button" class="hsub-tab solo-admin" data-st="eval" role="tab" aria-selected="false">EVALUACIÓN</button>
+    <button type="button" class="hsub-tab solo-admin" data-st="res" role="tab" aria-selected="false">RESULTADOS</button>
+    <button type="button" class="hsub-tab solo-admin" data-st="com" role="tab" aria-selected="false">COMENTARIOS</button>
+    <button type="button" class="hsub-tab solo-admin" data-st="gal" role="tab" aria-selected="false">GALARDONES</button>
+   </div>
+   <div class="mis-partidas" id="misPartidas" data-sub="mis">
     <div class="match-history-head"><strong>MIS PARTIDAS</strong></div>
     <p class="panel-note">Tus partidas se guardan solo en este dispositivo y solo tú las ves.</p>
     <div class="match-history-head"><strong>PARTIDA ACTUAL</strong></div>
@@ -1372,15 +1384,27 @@ html body .card.foto>*{visibility:hidden!important}
     <div class="match-history-list" id="matchHistoryList"><div class="match-history-empty">Todavía no hay partidas guardadas.</div></div>
     <div class="hdb-acciones"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div>
    </div>
+   <div class="hsub-perfil" data-sub="perfil">
+    <div class="match-history-head"><strong>TU PERFIL DE JUEGO</strong></div>
+    <p class="panel-note">Lo que Don Barajón ha anotado de tu estilo en este dispositivo. No se sube a ningún sitio y Don no lo usa para jugar.</p>
+    <pre class="ev-informe" id="perfilSubTxt"></pre>
+   </div>
    <div class="hdb" id="histDb" hidden>
+    <div data-sub="eval">
     <div class="match-history-head"><strong>EVALUACIÓN DEL PERFIL · EXPERIMENTAL</strong></div>
     <div class="hdb-acciones"><button class="btn secondary" id="evalCopiar" type="button">COPIAR INFORME</button></div>
     <pre class="ev-informe" id="evalPerfil"></pre>
+    </div>
+    <div data-sub="res">
     <div class="match-history-head"><strong>RESULTADOS DE TODOS LOS JUGADORES · ADMINISTRADOR</strong></div>
     <p class="panel-note">Solo resultados (marcador, ganador y nivel) de las partidas de Solo y de Amigos. El detalle de cada partida no se guarda en el servidor. Solo lo ves tú, como administrador.</p>
     <div class="hdb-chips" role="group" aria-label="Periodo"><button type="button" class="hdb-chip on" data-d="1">HOY</button><button type="button" class="hdb-chip" data-d="3">3 DÍAS</button><button type="button" class="hdb-chip" data-d="5">5 DÍAS</button><button type="button" class="hdb-chip" data-d="0">TODOS</button></div>
+    </div>
+    <div data-sub="res com">
     <label class="hdb-opc"><input type="checkbox" id="hdbSinAdmin" checked><span>Ocultar al administrador (mis partidas)</span></label>
-    <div class="hdb-vistas" role="tablist" aria-label="Vista"><button type="button" class="hdb-vista on" data-v="res" role="tab">RESUMEN</button><button type="button" class="hdb-vista" data-v="par" role="tab">PARTIDAS</button><button type="button" class="hdb-vista" data-v="jug" role="tab">JUGADORES</button><button type="button" class="hdb-vista" data-v="com" role="tab">COMENTARIOS</button></div>
+    </div>
+    <div data-sub="res">
+    <div class="hdb-vistas" role="tablist" aria-label="Vista"><button type="button" class="hdb-vista on" data-v="res" role="tab">RESUMEN</button><button type="button" class="hdb-vista" data-v="par" role="tab">PARTIDAS</button><button type="button" class="hdb-vista" data-v="jug" role="tab">JUGADORES</button></div>
     <div id="hdbVres" aria-live="polite"></div>
     <div id="hdbVpar" hidden>
      <div id="hdbLista" aria-live="polite"></div>
@@ -1390,10 +1414,14 @@ html body .card.foto>*{visibility:hidden!important}
      <h4 class="hdb-h4">CONTROL DE ASES</h4>
      <div id="hdbAses" aria-live="polite"></div>
     </div>
-    <div id="hdbVcom" hidden><div id="hdbComentarios" aria-live="polite"></div></div>
     <button class="btn secondary" id="hdbActualizar" type="button">ACTUALIZAR HISTORIAL</button>
+    </div>
+    <div data-sub="com">
+    <div class="match-history-head"><strong>COMENTARIOS DE LOS JUGADORES · ADMINISTRADOR</strong></div>
+    <div id="hdbVcom" hidden><div id="hdbComentarios" aria-live="polite"></div></div>
+    </div>
    </div>
-   <div class="admin-pruebas" id="adminPruebas" hidden>
+   <div class="admin-pruebas" id="adminPruebas" data-sub="gal" hidden>
     <div class="match-history-head"><strong>PRUEBA DE GALARDONES · SOLO ADMINISTRADOR</strong></div>
     <p class="panel-note">Es una vista previa: no cambia tu avance real ni el marcador.</p>
     <div class="ap-fila"><span>Pantalla final al ganar · Normal</span><button type="button" data-ap="final" data-n="1" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="3">3 DE 3 + AS</button></div>
@@ -1477,7 +1505,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.144'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.145'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3657,7 +3685,26 @@ $('#hdbActualizar').onclick=hdbCargar;
 $('#hdbSinAdmin').onchange=hdbCargar;
 document.querySelectorAll('.hdb-chip').forEach(c=>{c.onclick=()=>{hdbDias=Number(c.dataset.d);hdbCargar()}});
 document.querySelectorAll('.hdb-vista').forEach(b=>{b.onclick=()=>hdbMostrarVista(b.dataset.v)});
-function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(ownerUnlocked)evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();}
+/* V1.03.145 — HISTÓRICOS en sub-pestañas. Todos ven MIS PARTIDAS y PERFIL; el dueño ve además EVALUACIÓN, RESULTADOS, COMENTARIOS y GALARDONES. */
+let histSub='mis';
+const HIST_SOLO_DUENO=['eval','res','com','gal'];
+function histSetSub(sub){
+ const galTab=document.querySelector('#histSubtabs [data-st="gal"]');if(galTab)galTab.hidden=!ADMIN_PRUEBAS_ON; // GALARDONES solo si la prueba de galardones está activada
+ if(HIST_SOLO_DUENO.includes(sub)&&!ownerUnlocked)sub='mis';
+ if(sub==='gal'&&!ADMIN_PRUEBAS_ON)sub='mis';
+ histSub=sub;
+ document.querySelectorAll('#histSubtabs .hsub-tab').forEach(b=>{const on=b.dataset.st===sub;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+ document.querySelectorAll('#panelHist [data-sub]').forEach(e=>e.classList.toggle('hsub-off',!e.dataset.sub.split(' ').includes(sub)));
+ try{
+  if(sub==='perfil'){const t=$('#perfilSubTxt');if(t)t.textContent=perfilTexto()}
+  else if(sub==='eval')evPintar();
+  else if(sub==='res')hdbMostrarVista(['res','par','jug'].includes(hdbVista)?hdbVista:'res');
+  else if(sub==='com')hdbMostrarVista('com');
+  else if(sub==='mis')renderUltimasJugadas();
+ }catch(e){}
+}
+document.querySelectorAll('#histSubtabs .hsub-tab').forEach(b=>{b.onclick=()=>histSetSub(b.dataset.st)});
+function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(ownerUnlocked)evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();try{histSetSub(histSub)}catch(e){}}
 $('#settingsBtn').onclick=()=>{$('#settings').classList.remove('hidden');viewingArchivedMatch=null;setAuditMode(false);setPanelView(null);setSettingsTab(S.started?'prefs':settingsTab);renderMatchHistory();blink8($('#helpBtn'))};
 $('#closeSettings').onclick=()=>{$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)};
 $('#settings').addEventListener('click',e=>{if(e.target.id==='settings'){ $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)}});
