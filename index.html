@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.149</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.150</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -476,6 +476,15 @@ body:not(.es-revision) .solo-rev{display:none!important} /* V1.03.146: el histó
 @media(max-width:680px){#settings.audit-mode .settings-dialog{padding:18px}#settings.audit-mode .settings-title h2{font-size:27px}#settings.audit-mode #auditLog{padding:10px;margin-top:8px}}
 /* V0.91 — diagnóstico posterior a la partida */
 #victory .dialog{width:min(720px,94vw);max-height:88vh;overflow:auto}
+/* V1.03.150 — ventana con las cuatro cartas iguales de Don Barajón (antes de la pantalla final) */
+#cuatroIguales{z-index:60}
+#cuatroIguales .cuatro-dialog{width:min(420px,94vw);padding:18px 14px 16px;text-align:center}
+#cuatroIguales .cuatro-tit{margin:0 0 12px;color:#e8c978;font:700 .95rem "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#cuatroIguales .cuatro-cartas{display:flex;gap:8px;justify-content:center;margin:0 0 16px;--pw:62px;--ph:93px}
+#cuatroIguales .cuatro-cartas .card{width:var(--pw)!important;height:var(--ph)!important;flex:0 0 auto;position:relative!important;transform:none!important;margin:0!important;animation:cuatroPop .45s ease-out both}
+#cuatroIguales .cuatro-cartas .card:nth-child(2){animation-delay:.08s}#cuatroIguales .cuatro-cartas .card:nth-child(3){animation-delay:.16s}#cuatroIguales .cuatro-cartas .card:nth-child(4){animation-delay:.24s}
+@keyframes cuatroPop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+#cuatroIguales #cuatroCerrar{min-width:140px}
 .postgame-analysis{margin:14px 0 16px;padding:14px;text-align:left;background:#111a13;border:1px solid #8b754e;border-radius:12px}
 .postgame-analysis h3{margin:0 0 8px;color:#e5c38f;font-size:17px}
 .postgame-analysis p{margin:7px 0;color:#e8e0d0;font-size:13px;line-height:1.55}
@@ -1450,6 +1459,7 @@ html[data-nivel="3"] .board{background:linear-gradient(145deg,#230f15,#10070a)}
  </div>
 </div>
 <div class="overlay hidden" id="choices"><div class="dialog"><h2>ELIGE TU CAPTURA</h2><div class="choice" id="choiceList"></div><button class="btn secondary" id="cancelChoice">CANCELAR</button></div></div>
+<div class="overlay hidden" id="cuatroIguales" role="dialog" aria-modal="true" aria-label="Cuatro cartas iguales de Don Barajón"><div class="dialog cuatro-dialog"><p class="cuatro-tit">Cartas de Don Barajón</p><div class="cuatro-cartas" id="cuatroCartas"></div><button id="cuatroCerrar" type="button" class="btn">CERRAR</button></div></div>
 <div class="overlay hidden" id="victory"><div class="dialog victory-dialog"><button id="victoryX" type="button" aria-label="Cerrar">✕</button><h2 id="winner">VICTORIA</h2><p id="finalScore"></p><p class="victory-note" id="victoryNote" hidden></p><p class="streak-note" id="streakNote" hidden></p><section class="postgame-analysis" id="postGameAnalysis" aria-live="polite" hidden></section><div class="victory-actions"><button id="again">CONTINUAR</button><button id="levelUp" type="button" hidden></button></div><button id="victoryClose" type="button">CERRAR</button></div></div>
 <div class="overlay hidden" id="help"><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="help-title"><h2 id="helpTitle">AYUDA</h2><button class="btn secondary" id="helpClose" type="button">CERRAR</button></div><div class="help-scroll"><nav class="help-index" id="helpIndex" aria-label="Índice de la ayuda"></nav><div id="helpBody"></div></div></div></div>
 <div class="panel-wrap hidden" id="rondaPanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="rpTitle"><h3 id="rpTitle">¡TIENES RONDA!</h3><div class="ronda-cards" id="rpCards"></div><p id="rpText">¿Deseas cobrarla? Suma 2 puntos.</p><p class="ronda-nota">Si respondes NO, ya no podrás cobrarla en esta sección.</p><div class="gp-actions"><button class="btn secondary" id="rpNo" type="button">NO</button><button class="btn start-btn" id="rpYes" type="button">SÍ</button></div></div></div>
@@ -1513,7 +1523,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.149'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.150'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3527,6 +3537,14 @@ function lanzarFuegos(grande){
  }
  requestAnimationFrame(cuadro);
 }
+function ventanaCuatroIguales(mano,cb){
+ const cnt={};(mano||[]).forEach(c=>{cnt[c.value]=(cnt[c.value]||0)+1});
+ const v=Object.keys(cnt).find(k=>cnt[k]===4),cartas=(mano||[]).filter(c=>String(c.value)===v),ov=$('#cuatroIguales');
+ if(!ov||cartas.length!==4){cb();return}
+ $('#cuatroCartas').innerHTML=cartas.map(c=>card(c)).join('');
+ ov.classList.remove('hidden');
+ $('#cuatroCerrar').onclick=()=>{ov.classList.add('hidden');$('#cuatroCerrar').onclick=null;cb()};
+}
 function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catch(e){}
  snapClear();
  try{if(S.firstPlayer===0||S.firstPlayer===1)localStorage.setItem(LAST_FIRST_KEY,String(S.firstPlayer))}catch(e){} // V1.03.17: se recuerda quién comenzó esta partida para alternar en la siguiente
@@ -3545,8 +3563,10 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
   try{queueResult(buildResultRecord(p))}catch(e){} // V1.03: el resultado se envía al marcador general (formulario de Google)
  }
  lockSetup(false);$('#beginGame').disabled=true;$('#endGame').disabled=true;
- say(p===0?'La partida terminó a tu favor. Revisa el diagnóstico estratégico y el registro de movimientos.':'La partida terminó a favor de Don Barajón. Puedes revisar el diagnóstico y el registro.');
- donCommentsThisMove=0;if(donPersonality)donSpeak(donGameVerdict(p));else natSay(natEndText(p,title)); // V1.03: valoración final de Don (modo natural: quién gana, sin valoración)
+ /* V1.03.150: con cuatro cartas iguales de Don, primero se muestra la ventana con sus cartas; la frase de Don va con la pantalla final */
+ const esCuatro=p===1&&/CUATRO/.test(title||'');
+ const hablar=()=>{say(p===0?'La partida terminó a tu favor. Revisa el diagnóstico estratégico y el registro de movimientos.':'La partida terminó a favor de Don Barajón. Puedes revisar el diagnóstico y el registro.');donCommentsThisMove=0;if(donPersonality)donSpeak(donGameVerdict(p));else natSay(natEndText(p,title)); /* V1.03: valoración final de Don (modo natural: quién gana, sin valoración) */};
+ if(!esCuatro)hablar();
  auditRecords.push({kind:'result',text:`GANADOR: ${p===0?(playerName()||'Jugador'):'DON BARAJÓN'}\nMARCADOR FINAL: ${Math.min(40,S.score[0])} – ${Math.min(40,S.score[1])}\nFecha y hora de finalización: ${new Date().toLocaleString('es-419')}`});
  renderAuditRecords();
  S.started=false;
@@ -3558,11 +3578,15 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
  showLevelUp(p);
  if(p===0&&lastRachaInfo&&lastRachaInfo.completada&&lastRachaInfo.nivel<4){const sl=$('#aiLevel');sl.value=String(lastRachaInfo.nivel+1);sl.oninput()} // V1.03.43: tras el as, el nivel pasa al siguiente (el jugador puede volver a cambiarlo)
  renderMatchHistory();
+ const mostrarFinal=()=>{
  { const sn=$('#streakNote'); // V1.03.40: aviso de racha en la pantalla final
   if(sn&&lastRachaInfo){const x=textoRacha(lastRachaInfo);sn.innerHTML=x.html;sn.classList.toggle('lost',x.lost);sn.hidden=false}else if(sn)sn.hidden=true; }
  $('#victory').classList.remove('hidden');
  if(p===0)lanzarFuegos(!!(lastRachaInfo&&lastRachaInfo.completada)); // V1.03.40: estrellitas al ganar
  if(lastRachaInfo&&lastRachaInfo.completada){renderMedalla();const nv=lastRachaInfo.nivel;setTimeout(()=>{if(!document.getElementById('victory').classList.contains('hidden'))abrirCeremonia(nv,true)},1100)} // V1.03.41: ceremonia de entrega del as
+ if(esCuatro)hablar();
+ };
+ if(esCuatro)ventanaCuatroIguales(S.hands[p],mostrarFinal);else mostrarFinal();
 }
 function setAuditMode(enabled){
  const root=$('#settings'),dialog=root.querySelector('.settings-dialog');
