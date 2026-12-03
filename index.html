@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.152</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.153</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1396,6 +1396,11 @@ html[data-nivel="3"] .board{background:linear-gradient(145deg,#230f15,#10070a)}
    </div>
    <div class="mis-partidas" id="misPartidas" data-sub="mis">
     <div class="match-history-head solo-rev"><strong>MIS PARTIDAS</strong></div>
+    <div class="match-history-head solo-rev"><strong>GUARDAR PARTIDA</strong></div>
+    <div class="hdb-acciones solo-rev"><button class="btn start-btn" id="svSeguir" type="button">💾 GUARDAR Y SEGUIR</button><button class="btn secondary" id="svSalir" type="button">GUARDAR Y SALIR</button></div>
+    <p class="panel-note solo-rev" id="svNota">Guarda esta partida tal como está, con su registro. No cuenta como derrota.</p>
+    <div class="match-history-head solo-rev"><strong id="svTitulo">PARTIDAS GUARDADAS</strong></div>
+    <div class="match-history-list solo-rev" id="svLista"></div>
     <div class="match-history-head"><strong>PARTIDA ACTUAL</strong></div>
     <div class="hdb-acciones solo-rev"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
     <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
@@ -1524,7 +1529,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.152'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.153'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3755,7 +3760,7 @@ function histSetSub(sub){
  }catch(e){}
 }
 document.querySelectorAll('#histSubtabs .hsub-tab').forEach(b=>{b.onclick=()=>histSetSub(b.dataset.st)});
-function refreshHistTab(){const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(esRevision())evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();try{histSetSub(histSub)}catch(e){}}
+function refreshHistTab(){try{if(esRevision())svPintar()}catch(e){}const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(esRevision())evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();try{histSetSub(histSub)}catch(e){}}
 $('#settingsBtn').onclick=()=>{$('#settings').classList.remove('hidden');viewingArchivedMatch=null;setAuditMode(false);setPanelView(null);setSettingsTab(S.started?'prefs':settingsTab);renderMatchHistory();blink8($('#helpBtn'))};
 $('#closeSettings').onclick=()=>{$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)};
 $('#settings').addEventListener('click',e=>{if(e.target.id==='settings'){ $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)}});
@@ -4553,6 +4558,92 @@ async function offerResume(){
  }else snapRestore(x);
 }
 setTimeout(()=>{offerResume()},900);
+
+// ===== V1.03.153: PARTIDAS GUARDADAS A MANO (solo con « » en el nombre o con la clave). Hasta 5, en este dispositivo.
+// Cada una guarda lo mismo que la copia automática (estado de la partida, con las manos solo para restaurarla; no se muestran ni se usan para decidir jugadas) más el registro de jugadas.
+// Guardar de nuevo la misma partida reemplaza su copia. Guardar y salir no cuenta como derrota. La copia automática de arriba no cambia.
+const SV_KEY='donBarajonGuardadasV1',SV_MAX=5;
+function svValida(x){
+ try{
+  const s=x&&x.S;if(!x||x.v!==1||!x.id||!s||typeof s!=='object'||s.started!==true)return false;
+  const lists=[s.deck,s.hands&&s.hands[0],s.hands&&s.hands[1],s.table,s.captured&&s.captured[0],s.captured&&s.captured[1]];
+  if(!lists.every(Array.isArray))return false;
+  const all=lists.flat();if(all.length!==40)return false;
+  const ids=new Set();for(const c of all){if(!c||typeof c.id!=='string'||typeof c.rank!=='string'||typeof c.suit!=='string'||!Number.isFinite(c.value)||ids.has(c.id))return false;ids.add(c.id)}
+  if(!(s.turn===0||s.turn===1)||![1,2,3,4].includes(Number(s.aiLevel))||!Array.isArray(s.score)||!s.score.every(Number.isFinite)||s.score.some(v=>v<0||v>=40))return false;
+  if(!(s.section>=1&&s.section<=4)||!Number.isFinite(s.cycleNo))return false;
+  return !!(s.hands[0].length||s.hands[1].length);
+ }catch(e){return false}
+}
+function svLeer(){try{const a=JSON.parse(localStorage.getItem(SV_KEY)||'[]');return Array.isArray(a)?a.filter(svValida):[]}catch(e){return []}}
+function svEscribir(a){try{localStorage.setItem(SV_KEY,JSON.stringify(a));return true}catch(e){return false}}
+// Guarda la partida en curso. Devuelve true si quedó guardada (y avisa si no).
+function svGuardar(){
+ if(!S.started||!$('#victory').classList.contains('hidden')){toast('No hay una partida en curso para guardar.',3000,true);return false}
+ if(S.busy||S.pending||!$('#choices').classList.contains('hidden')||(!S.hands[0].length&&!S.hands[1].length)){toast('Espera a que termine la jugada y vuelve a pulsar.',3000,true);return false}
+ const id=String(currentGameStartedAt||'')+'|'+S.aiLevel;
+ let a=svLeer();const ya=a.some(x=>x.id===id);
+ if(!ya&&a.length>=SV_MAX){toast(`Ya tienes ${SV_MAX} partidas guardadas. Borra una para guardar otra.`,4000,true);return false}
+ const reg={v:1,id,t:Date.now(),moves:gameMoveHistory.length+resumedMoves,pm:jugadasJugador(),started:currentGameStartedAt,S:JSON.parse(JSON.stringify(S)),audit:JSON.parse(JSON.stringify(auditRecords))};
+ a=a.filter(x=>x.id!==id);a.push(reg);
+ if(!svEscribir(a)){toast('No se pudo guardar: el dispositivo no tiene espacio. Borra una partida guardada.',4500,true);return false}
+ svPintar();return true;
+}
+function svTexto(x){
+ const d=new Date(x.t),hoy=new Date(),ayer=new Date(Date.now()-864e5),mismo=(a,b)=>a.toDateString()===b.toDateString();
+ const hora=d.toLocaleTimeString('es-419',{hour:'numeric',minute:'2-digit'});
+ const dia=mismo(d,hoy)?'Hoy':mismo(d,ayer)?'Ayer':d.toLocaleDateString('es-419',{day:'numeric',month:'short'});
+ return {t1:`${dia} ${hora} · ${NIVEL_NOMBRE[Number(x.S.aiLevel)]}`,t2:`${(playerName()||'Jugador')} ${x.S.score[0]} – Don ${x.S.score[1]} · ciclo ${x.S.cycleNo}, sección ${x.S.section}`};
+}
+function svPintar(){
+ const lista=$('#svLista');if(!lista)return;
+ const a=svLeer().sort((p,q)=>q.t-p.t);
+ $('#svTitulo').textContent=`PARTIDAS GUARDADAS (${a.length} de ${SV_MAX})`;
+ const en=!!S.started&&$('#victory').classList.contains('hidden');$('#svSeguir').disabled=!en;$('#svSalir').disabled=!en;
+ $('#svNota').textContent=en?'Guarda esta partida tal como está, con su registro. No cuenta como derrota.':'Para guardar, primero hay que tener una partida en curso.';
+ lista.innerHTML=a.length?'':'<div class="match-history-empty">Todavía no hay partidas guardadas.</div>';
+ a.forEach(x=>{
+  const t=svTexto(x),f=document.createElement('div');f.className='match-history-item';f.style.cssText='cursor:default;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px';
+  const i=document.createElement('div');i.style.cssText='flex:1;min-width:0;line-height:1.3';i.innerHTML='<strong></strong><br><span style="font-size:.78rem"></span>';i.querySelector('strong').textContent=t.t1;i.querySelector('span').textContent=t.t2;
+  const b=document.createElement('div');b.className='hdb-acciones';b.style.cssText='margin:0;flex:none;flex-wrap:nowrap;align-items:center';
+  const c=document.createElement('button');c.type='button';c.className='btn start-btn';c.textContent='CARGAR';c.style.cssText='padding:8px 10px;min-height:0;height:auto;width:auto;flex:0 0 auto;min-width:0';c.onclick=()=>svCargar(x.id);
+  const e=document.createElement('button');e.type='button';e.className='btn secondary';e.textContent='🗑';e.setAttribute('aria-label','Borrar esta partida guardada');e.style.cssText='padding:8px 9px;min-height:0;height:auto;width:auto;flex:0 0 auto;min-width:0';e.onclick=()=>svBorrar(x.id);
+  b.append(c,e);f.append(i,b);lista.appendChild(f);
+ });
+}
+async function svBorrar(id){
+ const r=await gamePanel({title:'BORRAR PARTIDA GUARDADA',text:'Esta partida guardada se borrará y no se podrá recuperar. ¿La borras?',left:{label:'Borrar',value:true,danger:true},right:{label:'Conservar',value:false},dismiss:false});
+ if(!r)return;svEscribir(svLeer().filter(x=>x.id!==id));svPintar();toast('Partida guardada borrada.',2500);
+}
+async function svCargar(id){
+ const x=svLeer().find(z=>z.id===id);if(!x){toast('No se encontró esa partida guardada.',3000,true);svPintar();return}
+ if(S.started&&$('#victory').classList.contains('hidden')){
+  const mismaPartida=String(currentGameStartedAt||'')+'|'+S.aiLevel===id;
+  const sinJugar=jugadasJugador()===0;
+  const r=await gamePanel({title:'HAY UNA PARTIDA EN CURSO',text:mismaPartida?'Vas a volver a ese punto de esta misma partida. ¿Guardas antes el estado actual?':sinJugar?'Todavía no has jugado ninguna carta en la partida actual. Se cierra sin perder estrellas.':'Vas a dejar la partida actual. Puedes guardarla antes, o cerrarla sin guardar: en ese caso cuenta como derrota y pierdes una estrella (si tienes).',left:{label:sinJugar||mismaPartida?'Cargar':'Cargar sin guardar',value:'perder',danger:!sinJugar&&!mismaPartida},right:{label:'Guardar y cargar',value:'guardar'},dismiss:'no'});
+  if(r==='no'||r===undefined)return;
+  if(r==='guardar'&&!svGuardar())return;
+  if(r==='perder'&&!mismaPartida&&!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
+  const y=svLeer().find(z=>z.id===id);if(!y){toast('No se encontró esa partida guardada.',3000,true);svPintar();return}
+  return svAbrir(y);
+ }
+ return svAbrir(x);
+}
+function svAbrir(x){
+ try{
+  terminateGame(); // limpia la partida actual (sin registrar resultado)
+  snapRestore({v:1,moves:x.moves,pm:x.pm,started:x.started,S:JSON.parse(JSON.stringify(x.S))});
+  if(Array.isArray(x.audit)&&x.audit.length){auditRecords=[...JSON.parse(JSON.stringify(x.audit)),...auditRecords];renderAuditRecords()}
+  $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null);
+  toast('Partida cargada.',2500);
+ }catch(e){toast('No se pudo cargar esa partida.',3500,true)}
+}
+$('#svSeguir').onclick=()=>{if(svGuardar())toast('Partida guardada. Puedes seguir jugando.',3000)};
+$('#svSalir').onclick=()=>{
+ if(!svGuardar())return;
+ terminateGame();$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null);
+ say('Partida guardada. Puedes cargarla desde HISTÓRICOS cuando quieras.');toast('Partida guardada. No cuenta como derrota.',3500);
+};
 // ===== V1.03.43: aviso único de los galardones (ocupa el lugar del mensaje del día de esa vez) =====
 const GAL_INTRO_KEY='donBarajonGalardonIntroV2'; // V1.03.44: reglas de estrellas nuevas; el aviso se muestra una vez más
 function introPendiente(){try{return localStorage.getItem(GAL_INTRO_KEY)===null}catch(e){return false}}
