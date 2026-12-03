@@ -45,7 +45,7 @@
         if (coincidencias(manos[0], manos[1]) >= 4) coin = true;
       }
       const q = est.q | 0, rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0) || (cuatro && q === 0);
-      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push({ r: ronda.slice(), c: coin, q: cuatro }); continue; }
+      if (rehacer) { const dis = { r: [0, 1].map(p => ronda[p] && est.r[p] === 0), c: coin && est.c === 0, q: cuatro && q === 0 }; [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push(dis); continue; }
       [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
     return d;

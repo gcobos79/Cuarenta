@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.53
+CUARENTA · AMIGOS — V2.54
+
+Barajado anotado, solo lo que provocó la nueva barajada (V2.54 / Solo V1.03.154): en el registro de barajas descartadas solo se anotan los eventos cuya bandera estaba en 0 (los que provocaron la nueva barajada). En Solo la línea del histórico ahora dice: «BARAJADO: se encontró ronda de James (bandera en 0) y se barajó de nuevo.» No cambia ninguna regla de juego ni la frecuencia de los eventos.
 
 Barajado por ciclo y anotación (V2.53 / Solo V1.03.152): las banderas de la regla «una sí, una no» (ronda de cada jugador, coincidencias y cuatro iguales en una mano) vuelven a 0 al empezar CADA ciclo, no solo en cada partida. Cada baraja descartada se anota (qué evento se encontró: ronda de quién, cuatro iguales, coincidencias; sin cartas): en Amigos queda en E.barajados y como evento «rebaraja» (Amigos no guarda historial de jugadas, solo resultados); en Solo aparece en el histórico dentro del ciclo («BARAJADO: se encontró … y se barajó de nuevo»). Medido en 30.000 partidas: ronda 1 cada 85 → 1 cada 152 manos; partidas con alguna ronda 30 % → 18 %; coincidencias 4,25 % → 1,9 %; cuatro iguales 0,02 % → 0,003 %.
 

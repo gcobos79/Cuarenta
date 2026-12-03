@@ -208,3 +208,16 @@ test('cada baraja descartada queda anotada (sin cartas) y como evento «rebaraja
   }
   assert.ok(con > 20, 'no se vio ninguna baraja descartada: ' + con);
 });
+
+// ---- V2.54: solo se anotan los eventos que provocaron la nueva barajada (bandera en 0) ----
+test('la baraja descartada solo anota eventos con la bandera en 0', () => {
+  const baraja = crearBaraja(); const { barajaJusta } = Reglas; let vistas = 0;
+  for (let s = 1; s <= 300; s++) {
+    const rnd = semilla(s * 31);
+    const todos = { r: [1, 1], c: 1, q: 1 }; barajaJusta(baraja, todos, 1, rnd);
+    assert.ok(!todos.dsc || todos.dsc.length === 0, 'con todas las banderas en 1 no se descarta nada');
+    const est = { r: [1, 0], c: 1, q: 1 }; barajaJusta(baraja, est, 1, rnd);
+    (est.dsc || []).forEach(x => { vistas++; assert.equal(x.r[0], false); assert.equal(x.c, false); assert.equal(x.q, false); assert.equal(x.r[1], true); });
+  }
+  assert.ok(vistas > 5, 'no se vio ninguna baraja descartada: ' + vistas);
+});
