@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.51
+CUARENTA · AMIGOS — V2.52
+
+Cuatro iguales en una mano, «una sí, una no» (V2.52 / Solo V1.03.151): nueva bandera (una sola, de cualquiera de los dos jugadores) con la misma regla que la ronda y las coincidencias. Con la bandera en 0, si alguna repartida trae cuatro iguales en una mano se baraja de nuevo (pasa a 1); con la bandera en 1 se deja pasar (vuelve a 0). Empieza en 0 en cada partida y en la revancha.
 
 Nombre sin flechitas (V2.51 / Solo V1.03.136): el nombre nunca lleva « ni » al grabarse o mostrarse, aunque falte una de las dos marcas. La clave de administrador se sigue escribiendo entre « » en el campo de Solo.
 

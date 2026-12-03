@@ -31,22 +31,22 @@
   // Una bandera por jugador para la RONDA (3 iguales en una mano) y una sola para las COINCIDENCIAS (4 o 5 cartas de una mano con el mismo valor
   // que las de la otra, en una misma repartida). Bandera 0: si el evento sale, se baraja de nuevo y la bandera pasa a 1. Bandera 1: el evento se
   // deja pasar y la bandera vuelve a 0. Una bandera solo pasa a 1 si su evento provocó la nueva barajada. Cuatro iguales en una mano no tiene
-  // regla. Las banderas empiezan en 0 en cada partida (y en la revancha). E.justa = { r: [0, 0], c: 0 }.
+  // regla. V2.52 (Solo V1.03.151): cuatro iguales en una mano tiene su propia bandera (una sola, de cualquiera de los dos), con la misma regla. Las banderas empiezan en 0 en cada partida (y en la revancha). E.justa = { r: [0, 0], c: 0, q: 0 }.
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
-  function banderasNuevas() { return { r: [0, 0], c: 0 }; }
+  function banderasNuevas() { return { r: [0, 0], c: 0, q: 0 }; }
   function barajaJusta(cartas, est, dealer, rnd) {
     if (!est || !Array.isArray(est.r)) est = banderasNuevas();
     const first = 1 - dealer; let d = null;
     for (let t = 0; t < 3000; t++) {
-      d = mezclar(cartas, rnd); const ronda = [false, false]; let coin = false;
+      d = mezclar(cartas, rnd); const ronda = [false, false]; let coin = false, cuatro = false;
       for (let k = 0; k < 4; k++) {
         const b = d.slice(10 * k, 10 * k + 10), manos = [b.slice(0, 5), b.slice(5)], dueno = [first, dealer];
-        manos.forEach((h, q) => { const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); if (Math.max(...Object.values(m)) === 3) ronda[dueno[q]] = true; });
+        manos.forEach((h, q) => { const m = {}; h.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(m)); if (mx === 3) ronda[dueno[q]] = true; if (mx >= 4) cuatro = true; });
         if (coincidencias(manos[0], manos[1]) >= 4) coin = true;
       }
-      const rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0);
-      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; continue; }
-      [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; break;
+      const q = est.q | 0, rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0) || (cuatro && q === 0);
+      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; continue; }
+      [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
     return d;
   }
