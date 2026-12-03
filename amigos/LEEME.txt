@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.52
+CUARENTA · AMIGOS — V2.53
+
+Barajado por ciclo y anotación (V2.53 / Solo V1.03.152): las banderas de la regla «una sí, una no» (ronda de cada jugador, coincidencias y cuatro iguales en una mano) vuelven a 0 al empezar CADA ciclo, no solo en cada partida. Cada baraja descartada se anota (qué evento se encontró: ronda de quién, cuatro iguales, coincidencias; sin cartas): en Amigos queda en E.barajados y como evento «rebaraja» (Amigos no guarda historial de jugadas, solo resultados); en Solo aparece en el histórico dentro del ciclo («BARAJADO: se encontró … y se barajó de nuevo»). Medido en 30.000 partidas: ronda 1 cada 85 → 1 cada 152 manos; partidas con alguna ronda 30 % → 18 %; coincidencias 4,25 % → 1,9 %; cuatro iguales 0,02 % → 0,003 %.
 
 Cuatro iguales en una mano, «una sí, una no» (V2.52 / Solo V1.03.151): nueva bandera (una sola, de cualquiera de los dos jugadores) con la misma regla que la ronda y las coincidencias. Con la bandera en 0, si alguna repartida trae cuatro iguales en una mano se baraja de nuevo (pasa a 1); con la bandera en 1 se deja pasar (vuelve a 0). Empieza en 0 en cada partida y en la revancha.
 

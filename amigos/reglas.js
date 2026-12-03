@@ -31,7 +31,7 @@
   // Una bandera por jugador para la RONDA (3 iguales en una mano) y una sola para las COINCIDENCIAS (4 o 5 cartas de una mano con el mismo valor
   // que las de la otra, en una misma repartida). Bandera 0: si el evento sale, se baraja de nuevo y la bandera pasa a 1. Bandera 1: el evento se
   // deja pasar y la bandera vuelve a 0. Una bandera solo pasa a 1 si su evento provocó la nueva barajada. Cuatro iguales en una mano no tiene
-  // regla. V2.52 (Solo V1.03.151): cuatro iguales en una mano tiene su propia bandera (una sola, de cualquiera de los dos), con la misma regla. Las banderas empiezan en 0 en cada partida (y en la revancha). E.justa = { r: [0, 0], c: 0, q: 0 }.
+  // regla. V2.52 (Solo V1.03.151): cuatro iguales en una mano tiene su propia bandera (una sola, de cualquiera de los dos), con la misma regla. V2.53 (Solo V1.03.152): las banderas empiezan en 0 en CADA CICLO (y en cada partida y revancha). E.justa = { r: [0, 0], c: 0, q: 0 }.
   function coincidencias(a, b) { const m = {}; a.forEach(x => { m[x.value] = (m[x.value] || 0) + 1; }); let n = 0; b.forEach(x => { if (m[x.value] > 0) { m[x.value]--; n++; } }); return n; }
   function banderasNuevas() { return { r: [0, 0], c: 0, q: 0 }; }
   function barajaJusta(cartas, est, dealer, rnd) {
@@ -45,10 +45,16 @@
         if (coincidencias(manos[0], manos[1]) >= 4) coin = true;
       }
       const q = est.q | 0, rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0) || (cuatro && q === 0);
-      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; continue; }
+      if (rehacer) { [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push({ r: ronda.slice(), c: coin, q: cuatro }); continue; }
       [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
     return d;
+  }
+  // V2.53 (Solo V1.03.152) — HISTÓRICO DEL BARAJADO: cada baraja descartada se anota (ronda de quién, cuatro iguales en una mano o coincidencias), sin cartas.
+  function anotarBarajados(E, ciclo, ev) {
+    const a = (E.justa && E.justa.dsc) || []; if (E.justa) E.justa.dsc = [];
+    E.barajados = E.barajados || [];
+    a.forEach(x => { const r = { ciclo, ronda: [!!x.r[0], !!x.r[1]], cuatro: !!x.q, coincidencias: !!x.c }; E.barajados.push(r); if (ev) ev.push(Object.assign({ tipo: 'rebaraja' }, r)); });
   }
   function semilla(n) { // generador repetible para las pruebas
     return function () { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -119,7 +125,7 @@
     };
     E.deck = barajaJusta(crearBaraja(), E.justa, E.dealer, rnd);
     E.dealerInicial = E.dealer; // quién repartió primero (en la revancha reparte el otro)
-    const ev = []; repartir(E, ev); E.eventosIniciales = ev; return E;
+    const ev = []; anotarBarajados(E, 1, ev); repartir(E, ev); E.eventosIniciales = ev; return E;
   }
   function repartir(E, ev) {
     const first = 1 - E.dealer; E.hands = [[], []];
@@ -201,8 +207,8 @@
     if (pa > 0) sumar(E, 0, pa, 'conteo', ev);
     if (pb > 0) sumar(E, 1, pb, 'conteo', ev);
     if (E.score[0] >= 40 || E.score[1] >= 40) { terminar(E, E.score[0] >= 40 ? 0 : 1, '40', ev); return; }
-    if (!E.justa || !Array.isArray(E.justa.r)) E.justa = banderasNuevas();
-    E.deck = barajaJusta([...E.table, ...E.captured[0], ...E.captured[1]], E.justa, 1 - E.dealer, rnd);
+    E.justa = banderasNuevas(); // V2.53: las banderas empiezan en 0 en cada ciclo
+    E.deck = barajaJusta([...E.table, ...E.captured[0], ...E.captured[1]], E.justa, 1 - E.dealer, rnd); anotarBarajados(E, E.cycle + 1, ev);
     E.table = []; E.captured = [[], []]; E.dealer = 1 - E.dealer; E.section = 1; E.cycle++; E.lastPlayed = null;
     ev.push({ tipo: 'ciclo', ciclo: E.cycle });
     repartir(E, ev);

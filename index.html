@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.151</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.152</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -466,6 +466,7 @@ body:not(.es-revision) .solo-rev{display:none!important} /* V1.03.146: el histó
 .hj .ic{flex:0 0 22px;text-align:center}.hj .tx{flex:1;min-width:0}.hj .pt{color:#ffd45a;font-weight:700}.hj .mk{flex:0 0 auto;opacity:.8;font-variant-numeric:tabular-nums}
 .hj pre{margin:0 0 8px;padding:8px;white-space:pre-wrap;font:inherit;font-size:.76rem;background:#0008;border-radius:6px;opacity:.92}
 .ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:nowrap;margin:8px 0 2px}.hp-acc .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:.78rem}
+.hp-baraja{font-size:.72rem;line-height:1.3;opacity:.85;margin:4px 0 6px;padding-left:2px}
 .hsubtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 #settings .hsub-tab{flex:1 1 30%;width:auto!important;min-width:0;padding:9px 6px;border-radius:10px!important;border:1px solid #c9a45c!important;background:#171b17!important;color:#f0d9a9!important;font:800 10.5px "DM Sans",sans-serif;letter-spacing:.05em;cursor:pointer}
 #settings .hsub-tab.active{background:linear-gradient(180deg,#ffe27a,#e0b13a)!important;color:#2a1706!important;border-color:#fff3b0!important}
@@ -1523,7 +1524,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.151'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.152'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1605,9 +1606,10 @@ function manoFila(rotulo,ids){
 function tarjetaPartida(it){
  const rec=(it.records||[]).filter(r=>r.kind!=='comment');
  if(!rec.some(r=>r.kind==='section'&&r.mano))return null; // partida guardada con una versión anterior: se ve como lista larga
- const ciclos={};
+ const ciclos={},barajas={};
  rec.forEach(r=>{
-  if(r.kind==='section'){(ciclos[r.cycle]=ciclos[r.cycle]||{secs:{},res:[]}).secs[r.section]={mano:r.mano,mov:[]}}
+  if(r.kind==='baraja'){(barajas[r.cycle]=barajas[r.cycle]||[]).push(r.text)}
+  else if(r.kind==='section'){(ciclos[r.cycle]=ciclos[r.cycle]||{secs:{},res:[]}).secs[r.section]={mano:r.mano,mov:[]}}
   else if(r.kind==='move'){const c=ciclos[r.cycle],sc=c&&c.secs[r.section];if(sc)sc.mov.push(r)}
   else if(r.kind==='cycle'){const c=ciclos[r.cycle];if(c)c.res.push(r)}
  });
@@ -1623,6 +1625,7 @@ function tarjetaPartida(it){
  Object.keys(ciclos).map(Number).sort((a,b)=>a-b).forEach(cn=>{
   const c=ciclos[cn],hc=document.createElement('details');hc.className='hc';
   hc.innerHTML=`<summary>Ciclo ${cn}</summary>`;
+  (barajas[cn]||[]).forEach(t=>{const n=document.createElement('div');n.className='hp-baraja';n.textContent=t;hc.append(n)}); /* V1.03.152 */
   Object.keys(c.secs).map(Number).sort((a,b)=>a-b).forEach(sn=>{
    const sc=c.secs[sn],m=sc.mano||{},hs=document.createElement('details');hs.className='hs';
    const quienes=['Tú','Don Barajón'],etq=['Tú','Don<br>Barajón'],top=m.rep,bot=m.com; /* V1.03.142: «Don / Barajón» en dos líneas para que las cartas quepan */
@@ -1699,7 +1702,7 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=randInt(i+1);
 // para las COINCIDENCIAS (4 o 5 cartas de una mano con el mismo valor que las de la otra, en una misma repartida). Bandera 0 = si el evento sale,
 // se baraja de nuevo y la bandera pasa a 1. Bandera 1 = el evento se deja pasar y la bandera vuelve a 0: se salta una, sale la siguiente.
 // Una bandera solo pasa a 1 si su evento provocó la nueva barajada, y solo vuelve a 0 cuando se acepta una baraja que trae ese evento.
-// V1.03.151: CUATRO IGUALES en una mano tiene su propia bandera (una sola, de cualquiera de los dos jugadores), con la misma regla. Las banderas empiezan en 0 en cada partida. est={r:[0,0],c:0,q:0}. dealer = quién reparte esa baraja.
+// V1.03.151: CUATRO IGUALES en una mano tiene su propia bandera (una sola, de cualquiera de los dos jugadores), con la misma regla. V1.03.152: las banderas empiezan en 0 en CADA CICLO (antes, en cada partida). Cada baraja descartada se anota en est.dsc para el histórico. est={r:[0,0],c:0,q:0}. dealer = quién reparte esa baraja.
 function coincidencias(a,b){const m={};a.forEach(x=>{m[x.value]=(m[x.value]||0)+1});let n=0;b.forEach(x=>{if(m[x.value]>0){m[x.value]--;n++}});return n}
 function banderasNuevas(){return{r:[0,0],c:0,q:0}}
 function barajaJusta(cartas,est,dealer){
@@ -1713,11 +1716,19 @@ function barajaJusta(cartas,est,dealer){
    if(coincidencias(manos[0],manos[1])>=4)coin=true;
   }
   const q=est.q|0,rehacer=[0,1].some(p=>ronda[p]&&est.r[p]===0)||(coin&&est.c===0)||(cuatro&&q===0);
-  if(rehacer){[0,1].forEach(p=>{if(ronda[p]&&est.r[p]===0)est.r[p]=1});if(coin&&est.c===0)est.c=1;if(cuatro&&q===0)est.q=1;continue}
+  if(rehacer){[0,1].forEach(p=>{if(ronda[p]&&est.r[p]===0)est.r[p]=1});if(coin&&est.c===0)est.c=1;if(cuatro&&q===0)est.q=1;(est.dsc=est.dsc||[]).push({r:ronda.slice(),c:coin,q:cuatro});continue}
   [0,1].forEach(p=>{if(ronda[p])est.r[p]=0});if(coin)est.c=0;if(cuatro)est.q=0;break;
  }
  return d;
 }
+/* V1.03.152 — HISTÓRICO DEL BARAJADO: cada vez que una baraja se descarta (ronda, cuatro iguales en una mano o coincidencias) se anota el evento y que se barajó de nuevo, sin cartas. */
+let barajasPend=[];
+function textoBarajado(x){
+ const l=[];[0,1].forEach(p=>{if(x.r[p])l.push('ronda de '+(p===0?(playerName()||'Jugador'):'Don Barajón'))});
+ if(x.q)l.push('cuatro iguales en una mano');if(x.c)l.push('coincidencias entre los dos jugadores');
+ return 'BARAJADO: se encontró '+(l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0])+' y se barajó de nuevo.';
+}
+function sacaBarajados(est){const a=(est&&est.dsc)||[];if(est)est.dsc=[];a.forEach(x=>barajasPend.push(textoBarajado(x)))}
 function figSVG(c){return `<svg class="fig" viewBox="0 0 200 280" aria-hidden="true"><use href="#fig${c.rank}"/></svg>`}
 const isFace=c=>c.rank==='J'||c.rank==='Q'||c.rank==='K';
 function pipOrFig(c){return isFace(c)?figSVG(c):`<b class="pip">${c.suit}</b>`}
@@ -2252,7 +2263,7 @@ function renderAuditRecords(records=auditRecords,archived=false,item=null){
   }else li.textContent=auditTextForDisplay(row.kind==='stage'?(row.text||'').replace(/^ETAPA\s+/,'CICLO '):(row.text||''),archived);
   list.appendChild(li);
  });
- $('#auditCount').textContent=String(records.filter(x=>!['cycle-marker','stage','section','header'].includes(x.kind)).length);
+ $('#auditCount').textContent=String(records.filter(x=>!['cycle-marker','stage','section','header','baraja'].includes(x.kind)).length);
  list.scrollTop=list.scrollHeight;
 }
 function appendAuditRecord(text,className='',section=S.section,cycle=S.cycleNo,extra=null){
@@ -2261,7 +2272,7 @@ function appendAuditRecord(text,className='',section=S.section,cycle=S.cycleNo,e
  auditRecords.push(row);renderAuditRecords();
 }
 function appendCycleSectionMarkers(cycle,section){
- if(section===1){auditRecords.push({kind:'cycle-marker',cycle,text:`CICLO ${cycle}`});}
+ if(section===1){auditRecords.push({kind:'cycle-marker',cycle,text:`CICLO ${cycle}`});barajasPend.splice(0).forEach(t=>auditRecords.push({kind:'baraja',cycle,text:t}))}
  auditRecords.push({kind:'section',cycle,section,text:`SECCIÓN ${section}`});
  renderAuditRecords();
 }
@@ -2418,7 +2429,7 @@ function prepareReadyHand(){
  donSecHist=[];
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
- const justa=banderasNuevas(),dealer=1-first,deck=barajaJusta(makeDeck(),justa,dealer),hands=[[],[]];
+ barajasPend=[];const justa=banderasNuevas(),dealer=1-first,deck=barajaJusta(makeDeck(),justa,dealer),hands=[[],[]];sacaBarajados(justa);
  for(let i=0;i<5;i++)hands[first].push(deck.shift());for(let i=0;i<5;i++)hands[dealer].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first,justa};
@@ -3153,8 +3164,8 @@ async function endCycle(){
  if(pb>0)await showEventMessage(`¡DON BARAJÓN GANA ${pb} PUNTOS!\nPOR CONTEO DE CARTAS\nAHORA TIENE ${scoreNow(1)} PUNTOS`,5500);
  if(!sessionActive())return;
 
- if(!S.justa||!Array.isArray(S.justa.r))S.justa=banderasNuevas(); // partidas guardadas con la baraja justa anterior
- S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer); // el repartidor del ciclo siguiente
+ S.justa=banderasNuevas(); // V1.03.152: las banderas empiezan en 0 en cada ciclo
+ S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer);sacaBarajados(S.justa); // el repartidor del ciclo siguiente
  S.table=[];S.captured=[[],[]];S.dealer=1-S.dealer;S.section=1;S.cycleNo++;S.lastPlayed=null;
 
  if(S.score[0]>=40||S.score[1]>=40){

@@ -175,3 +175,36 @@ test('el estado es JSON: se puede guardar y seguir jugando', () => {
   const copia = JSON.parse(JSON.stringify(E)); assert.deepEqual(copia.hands, E.hands); assert.deepEqual(copia.table, E.table);
   if (copia.estado === 'jugando') { const p = copia.turn, c = copia.hands[p][0]; const op = capturasLegales(c, copia.table); assert.ok(jugar(copia, p, c.id, op.length > 1 ? 0 : undefined, rnd).ok); }
 });
+
+// ---- V2.53: barajado por ciclo y anotación de barajas descartadas ----
+test('al empezar cada ciclo las banderas vuelven a 0 (aunque estuvieran en 1)', () => {
+  let probados = 0;
+  for (let s = 1; s <= 60; s++) {
+    const rnd = semilla(s * 104729), E = nueva({ rnd }); let pasos = 0;
+    while (E.estado === 'jugando' && E.cycle === 1) {
+      if (++pasos > 4000) assert.fail('no termina el ciclo');
+      E.justa = { r: [1, 1], c: 1, q: 1 }; // banderas «pasadas» a 1 durante el ciclo 1
+      const p = E.turn; if (puedeRonda(E, p)) reclamarRonda(E, p); if (E.estado !== 'jugando') break;
+      const c = E.hands[p][0]; const op = capturasLegales(c, E.table);
+      jugar(E, p, c.id, op.length > 1 ? 0 : undefined, rnd);
+    }
+    if (E.estado === 'jugando' && E.cycle === 2) {
+      probados++;
+      if (!E.barajados.some(x => x.ciclo === 2)) assert.deepEqual({ r: E.justa.r, c: E.justa.c, q: E.justa.q }, { r: [0, 0], c: 0, q: 0 });
+    }
+  }
+  assert.ok(probados > 20, 'pocas partidas llegaron al ciclo 2: ' + probados);
+});
+test('cada baraja descartada queda anotada (sin cartas) y como evento «rebaraja»', () => {
+  let con = 0;
+  for (let s = 1; s <= 400; s++) {
+    const E = nueva({ rnd: semilla(s * 7), dealer: s % 2 });
+    assert.equal(E.barajados.length, E.eventosIniciales.filter(e => e.tipo === 'rebaraja').length);
+    E.barajados.forEach(x => {
+      assert.equal(x.ciclo, 1); assert.ok(x.ronda[0] || x.ronda[1] || x.cuatro || x.coincidencias);
+      assert.deepEqual(Object.keys(x).sort(), ['ciclo', 'coincidencias', 'cuatro', 'ronda']);
+    });
+    if (E.barajados.length) con++;
+  }
+  assert.ok(con > 20, 'no se vio ninguna baraja descartada: ' + con);
+});

@@ -15,7 +15,7 @@
   **ronda** (3 iguales en una mano; Don Barajón incluido) y una sola bandera para las **coincidencias** (4 o 5 cartas de una mano con el mismo
   valor que las de la otra, en la misma repartida). Bandera 0: si el evento sale, se baraja de nuevo y la bandera pasa a 1. Bandera 1: se deja
   pasar y vuelve a 0. Una bandera solo pasa a 1 si su evento provocó la nueva barajada y solo vuelve a 0 cuando se acepta una baraja que trae
-  ese evento. Cuatro iguales en una mano (Solo V1.03.151 / Amigos V2.52) tiene su propia bandera, una sola para los dos jugadores, con la misma regla (`est.q`). Las banderas empiezan en 0 en cada partida (y en la revancha de Amigos).
+  ese evento. Cuatro iguales en una mano (Solo V1.03.151 / Amigos V2.52) tiene su propia bandera, una sola para los dos jugadores, con la misma regla (`est.q`). **Desde Solo V1.03.152 / Amigos V2.53 las banderas empiezan en 0 en CADA CICLO** (`banderasNuevas()`), y cada baraja descartada se anota (`est.dsc`): en Solo como registro `kind:'baraja'` en el histórico (`barajasPend`, línea «BARAJADO: …» en la tarjeta del ciclo); en Amigos en `E.barajados` y evento `rebaraja` (Amigos no guarda jugadas). Medido: ronda 1 cada 152 manos; partidas con alguna ronda 18 %.
   Medido (6.000 partidas): ronda ≈ 1,1 % de las manos (1 cada 45 repartidas), coincidencias de 4 ≈ 1 cada 366 repartidas.
   Reparto: primero las 5 cartas seguidas de quien comienza y luego las 5 de quien reparte, también en la primera mano.
 - **Caras de las cartas sin conexión:** `sw.js` (service worker) guarda las 40 caras WebP; solo toca `cartas/*.webp`.
