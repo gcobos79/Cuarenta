@@ -7,7 +7,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.54', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  const VERSION = 'V2.55', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
   let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
@@ -269,7 +269,13 @@
     }
     ocupado = false; dibujar(); avisarTurno();
   }
-  function encolarEv(eventos, snap) { pendEv++; return serieEv(async () => { try { await procesar(eventos, snap, pendEv > 1); } finally { pendEv--; if (pendEv === 0) preguntarRonda(); } }); }
+  // V2.55: registro de la última partida en línea, solo en este dispositivo (ver registro.js). Nunca puede frenar ni cambiar el juego: cualquier fallo se ignora.
+  const REG = (typeof Registro !== 'undefined') ? Registro.crear({ almacen: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
+  function anotarRegistro(eventos, snap) {
+    if (!REG || modo !== 'red' || !S) return;
+    try { REG.anotar(eventos, snap, { yo: S.asiento, codigo: S.codigo, nombres: [nom(0), nom(1)] }); } catch (e) { console.error(e); }
+  }
+  function encolarEv(eventos, snap) { anotarRegistro(eventos, snap); pendEv++; return serieEv(async () => { try { await procesar(eventos, snap, pendEv > 1); } finally { pendEv--; if (pendEv === 0) preguntarRonda(); } }); }
   function avisarTurno() { // un sonido suave cuando te toca jugar (solo en línea)
     const mio = modo === 'red' && !!V && V.estado === 'jugando' && V.turn === S.asiento;
     if (mio && !turnoMioAntes) Efectos.sonidoTurno();
@@ -327,8 +333,8 @@
     ocupado = false;
     if (r === 1) {
       if (!red) { Voz.callar(); E = null; V = null; modo = null; ultimaCartaId = null; preguntada = ''; irASolo(); return; }
-      else if (S.anfitrion) { await serie(async () => { const ev = abandono(S.asiento); await publicar(ev); }); const cod = S.codigo; quitarEscuchas(); borrarSesion(); Voz.callar(); await new Promise(r => setTimeout(r, 2500)); try { await Red.cerrarSala(cod); } catch (e) { } irASolo(); return; } // el amigo alcanza a ver que ganó
-      else { try { await Red.enviarAccion(S.codigo, S.id, 'salir', {}); } catch (e) { } quitarEscuchas(); borrarSesion(); Voz.callar(); irASolo(); return; }
+      else if (S.anfitrion) { await serie(async () => { const ev = abandono(S.asiento); anotarRegistro(ev, null); await publicar(ev); }); const cod = S.codigo; quitarEscuchas(); borrarSesion(); Voz.callar(); await new Promise(r => setTimeout(r, 2500)); try { await Red.cerrarSala(cod); } catch (e) { } irASolo(); return; } // el amigo alcanza a ver que ganó
+      else { anotarRegistro([{ tipo: 'fin', ganador: 1 - S.asiento, motivo: 'abandono', puntos: E.score.slice() }], null); try { await Red.enviarAccion(S.codigo, S.id, 'salir', {}); } catch (e) { } quitarEscuchas(); borrarSesion(); Voz.callar(); irASolo(); return; }
     }
     dibujar();
   }

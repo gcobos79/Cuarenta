@@ -1,0 +1,180 @@
+/* CUARENTA · Amigos — registro de la última partida en línea (V2.55).
+   En este dispositivo se guarda solo la ÚLTIMA partida en línea (la nueva reemplaza a la anterior): jugadas en orden (carta, capturas, caída,
+   limpia, puntos y marcador), rondas, «38 que no juegan», «4 de falta», conteo de cada ciclo, barajas descartadas («bandera en 0») y resultado.
+   Cada jugador guarda SU mano de cada sección; las cartas del otro jugador aparecen solo cuando las juega. Nunca se lee la mano oculta del otro
+   jugador ni la baraja: solo los avisos públicos de cada jugada, la mesa, el marcador y snap.hands[yo]. Nada se envía a Supabase.
+   Los registros tienen la misma forma que los de Solo ({kind, cycle, section, text}); Solo los lee del mismo origen (localStorage) y los muestra en
+   HISTÓRICOS → REGISTRO a quien lleva « » en el nombre (o la clave de dueño). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Registro = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const CLAVE = 'donBarajonAmigosUltimaV1', VIEJA = 12 * 3600 * 1000; // un registro abierto sin cambios en 12 horas ya no es de la partida que llega
+  const FUENTE38 = { limpia: 'la limpia', ronda: 'la ronda', bono: 'el bono de la ronda', conteo: 'el conteo de cartas', falta: 'los 4 de falta' };
+  const MOTIVO = { '40': 'al llegar a 40 puntos', cuatro: 'por cuatro cartas iguales', caida38: 'con una caída estando en 38' };
+  const carta = c => c.rank + c.suit;
+  const ordenIds = a => a.map(c => c.id).sort().join(',');
+  const fechaTxt = ms => { try { return new Date(ms).toLocaleString('es-419'); } catch (e) { return String(ms); } };
+  const marc = m => m[0] + '–' + m[1];
+
+  function crear(op) {
+    op = op || {};
+    const almacen = op.almacen || null, reloj = op.reloj || Date.now;
+    function leer() { try { const o = JSON.parse(almacen.getItem(CLAVE) || 'null'); return o && o.v === 1 && Array.isArray(o.recs) ? o : null; } catch (e) { return null; } }
+    function guardar(L) { try { almacen.setItem(CLAVE, JSON.stringify(L)); return true; } catch (e) { return false; } }
+    function borrar() { try { almacen.removeItem(CLAVE); } catch (e) { } }
+
+    function nombresDe(ctx) { // sin repetir: si los dos jugadores se llaman igual, se distinguen por su lugar
+      let a = String((ctx.nombres || [])[0] || '').trim() || 'Jugador 1', b = String((ctx.nombres || [])[1] || '').trim() || 'Jugador 2';
+      if (a === b) { a += ' (1)'; b += ' (2)'; }
+      return [a, b];
+    }
+    function nuevo(ctx, snap, ahora, parcial) {
+      const nombres = nombresDe(ctx), opts = (snap && snap.opts) || {};
+      const L = {
+        v: 1, id: ahora.toString(36) + '-' + String(ctx.codigo || ''), codigo: ctx.codigo || '', yo: ctx.yo, nombres, opts: { rule38: !!opts.rule38, falta4: !!opts.falta4 },
+        inicio: ahora, ult: ahora, fin: null, estado: 'jugando', ganador: null, motivo: '', parcial: !!parcial, incompleto: !!parcial,
+        marc: [0, 0], cic: 1, sec: 1, turno: 0, mesa: [], lev: [0, 0], pend: [], recs: []
+      };
+      const reglas = `Reglas: «38 que no juegan»: ${L.opts.rule38 ? 'activada' : 'desactivada'} · «4 de falta»: ${L.opts.falta4 ? 'activada' : 'desactivada'}`;
+      const quien = `Jugadores: ${nombres[0]} y ${nombres[1]}\nRegistro de ${nombres[ctx.yo]}: sus cartas y las que juega el otro jugador.`;
+      L.recs.push({ kind: 'header', text: `${parcial ? 'REGISTRO PARCIAL' : 'NUEVO JUEGO'} · AMIGOS\n${quien}\n${reglas}${L.codigo ? '\nSala: ' + L.codigo : ''}\nFecha y hora de inicio: ${fechaTxt(ahora)}` });
+      return L;
+    }
+    // el marcador, la mesa y el ciclo de lo que se ve en pantalla (todo público); se usan para detectar avisos que no llegaron
+    function sincroniza(L, snap) {
+      if (!snap) return;
+      if (Array.isArray(snap.score)) L.marc = [snap.score[0] | 0, snap.score[1] | 0];
+      if (snap.cycle) L.cic = snap.cycle;
+      if (snap.section) L.sec = snap.section;
+      if (Array.isArray(snap.table)) L.mesa = snap.table.map(c => ({ id: c.id, t: carta(c) }));
+      L.lev = null; // las cartas levantadas de este ciclo ya no se conocen hasta el siguiente ciclo
+    }
+    function aviso(L, texto) { L.incompleto = true; L.recs.push({ kind: 'aviso', cycle: L.cic, section: L.sec, text: texto }); }
+
+    function aplicar(L, eventos, snap, ctx, ahora) {
+      const nom = p => L.nombres[p] || ('Jugador ' + (p + 1));
+      const linea = () => `CICLO ${L.cic} · SECCIÓN ${L.sec}`;
+      const sumaMarc = (p, n) => { if (p === 0 || p === 1) L.marc[p] += n | 0; };
+      const mov = (texto, extra) => L.recs.push(Object.assign({ kind: 'move', cycle: L.cic, section: L.sec, text: texto }, extra || {}));
+      const conMarcador = (antes, texto) => `${texto}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}`;
+      let hueco = false; // un conteo que no cuadra con lo levantado: faltan jugadas
+      eventos.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        switch (e.tipo) {
+          case 'rebaraja': {
+            const l = [];
+            [0, 1].forEach(p => { if (e.ronda && e.ronda[p]) l.push('ronda de ' + nom(p)); });
+            if (e.cuatro) l.push('cuatro iguales en una mano');
+            if (e.coincidencias) l.push('coincidencias entre los dos jugadores');
+            if (l.length) L.pend.push('BARAJADO: se encontró ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0]) + ' (bandera en 0) y se barajó de nuevo.');
+            break;
+          }
+          case 'reparto': {
+            L.cic = e.ciclo; L.sec = e.seccion;
+            if (e.seccion === 1) {
+              L.mesa = []; L.lev = [0, 0]; // cada ciclo empieza con la mesa vacía y sin cartas levantadas
+              L.recs.push({ kind: 'cycle-marker', cycle: e.ciclo, text: 'CICLO ' + e.ciclo });
+              L.pend.splice(0).forEach(t => L.recs.push({ kind: 'baraja', cycle: e.ciclo, text: t }));
+            }
+            L.recs.push({ kind: 'section', cycle: e.ciclo, section: e.seccion, text: 'SECCIÓN ' + e.seccion });
+            const mano = snap && snap.hands && snap.hands[ctx.yo]; // única mano que se lee: la de quien guarda este registro
+            let t = `Reparte: ${nom(e.repartidor)} · Comienza: ${nom(e.comienza)}`;
+            if (Array.isArray(mano) && mano.length === 5) t += `\nMANO DE ${nom(ctx.yo).toLocaleUpperCase('es')}: ${mano.map(carta).join(' ')}`;
+            L.recs.push({ kind: 'mano', cycle: e.ciclo, section: e.seccion, text: t });
+            break;
+          }
+          case 'jugada': {
+            const antes = L.marc.slice(), c = e.carta, tomadas = e.captura || [], pts = e.puntos | 0;
+            L.turno++; sumaMarc(e.jugador, pts);
+            if (tomadas.length) { const ids = tomadas.map(x => x.id); L.mesa = L.mesa.filter(x => ids.indexOf(x.id) < 0); } else L.mesa.push({ id: c.id, t: carta(c) });
+            if (L.lev && tomadas.length) L.lev[e.jugador] += tomadas.length + 1;
+            const limpiaPts = e.limpia ? Math.max(0, pts - (e.caida ? 2 : 0)) : 0;
+            const mesa = L.mesa.length ? `Cartas que quedan en la mesa: ${L.mesa.map(x => x.t).join(', ')}.` : 'La mesa queda vacía.';
+            const total = (L.lev && tomadas.length) ? `\nTotal levantado: ${L.lev[e.jugador]}.` : '';
+            mov(`CICLO ${L.cic} · SECCIÓN ${L.sec} · TURNO ${L.turno}\nJUGADOR: ${nom(e.jugador)}\nCARTA JUGADA: ${carta(c)}\nCARTAS CAPTURADAS: ${tomadas.length ? tomadas.map(carta).join(', ') : 'ninguna'}\nCANTIDAD LEVANTADA: ${tomadas.length ? tomadas.length + 1 : 0}\nCAÍDA: ${e.caida ? 'SÍ (+2)' : 'NO'} · LIMPIA: ${e.limpia ? (limpiaPts ? 'SÍ (+2)' : 'SÍ (sin puntos: 38 que no juegan)') : 'NO'}\nPUNTOS DE LA JUGADA: ${pts}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}\n${mesa}${total}`,
+              { p: e.jugador, c: c.id, t: tomadas.map(x => x.id), ca: !!e.caida, li: !!e.limpia, pt: pts, sc: L.marc.slice() });
+            break;
+          }
+          case 'ronda': {
+            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
+            mov(conMarcador(antes, `${linea()}\n${nom(e.jugador)} CONFIRMA RONDA de ${e.valor}: +${e.puntos | 0} puntos`));
+            break;
+          }
+          case 'bonoRonda': {
+            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
+            mov(conMarcador(antes, `${linea()}\nCAÍDA SOBRE LA RONDA de ${nom(1 - e.jugador)}: ${nom(e.jugador)} gana el bono de +${e.puntos | 0} puntos`));
+            break;
+          }
+          case 'falta4': {
+            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
+            mov(conMarcador(antes, `CICLO ${L.cic} · SECCIÓN 1\n4 DE FALTA\n${nom(e.jugador)} cobra ${e.puntos | 0} puntos porque ${nom(e.repartidor)} no levantó ninguna carta en la primera mano.`));
+            break;
+          }
+          case 'llega38':
+            mov(`${linea()}\n38 QUE NO JUEGAN\n${nom(e.jugador)} llegó a 38: ahora solo una caída le da la victoria.`);
+            break;
+          case 'bloqueo38': {
+            const src = FUENTE38[e.por] || 'los puntos';
+            mov(`${linea()}\n38 QUE NO JUEGAN\n${nom(e.jugador)} tiene 38: ${src} no ${/^los /.test(src) ? 'suman' : 'suma'} ${e.puntos | 0} puntos. Necesita una caída para ganar.`);
+            break;
+          }
+          case 'conteo': {
+            const antes = L.marc.slice(), pts = [e.puntos[0] | 0, e.puntos[1] | 0];
+            eventos.slice(i + 1).forEach(x => { if (x && x.tipo === 'bloqueo38' && x.por === 'conteo' && (x.jugador === 0 || x.jugador === 1)) pts[x.jugador] = 0; }); // con 38 el conteo no suma
+            sumaMarc(0, pts[0]); sumaMarc(1, pts[1]);
+            if (L.lev && (L.lev[0] !== e.capturadas[0] || L.lev[1] !== e.capturadas[1])) hueco = true;
+            L.recs.push({ kind: 'cycle', cycle: L.cic, section: 4, text: conMarcador(antes, `CICLO ${L.cic} · CIERRE DEL CICLO\nCartas capturadas: ${nom(0)} ${e.capturadas[0]} · ${nom(1)} ${e.capturadas[1]}\nConteo: ${nom(0)} ${pts[0]} puntos · ${nom(1)} ${pts[1]} puntos`) });
+            break;
+          }
+          case 'fin': {
+            if (Array.isArray(e.puntos)) L.marc = [e.puntos[0] | 0, e.puntos[1] | 0];
+            const g = e.ganador === 0 || e.ganador === 1 ? e.ganador : null;
+            const motivo = e.motivo === 'abandono' ? (g === null ? 'la partida se interrumpió' : `porque ${nom(1 - g)} salió de la partida`) : (MOTIVO[e.motivo] || '');
+            L.estado = 'fin'; L.ganador = g; L.motivo = e.motivo || ''; L.fin = ahora;
+            L.recs.push({ kind: 'result', text: `GANADOR: ${g === null ? '—' : nom(g)}\nMARCADOR FINAL: ${L.marc[0]} – ${L.marc[1]}${motivo ? '\nMOTIVO: ' + motivo : ''}\nFecha y hora de finalización: ${fechaTxt(ahora)}` });
+            break;
+          }
+          default: break; // rondaConfirmada y ciclo no añaden nada que no esté ya en las demás líneas
+        }
+      });
+      // lo que se ve en pantalla (público) debe coincidir con lo anotado; si no, faltan jugadas por no haber recibido todos los avisos
+      if (snap && L.estado !== 'fin') {
+        const mesaSnap = Array.isArray(snap.table) ? ordenIds(snap.table) : null;
+        if (hueco || (Array.isArray(snap.score) && (snap.score[0] !== L.marc[0] || snap.score[1] !== L.marc[1])) || (snap.cycle && snap.cycle !== L.cic) || (snap.section && snap.section !== L.sec) || (mesaSnap !== null && mesaSnap !== ordenIds(L.mesa))) {
+          aviso(L, 'AVISO: a este registro le faltan jugadas: este dispositivo no recibió todos los avisos de la partida (por ejemplo, por perder la conexión). El marcador y la mesa se corrigieron con lo que se veía en pantalla.');
+          sincroniza(L, snap);
+        }
+      } else if (snap && L.estado === 'fin' && Array.isArray(snap.score) && (snap.score[0] !== L.marc[0] || snap.score[1] !== L.marc[1])) {
+        aviso(L, 'AVISO: a este registro le faltan jugadas: el marcador final no coincide con lo anotado.');
+      }
+    }
+
+    // anotar(eventos, snap, ctx): una llamada por cada tanda de avisos de la partida. ctx = { yo, codigo, nombres: [a, b] }.
+    // snap es el estado ya actualizado; solo se leen de él lo público y snap.hands[yo]. Con snap = null (el que sale de la partida) no se compara nada.
+    function anotar(eventos, snap, ctx) {
+      eventos = Array.isArray(eventos) ? eventos : [];
+      if (!ctx || (ctx.yo !== 0 && ctx.yo !== 1)) return null;
+      const ahora = reloj();
+      let L = leer();
+      const inicia = eventos.some(e => e && e.tipo === 'reparto' && e.ciclo === 1 && e.seccion === 1);
+      const abierta = !!L && L.estado === 'jugando' && L.codigo === (ctx.codigo || '') && L.yo === ctx.yo && ahora - L.ult < VIEJA;
+      if (inicia) L = nuevo(ctx, snap, ahora, false);
+      else if (!abierta) {
+        if (!eventos.length || (snap && snap.estado === 'fin' && !eventos.some(e => e && e.tipo === 'fin'))) return null; // nada que registrar (o una partida que ya terminó)
+        L = nuevo(ctx, snap, ahora, true); // se empezó a registrar a mitad de la partida
+        sincroniza(L, snap);
+        L.recs.push({ kind: 'aviso', cycle: L.cic, section: L.sec, text: `AVISO: este dispositivo empezó a registrar a mitad de la partida${snap ? ` (marcador ${marc(L.marc)}, ciclo ${L.cic}, sección ${L.sec})` : ''}: lo anterior no está en este registro.` });
+        const fin = eventos.find(e => e && e.tipo === 'fin');
+        if (fin) aplicar(L, [fin], null, ctx, ahora); // si esa tanda terminó la partida, se anota el resultado
+        L.ult = ahora; guardar(L); return L;
+      }
+      aplicar(L, eventos, snap, ctx, ahora);
+      L.ult = ahora; guardar(L);
+      return L;
+    }
+    return { anotar, leer, borrar, CLAVE };
+  }
+  return { crear, CLAVE };
+});
