@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.161</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.162</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1671,7 +1671,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.161'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.162'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -2618,21 +2618,37 @@ function donRondaFallChanceOnPlayer(c){
  for(let u=1;u<=10;u++){const n=pool.filter(x=>x.value===u).length+(u===v?1:0);if(n>=3)cands.push(u)}
  return c.value===v&&cands.includes(v)?1/cands.length:0;
 }
-/* V1.03.161 — ¿CON QUÉ CARTAS JUEGAS? (solo con « » en el nombre, todos los niveles): al empezar cada ciclo, con el mazo YA barajado (barajado justo
-   de siempre) y antes de repartir, el jugador elige jugar ese ciclo con sus cartas o con las que le tocan a Don. El orden del mazo no cambia: en cada
-   repartida solo se intercambian los dos bloques de 5. Quién reparte y quién comienza no cambian. Queda anotado como línea del ciclo (barajasPend). */
-async function preguntaCartas(ciclo){
- if(!esRevision())return false;
- const r=await gamePanel({title:'¿CON QUÉ CARTAS JUEGAS?',text:`Ciclo ${ciclo}. Las cartas ya están barajadas. Elige si juegas este ciclo con tus cartas o con las que le tocan a Don Barajón.`,left:{label:'LAS DE DON',value:'don'},right:{label:'LAS MÍAS',value:'mias'},dismiss:'mias'});
- const don=r==='don';barajasPend.push(`CARTAS: ${playerName()||'El jugador'} jugó con ${don?'las de Don Barajón':'las suyas'}.`);
- return don;
+/* V1.03.162 — BARAJA LAS CARTAS (todos los jugadores, todos los niveles): al COMENZAR y al empezar cada ciclo, con el mazo ya barajado y antes de repartir,
+   se abre una pantalla: BARAJAR (se puede repetir; «Barajaste N veces» y el sonido de las cartas) y SERVIR. Cada barajada es nueva y pasa por el barajado
+   justo con las banderas en 0, así que lo que se sirve sale igual que siempre (rondas y cuatro iguales igual de raras). Antes de servir no se muestra nada
+   del mazo. Tocar fuera del recuadro no sirve: vuelve la misma pantalla. El registro anota cuántas veces barajó (si barajó); las líneas BARAJADO son las
+   del mazo que se sirve.
+   V1.03.161 — ¿CON QUÉ CARTAS JUEGAS? (solo con « » en el nombre): en esa misma pantalla SERVIR se divide en CON LAS MÍAS / CON LAS DE DON. Con «las de
+   Don», en las 4 repartidas del ciclo solo se intercambian los dos bloques de 5: el orden del mazo, quién reparte y quién comienza no cambian. Se anota
+   como línea del ciclo (CARTAS: …). */
+function sonidoBarajar(){for(let i=0;i<6;i++)setTimeout(playCardSound,i*45)} // solo suena con el sonido de las cartas encendido
+async function barajarYServir(ciclo,mazo,est,dealer){ // devuelve el mazo que se sirve, sus banderas y si juega con las cartas de Don
+ const rev=esRevision(),nom=playerName()||'El jugador';let n=0,r;
+ for(;;){
+  const txt=`Ciclo ${ciclo}. ${n?`Barajaste ${n} ${n===1?'vez':'veces'}. Puedes seguir barajando o servir`:'Las cartas ya están barajadas. Puedes barajar otra vez cuantas veces quieras y luego servir'}${rev?' con tus cartas o con las que le tocan a Don Barajón':''}.`;
+  r=await gamePanel(rev?{title:'BARAJA LAS CARTAS',text:txt,extra:{label:'BARAJAR',value:'barajar'},left:{label:'CON LAS DE DON',value:'don'},right:{label:'CON LAS MÍAS',value:'mias'},dismiss:'nada'}
+   :{title:'BARAJA LAS CARTAS',text:txt,left:{label:'BARAJAR',value:'barajar'},right:{label:'SERVIR',value:'servir'},dismiss:'nada'});
+  if(r==='barajar'){est=banderasNuevas();mazo=barajaJusta(mazo,est,dealer);n++;try{sonidoBarajar()}catch(e){}continue}
+  if(r!=='nada')break;
+ }
+ if(n)barajasPend.push(`BARAJÓ: ${nom} barajó ${n} ${n===1?'vez':'veces'} antes de servir.`);
+ sacaBarajados(est);
+ const cambio=rev&&r==='don';
+ if(rev)barajasPend.push(`CARTAS: ${nom} jugó con ${cambio?'las de Don Barajón':'las suyas'}.`);
+ return{deck:mazo,est,cambio};
 }
 async function prepareReadyHand(){
  donSecHist=[];
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
- barajasPend=[];const justa=banderasNuevas(),dealer=1-first,deck=barajaJusta(makeDeck(),justa,dealer),hands=[[],[]];sacaBarajados(justa);
- const cambio=await preguntaCartas(1),ra=cambio?dealer:first; // V1.03.161: con « », ya barajado y antes de repartir; con «las de Don» se intercambian los bloques
+ barajasPend=[];const dealer=1-first,hands=[[],[]];let justa=banderasNuevas(),deck=barajaJusta(makeDeck(),justa,dealer),cambio=false;
+ {const b=await barajarYServir(1,deck,justa,dealer);deck=b.deck;justa=b.est;cambio=b.cambio} // V1.03.162: ya barajado y antes de repartir, el jugador puede barajar otra vez y sirve
+ const ra=cambio?dealer:first; // V1.03.161: con «las de Don» se intercambian los bloques
  for(let i=0;i<5;i++)hands[ra].push(deck.shift());for(let i=0;i<5;i++)hands[1-ra].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first,justa};
@@ -3371,7 +3387,7 @@ async function endCycle(){
  if(!sessionActive())return;
 
  S.justa=banderasNuevas(); // V1.03.152: las banderas empiezan en 0 en cada ciclo
- S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer);sacaBarajados(S.justa); // el repartidor del ciclo siguiente
+ S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer); // el repartidor del ciclo siguiente; las líneas BARAJADO se anotan al servir (V1.03.162)
  S.table=[];S.captured=[[],[]];S.dealer=1-S.dealer;S.section=1;S.cycleNo++;S.lastPlayed=null;S.cambio=false;
 
  if(S.score[0]>=40||S.score[1]>=40){
@@ -3386,8 +3402,7 @@ async function endCycle(){
    await showEventMessage('EL NUEVO REPARTIDOR ES\nDON BARAJÓN',5500);
  }
  if(!sessionActive())return;
- S.cambio=await preguntaCartas(S.cycleNo); // V1.03.161: con « », ya barajado y antes de repartir
- if(!sessionActive())return;
+ {const b=await barajarYServir(S.cycleNo,S.deck,S.justa,S.dealer);if(!sessionActive())return;S.deck=b.deck;S.justa=b.est;S.cambio=b.cambio} // V1.03.162: BARAJA LAS CARTAS (con « », también con qué cartas)
  dealSection();
 }
 
@@ -5030,9 +5045,10 @@ setInterval(snapSave,1500);
 window.addEventListener('pagehide',snapSave);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')snapSave()});
 async function offerResume(){
- const x=snapRead();if(!x||S.started)return;
+ const x=snapRead();if(!x||S.started||repartiendo)return;
  const lv=NIVEL_NOMBRE[Number(x.S.aiLevel)];
  try{await checkOwner()}catch(e){} // V1.03.71: se confirma si juega el administrador antes de ofrecer la cancelación sin penalizar
+ if(S.started||repartiendo)return; // V1.03.162: ya se está barajando para una partida nueva
  const adm=!!ownerUnlocked,rev=!!x.S.revancha&&revanchaNivel(x.S.aiLevel); // V1.03.161: dejar una revancha no quita otra estrella
  const r=await gamePanel({title:rev?'REVANCHA PENDIENTE':'PARTIDA PENDIENTE',text:adm?`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${rev?(x.pm>0?' Si la dejas, cuenta como revancha perdida, pero no pierdes otra estrella.':' Si la dejas, la revancha vuelve a quedar guardada.'):x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
  if(r===false){
@@ -5185,7 +5201,7 @@ function tryDaily(n=0){
 const MSG_KEY='donBarajonMensajesV1';
 function esFonoMsg(){try{return window.matchMedia('(max-width:600px) and (pointer:coarse),(max-height:520px) and (pointer:coarse)').matches}catch(e){return false}}
 const MENSAJES_INICIO=[
- {id:'e1',title:'PARA EMPEZAR',text:'Pulsa COMENZAR y se reparten las cartas. Antes de empezar puedes ajustar la partida con el engranaje de Configuración.'},
+ {id:'e1',title:'PARA EMPEZAR',text:'Pulsa COMENZAR: si quieres, baraja otra vez las cartas y luego pulsa SERVIR para repartir. Antes de empezar puedes ajustar la partida con el engranaje de Configuración.'},
  {id:'e2',title:'TU NOMBRE Y QUIÉN COMIENZA',text:'En el engranaje, pestaña PARTIDA, escribe tu nombre y elige quién juega primero: tú o Don Barajón.'},
  {id:'e3',title:'EL NIVEL DE DON BARAJÓN',text:'Elige entre Normal, Avanzado, Experto y Leyenda deslizando el dedo sobre la mesa, o con la barra de la pestaña PARTIDA. Al empezar solo está abierto Normal; los demás se abren con los galardones.'},
  {id:'e4',title:'JUGAR UNA CARTA',text:'En tu turno toca una de tus cartas de abajo. Si captura algo, el juego te lo muestra, y si hay varias opciones eliges tú. El botón TERMINAR PARTIDA termina la partida.'},
