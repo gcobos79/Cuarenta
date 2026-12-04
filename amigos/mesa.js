@@ -7,7 +7,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.55', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  const VERSION = 'V2.56', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
   let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
@@ -16,6 +16,10 @@
   let pruebaLocal = false; // gancho de las pruebas automáticas: muestra la prueba local aunque no se sea administrador
   const verLocal = () => esAdmin || pruebaLocal; // la «prueba en esta pantalla» la ve el administrador
   let esAdmin = false, panelFin = false, victoriasLocal = [0, 0]; // administrador (ve la prueba local); aviso de fin ya visto; partidas ganadas de la prueba local
+  // V2.56 (Solo V1.03.160): esDueno = la clave es correcta (sus salas se siguen marcando «adm»); esAdmin = privilegios a la vista, apagados con
+  // VER COMO JUGADOR NORMAL (interruptor de Preferencias en Solo; se guarda en este dispositivo y se lee al cargar)
+  let esDueno = false;
+  const vistaJugador = () => { try { return localStorage.getItem('donBarajonVistaJugadorV1') === '1'; } catch (e) { return false; } };
   // ---- administrador: la misma clave de Solo (solo se guarda la huella, no la palabra). Se lee del nombre guardado en Solo o del nombre escrito aquí ----
   const CLAVE_SAL = 'cuarenta-don-barajon:clave-de-dueno:v1', CLAVE_HUELLA = 'f7a14d09feb58ab9df36a5d014abec123bc7fd2092dabc56d6dd16f5920c9e1e';
   const normClave = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -30,7 +34,8 @@
     let ok = false;
     const fuentes = []; try { fuentes.push(localStorage.getItem('donBarajonPlayerName') || ''); } catch (e) { } fuentes.push(($('#miNombre') || {}).value || '');
     for (const f of fuentes) { const m = patronClave(f); if (m) { try { if ((await huellaClave(m[1])) === CLAVE_HUELLA) { ok = true; claveAdmin = m[1]; break; } } catch (e) { } } }
-    if (ok !== esAdmin) { esAdmin = ok; dibujar(); }
+    esDueno = ok; const ver = ok && !vistaJugador();
+    if (ver !== esAdmin) { esAdmin = ver; dibujar(); }
   }
   // Dos cadenas: «serie» aplica cambios al estado uno por uno; «serieEv» muestra animaciones y avisos uno por uno (sin frenar a la anterior).
   let serieP = Promise.resolve(), evP = Promise.resolve();
@@ -452,7 +457,7 @@
     const nombre = nombreEscrito(), id = Red.nuevoId();
     $('#btnCrear').disabled = true;
     try {
-      const sala = await Red.crearSala({ id, nombre, maximo: 2, adm: esAdmin, opciones: { rule38: $('#o38').checked, falta4: $('#o4f').checked } });
+      const sala = await Red.crearSala({ id, nombre, maximo: 2, adm: esDueno, opciones: { rule38: $('#o38').checked, falta4: $('#o4f').checked } });
       entrarSala(sala, { id, nombre, anfitrion: true });
     } catch (e) { toast('No se pudo crear la sala. Inténtalo otra vez.', 4000); }
     $('#btnCrear').disabled = false;
@@ -468,7 +473,7 @@
       if (sala.fase !== 'espera') { toast('Esa partida ya empezó.', 3500); return; }
       if (sala.jugadores.length >= sala.maximo) { toast('Esa sala ya está llena.', 3500); return; }
       const id = Red.nuevoId();
-      await Red.enviarAccion(codigo, id, 'unirse', esAdmin ? { nombre, adm: true } : { nombre });
+      await Red.enviarAccion(codigo, id, 'unirse', esDueno ? { nombre, adm: true } : { nombre });
       for (let i = 0; i < 20; i++) { // el anfitrión tarda un momento en aceptar
         await new Promise(r => setTimeout(r, 600)); sala = await Red.leerSala(codigo);
         if (sala && sala.jugadores.some(j => j.id === id)) { entrarSala(sala, { id, nombre, anfitrion: false }); return; }
@@ -637,7 +642,7 @@
   $('#tabAnf').onclick = () => elegirPestana(false); $('#tabInv').onclick = () => elegirPestana(true);
   $('.pestanas').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); elegirPestana(e.key === 'ArrowRight', true); } });
   try { elegirPestana(localStorage.getItem('amigosPestana') === 'invitado'); } catch (e) { }
-  window.Mesa = { nombreEscrito, forzarAdmin(v, clave) { esAdmin = !!v; if (clave) claveAdmin = clave; dibujar(); }, verPruebaLocal(v) { pruebaLocal = !!v; dibujar(); }, get esAdmin() { return esAdmin; }, get E() { return E; }, get V() { return V; }, get S() { return S; }, get modo() { return modo; }, get ocupado() { return ocupado; }, jugarCarta, dibujar, preguntarRonda };
+  window.Mesa = { nombreEscrito, forzarAdmin(v, clave) { esAdmin = esDueno = !!v; if (clave) claveAdmin = clave; dibujar(); }, verPruebaLocal(v) { pruebaLocal = !!v; dibujar(); }, get esAdmin() { return esAdmin; }, get E() { return E; }, get V() { return V; }, get S() { return S; }, get modo() { return modo; }, get ocupado() { return ocupado; }, jugarCarta, dibujar, preguntarRonda };
   dibujar();
   revisarAdmin();
   reanudar();

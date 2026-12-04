@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.159</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.160</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -452,6 +452,7 @@
 .match-history-item{cursor:pointer;text-align:left;width:100%;font:inherit}
 /* V1.03.141 — historial por tarjetas: partida > ciclo > sección > jugadas */
 body:not(.es-admin) .solo-admin{display:none!important}
+body:not(.es-dueno) .solo-dueno{display:none!important} /* V1.03.160: el interruptor VER COMO JUGADOR NORMAL solo lo ve el dueño (también con la vista de jugador encendida) */
 body:not(.es-revision) .solo-rev{display:none!important} /* V1.03.146: el histórico completo solo con « » al inicio y al final del nombre */
 .hp,.hc,.hs{border:1px solid #bca16d44;border-radius:10px;background:#18231b;margin:0 0 8px}
 .hc{background:#13201a;margin:6px 0}.hs{background:#0f1a15;margin:6px 0}
@@ -1498,6 +1499,11 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
    </div>
   </section>
   <section class="settings-tabpanel" id="panelPrefs" role="tabpanel">
+   <div class="settings-option solo-dueno" id="vistaJugadorOpt"><!-- V1.03.160: solo con la clave de dueño -->
+    <span class="setup-label">VER COMO JUGADOR NORMAL</span>
+    <div class="switch-row"><span class="switch-side active" data-for="vistaJugadorSwitch" data-right="0">Dueño</span><button class="two-switch green" id="vistaJugadorSwitch" type="button" role="switch" aria-checked="false" aria-label="Ver el juego como un jugador normal, sin privilegios: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side" data-for="vistaJugadorSwitch" data-right="1">Jugador normal</span></div>
+    <p class="panel-note">Solo tú ves este interruptor. Tus partidas se siguen guardando como tuyas.</p>
+   </div>
    <div class="settings-option">
     <span class="setup-label">¿CÓMO QUIERES QUE DON SE REFIERA A TI?</span>
     <div class="switch-row"><span class="switch-side active" data-for="playerGender" data-right="0">Hombre</span><button class="two-switch" id="playerGender" type="button" role="switch" aria-checked="false" aria-label="Tratamiento: hombre o mujer" data-value="male"><span class="ts-thumb"></span></button><span class="switch-side" data-for="playerGender" data-right="1">Mujer</span></div>
@@ -1664,7 +1670,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.159'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.160'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -2539,7 +2545,7 @@ function lockSetup(locked){
  setup.classList.toggle('locked',locked);
  $('#firstToggle').disabled=locked;
  $('#aiLevel').disabled=locked;
- $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilVer');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
+ $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilVer,#vistaJugadorSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
  $('#settingsLockNotice').textContent='Durante la partida solo puedes cambiar las opciones resaltadas en verde: tratamiento, voz, personalidad de Don y sonido de las cartas. Las demás se desbloquean al terminar la partida.';
  $('#settingsLockNotice').hidden=true; // V1.03.25: el aviso se unifica con el subtítulo (un solo mensaje)
  { const sub=$('#settingsSubtitle'); // V1.03.25: con partida en curso el subtítulo explica qué se puede cambiar y se ve más brillante
@@ -3802,6 +3808,10 @@ function setPanelView(name){$('#settings').classList.toggle('panel-guide',name==
 // Pestañas: Reglas, Preferencias e Históricos (esta última solo se muestra con la clave del dueño).
 const OWNER_SALT='cuarenta-don-barajon:clave-de-dueno:v1',OWNER_KEY_HASH='f7a14d09feb58ab9df36a5d014abec123bc7fd2092dabc56d6dd16f5920c9e1e'; // solo se guarda la huella, no la palabra
 let ownerUnlocked=false,ownerCheckTimer=null,ownerCheckSeq=0,settingsTab='partida';
+/* V1.03.160 — VER COMO JUGADOR NORMAL: ownerReal = la clave es correcta (sus partidas y comentarios se siguen marcando como del administrador);
+   ownerUnlocked = privilegios a la vista (ownerReal y el interruptor apagado). Se guarda en este dispositivo; Amigos lee la misma clave al cargar. */
+const VISTA_JUGADOR_KEY='donBarajonVistaJugadorV1';
+let ownerReal=false,vistaJugador=(()=>{try{return localStorage.getItem(VISTA_JUGADOR_KEY)==='1'}catch(e){return false}})();
 function normalizeOwnerKey(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 async function ownerKeyHash(word){ // para obtener la huella de otra clave (consola del navegador): await ownerKeyHash('palabra')
  if(!(window.crypto&&crypto.subtle))return null;
@@ -3809,7 +3819,7 @@ async function ownerKeyHash(word){ // para obtener la huella de otra clave (cons
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(OWNER_SALT),iterations:100000,hash:'SHA-256'},key,256);
  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-const esRevision=()=>/^«[\s\S]*\S[\s\S]*»$/.test(rawPlayerName());
+const esRevision=()=>/^«[\s\S]*\S[\s\S]*»$/.test(rawPlayerName())&&!(vistaJugador&&ownerReal); // V1.03.160: con la vista de jugador, el dueño tampoco ve lo de « »
 function aplicaRevision(){
  const on=esRevision();document.body.classList.toggle('es-revision',on);
  const t=$('#tabHist');if(t)t.textContent=on?'HISTÓRICOS':'JUGADAS'; // el jugador normal solo ve las dos últimas jugadas
@@ -3820,8 +3830,18 @@ async function checkOwner(){
  const seq=++ownerCheckSeq,m=/^«\s*(.+?)\s*»$/.exec(rawPlayerName());let ok=false;
  if(m){try{ok=(await ownerKeyHash(m[1]))===OWNER_KEY_HASH}catch(e){ok=false}}
  if(seq!==ownerCheckSeq)return;
- ownerUnlocked=ok;try{renderLevelLocks()}catch(e){} /* V1.03.85: con la clave de dueño se abren todos los niveles */document.body.classList.toggle('es-admin',!!ok);const hd=$('#histDb');if(hd)hd.hidden=!ok;syncModeBtn();try{hxAplicaRol()}catch(e){} // V1.03.83: la pestaña HISTÓRICOS es para todos; el resumen del servidor, solo para el administrador
+ ownerReal=ok;aplicaVistaJugador(); // V1.03.160
 }
+function aplicaVistaJugador(){ // V1.03.160: privilegios a la vista = clave correcta y el interruptor VER COMO JUGADOR NORMAL apagado
+ ownerUnlocked=ownerReal&&!vistaJugador;document.body.classList.toggle('es-dueno',ownerReal);setTwoSwitch($('#vistaJugadorSwitch'),vistaJugador);
+ try{renderLevelLocks()}catch(e){} /* V1.03.85: con la clave de dueño se abren todos los niveles */document.body.classList.toggle('es-admin',ownerUnlocked);const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;syncModeBtn();
+ aplicaRevision(); // también hxAplicaRol(). V1.03.83: la pestaña HISTÓRICOS es para todos; el resumen del servidor, solo para el administrador
+}
+$('#vistaJugadorSwitch').addEventListener('click',()=>{
+ if(!ownerReal)return;vistaJugador=!vistaJugador;try{localStorage.setItem(VISTA_JUGADOR_KEY,vistaJugador?'1':'0')}catch(e){}
+ aplicaVistaJugador();
+ if(vistaJugador&&!S.started){const mx=maxOpenLevel(),sl=$('#aiLevel');if(sl&&Number(sl.value)>mx){sl.value=String(mx);sl.oninput();try{renderStarsMeter()}catch(e){}}} // si el nivel elegido queda cerrado, el selector va al nivel de avance (como al entrar)
+});
 function updateOwnerAccess(){clearTimeout(ownerCheckTimer);ownerCheckTimer=setTimeout(checkOwner,200)}
 function setSettingsTab(name){
  settingsTab=name;const panels={partida:'panelPartida',reglas:'panelReglas',prefs:'panelPrefs',premios:'panelPremios',hist:'panelHist'};
@@ -4407,7 +4427,7 @@ function buildResultRecord(winner){
  const sc=[...S.score];sc[winner]=Math.min(40,sc[winner]);
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),last=gameMoveHistory[gameMoveHistory.length-1];
  const seconds=Math.max(0,Math.floor((Date.now()-new Date(currentGameStartedAt||Date.now()).getTime())/1000));
- return {id:newResultId(),admin:!!ownerUnlocked,hora:`${pad(now.getHours())}:${pad(now.getMinutes())}`,jugador:playerName()||'Sin nombre',puntosJugador:Math.min(40,sc[0]),puntosDon:Math.min(40,sc[1]),
+ return {id:newResultId(),admin:!!ownerReal,/* V1.03.160: también con VER COMO JUGADOR NORMAL */hora:`${pad(now.getHours())}:${pad(now.getMinutes())}`,jugador:playerName()||'Sin nombre',puntosJugador:Math.min(40,sc[0]),puntosDon:Math.min(40,sc[1]),
   fecha:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,nivel:({1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'})[Number(S.aiLevel)]||'',
   jugadas:gameMoveHistory.length,ciclos:last?last.cycle:1,segundos:seconds,ganador:winner===0?(playerName()||'Sin nombre'):'Don Barajón',
   ases:(()=>{try{return leerRachas()}catch(e){return null}})()};
@@ -4476,7 +4496,7 @@ function abrirComentario(){
   can.onclick=()=>fin(false);
   w.onclick=e=>{if(e.target===w&&!ta.value.trim())fin(false)};
   env.onclick=()=>{const t=ta.value.trim();if(!t)return;
-   comentColaGuardar([...comentCola(),{id:newResultId(),jugador:playerName()||'Sin nombre',texto:t.slice(0,2000),version:GAME_VERSION,admin:!!ownerUnlocked}]);comentVaciarCola();fin(true)};
+   comentColaGuardar([...comentCola(),{id:newResultId(),jugador:playerName()||'Sin nombre',texto:t.slice(0,2000),version:GAME_VERSION,admin:!!ownerReal}]);comentVaciarCola();fin(true)};
   document.addEventListener('keydown',tecla,true);
   w.classList.remove('hidden');refreshExpected();
   setTimeout(()=>{try{ta.focus({preventScroll:true})}catch(e){}},80);
