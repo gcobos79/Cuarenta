@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.160</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.161</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -849,6 +849,7 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 #victory .streak-note[hidden]{display:none}
 #victory .streak-note .stars{display:block;font-size:22px;letter-spacing:4px;color:#ffd54a;margin-top:2px}
 #victory .streak-note.lost{background:#ffffff0d;border-color:#ffffff22;color:#cdbf9f;font-weight:600}
+#victory .streak-note .revancha-oferta{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #c9a45c55;color:#f0d9a9;font-weight:700} /* V1.03.161 */
 /* V1.03.39 — REVERSO DE LAS CARTAS POR NIVEL: Normal = rojo con dorado · Avanzado = azul con dorado · Experto = dorado con negro. El nivel se pone en html[data-nivel]. */
 :root,html[data-nivel="1"]{--rv-base:#9b1c2c;--rv-line:#dcbc6c;--rv-border:#e8c978;--rv-star:#f3d58a}
 html[data-nivel="2"]{--rv-base:#1b3f7d;--rv-line:#dcbc6c;--rv-border:#e8c978;--rv-star:#f3d58a}
@@ -919,7 +920,7 @@ body:not(.ui-celular):not(.en-juego) .niv-flecha{display:grid}
 @keyframes lmAbrirT{from{transform:rotate(0deg) scale(.85);opacity:0}}
 /* V1.03.26 — ESTÁNDAR DE BOTÓN (modelo: CERRAR de Configuración): fondo oscuro, letra dorada clara, sin borde, esquinas de 8 px.
    Lo usan todos los botones que parpadean; el rojo de «peligro» conserva su color de aviso. */
-#closeSettings,#viewBack,#helpBtn,#helpClose,#shareClose,#gpYes,#gpExtra,#gpNo:not(.danger),#beginGame,#rpYes,#rpNo,#again,#levelUp,#shareBtn,#installApp,#helpShare,.share-opt,#claimRonda{background:#171b17!important;color:#d9c69f!important;border:0!important;border-radius:8px!important;font-weight:800;letter-spacing:1px}
+#closeSettings,#viewBack,#helpBtn,#helpClose,#shareClose,#gpYes,#gpExtra,#gpNo:not(.danger),#beginGame,#rpYes,#rpNo,#again,#levelUp,#revanchaBtn,#shareBtn,#installApp,#helpShare,.share-opt,#claimRonda{background:#171b17!important;color:#d9c69f!important;border:0!important;border-radius:8px!important;font-weight:800;letter-spacing:1px}
 #gamePanel .gp-actions,#sharePanel .gp-actions{justify-content:center}
 #gamePanel .gp-actions{flex-wrap:wrap}#gpExtra{flex:1 1 100%!important;order:-1} /* V1.03.95: tercer botón opcional (p. ej. VER EL PALCO DE HONOR) */
 #gamePanel .gp-actions .btn,#sharePanel .gp-actions .btn{flex:0 0 auto;width:auto;padding:10px 22px;font-size:10px}
@@ -997,7 +998,7 @@ body:not(.ui-celular):not(.en-juego) .niv-flecha{display:grid}
  .footer-actions{justify-content:flex-end!important}
  .footer-actions #beginGame{flex:0 0 auto!important;min-width:0!important;padding:calc(12px*var(--u,1)) calc(22px*var(--u,1))!important}
 }
-#closeSettings,#viewBack,#helpBtn,#helpClose,#shareClose,#gpYes,#gpExtra,#gpNo:not(.danger),#beginGame:not(.is-end),#rpYes,#rpNo,#again,#levelUp,#shareBtn,#installApp,#helpShare,.share-opt,#claimRonda,#cerVer,#cerOk,#continueTurn,#cancelChoice,#ceremonia .cer-botones button{background:#171b17!important;color:#f0d9a9!important;border:1px solid #c9a45c!important;border-radius:8px!important;box-shadow:0 0 10px #e7c47a40,inset 0 0 0 1px #e7c47a1f}
+#closeSettings,#viewBack,#helpBtn,#helpClose,#shareClose,#gpYes,#gpExtra,#gpNo:not(.danger),#beginGame:not(.is-end),#rpYes,#rpNo,#again,#levelUp,#revanchaBtn,#shareBtn,#installApp,#helpShare,.share-opt,#claimRonda,#cerVer,#cerOk,#continueTurn,#cancelChoice,#ceremonia .cer-botones button{background:#171b17!important;color:#f0d9a9!important;border:1px solid #c9a45c!important;border-radius:8px!important;box-shadow:0 0 10px #e7c47a40,inset 0 0 0 1px #e7c47a1f}
 button:focus:not(:focus-visible){outline:none}
 button:focus-visible{outline:2px solid #f0d9a9;outline-offset:2px}
 #victory .victory-dialog{position:relative}
@@ -1607,7 +1608,7 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
 </div>
 <div class="overlay hidden" id="choices"><div class="dialog"><h2>ELIGE TU CAPTURA</h2><div class="choice" id="choiceList"></div><button class="btn secondary" id="cancelChoice">CANCELAR</button></div></div>
 <div class="overlay hidden" id="cuatroIguales" role="dialog" aria-modal="true" aria-label="Cuatro cartas iguales de Don Barajón"><div class="dialog cuatro-dialog"><p class="cuatro-tit">Cartas de Don Barajón</p><div class="cuatro-cartas" id="cuatroCartas"></div><button id="cuatroCerrar" type="button" class="btn">CERRAR</button></div></div>
-<div class="overlay hidden" id="victory"><div class="dialog victory-dialog"><button id="victoryX" type="button" aria-label="Cerrar">✕</button><h2 id="winner">VICTORIA</h2><p id="finalScore"></p><p class="victory-note" id="victoryNote" hidden></p><p class="streak-note" id="streakNote" hidden></p><section class="postgame-analysis" id="postGameAnalysis" aria-live="polite" hidden></section><div class="victory-actions"><button id="again">CONTINUAR</button><button id="levelUp" type="button" hidden></button></div><button id="victoryClose" type="button">CERRAR</button></div></div>
+<div class="overlay hidden" id="victory"><div class="dialog victory-dialog"><button id="victoryX" type="button" aria-label="Cerrar">✕</button><h2 id="winner">VICTORIA</h2><p id="finalScore"></p><p class="victory-note" id="victoryNote" hidden></p><p class="streak-note" id="streakNote" hidden></p><section class="postgame-analysis" id="postGameAnalysis" aria-live="polite" hidden></section><div class="victory-actions"><button id="again">CONTINUAR</button><button id="levelUp" type="button" hidden></button><button id="revanchaBtn" type="button" hidden>🔁 REVANCHA</button></div><button id="victoryClose" type="button">CERRAR</button></div></div>
 <div class="overlay hidden" id="help"><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="help-title"><h2 id="helpTitle">AYUDA</h2><button class="btn secondary" id="helpClose" type="button">CERRAR</button></div><div class="help-scroll"><nav class="help-index" id="helpIndex" aria-label="Índice de la ayuda"></nav><div id="helpBody"></div></div></div></div>
 <div class="panel-wrap hidden" id="rondaPanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="rpTitle"><h3 id="rpTitle">¡TIENES RONDA!</h3><div class="ronda-cards" id="rpCards"></div><p id="rpText">¿Deseas cobrarla? Suma 2 puntos.</p><p class="ronda-nota">Si respondes NO, ya no podrás cobrarla en esta sección.</p><div class="gp-actions"><button class="btn secondary" id="rpNo" type="button">NO</button><button class="btn start-btn" id="rpYes" type="button">SÍ</button></div></div></div>
 <div class="panel-wrap hidden" id="sharePanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle"><h3 id="shareTitle">COMPARTIR EL JUEGO</h3><p id="shareText"></p><p id="shareUrl"></p><div id="shareList"></div><p id="shareMsg" role="status"></p><div class="gp-actions"><button class="btn secondary" id="shareClose" type="button">CERRAR</button></div></div></div>
@@ -1670,7 +1671,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.160'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.161'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1761,7 +1762,8 @@ function tarjetaPartida(it){
  });
  const nom=String(it.playerName||'Jugador').trim().split(/\s+/)[0]||'Jugador',d=new Date(it.endedAt||it.date),f=Number.isNaN(d.getTime())?'':`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
  const root=document.createElement('details');root.className='hp';
- root.innerHTML=`<summary>${escHtml(nom)} ${it.score[0]} – ${it.score[1]} Don Barajón · Nivel ${it.level} · ${f}</summary>`;
+ const revH=(rec.find(r=>r.kind==='header')||{}).text||'',rv=/\nREVANCHA(\n|$)/.test(revH)?' · revancha':''; // V1.03.161
+ root.innerHTML=`<summary>${escHtml(nom)} ${it.score[0]} – ${it.score[1]} Don Barajón · Nivel ${it.level}${rv} · ${f}</summary>`;
  const cuerpo=document.createElement('div');cuerpo.className='hp-in';
  const acc=document.createElement('div');acc.className='hp-acc';
  const bv=document.createElement('button');bv.type='button';bv.className='btn secondary';bv.textContent='VER REGISTRO COMPLETO';bv.onclick=()=>openArchivedMatch(it.id);
@@ -1810,7 +1812,7 @@ function resumenPartida(it){
  const f=x=>{const d=new Date(x);return Number.isNaN(d.getTime())?'':`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
  const cab=String((rec.find(r=>r.kind==='header')||{}).text||''),reglas=[/38 que no juegan»: activada/.test(cab)?'«38 que no juegan»':'',/4 de falta»: activada/.test(cab)?'«4 de falta»':''].filter(Boolean);
  const ini=f(it.startedAt),fin=f(it.endedAt||it.date),cuatro=Math.max(Number(sc[0])||0,Number(sc[1])||0)<40;
- const L=[`PARTIDA · ${full} ${sc[0]} – ${sc[1]} Don Barajón · Nivel ${it.level}${NIVEL_NOMBRE[it.level]?` (${NIVEL_NOMBRE[it.level]})`:''} · Ganó ${gana}`];
+ const L=[`PARTIDA · ${full} ${sc[0]} – ${sc[1]} Don Barajón · Nivel ${it.level}${NIVEL_NOMBRE[it.level]?` (${NIVEL_NOMBRE[it.level]})`:''}${/\nREVANCHA(\n|$)/.test(cab)?' · revancha':''} · Ganó ${gana}`];
  if(ini||fin)L.push([ini&&`Inicio ${ini}`,fin&&`Fin ${fin}`].filter(Boolean).join(' · '));
  if(reglas.length)L.push(`Reglas: ${reglas.join(' · ')}`);
  Object.keys(ciclos).map(Number).sort((a,b)=>a-b).forEach(cn=>{
@@ -2616,14 +2618,25 @@ function donRondaFallChanceOnPlayer(c){
  for(let u=1;u<=10;u++){const n=pool.filter(x=>x.value===u).length+(u===v?1:0);if(n>=3)cands.push(u)}
  return c.value===v&&cands.includes(v)?1/cands.length:0;
 }
-function prepareReadyHand(){
+/* V1.03.161 — ¿CON QUÉ CARTAS JUEGAS? (solo con « » en el nombre, todos los niveles): al empezar cada ciclo, con el mazo YA barajado (barajado justo
+   de siempre) y antes de repartir, el jugador elige jugar ese ciclo con sus cartas o con las que le tocan a Don. El orden del mazo no cambia: en cada
+   repartida solo se intercambian los dos bloques de 5. Quién reparte y quién comienza no cambian. Queda anotado como línea del ciclo (barajasPend). */
+async function preguntaCartas(ciclo){
+ if(!esRevision())return false;
+ const r=await gamePanel({title:'¿CON QUÉ CARTAS JUEGAS?',text:`Ciclo ${ciclo}. Las cartas ya están barajadas. Elige si juegas este ciclo con tus cartas o con las que le tocan a Don Barajón.`,left:{label:'LAS DE DON',value:'don'},right:{label:'LAS MÍAS',value:'mias'},dismiss:'mias'});
+ const don=r==='don';barajasPend.push(`CARTAS: ${playerName()||'El jugador'} jugó con ${don?'las de Don Barajón':'las suyas'}.`);
+ return don;
+}
+async function prepareReadyHand(){
  donSecHist=[];
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
  barajasPend=[];const justa=banderasNuevas(),dealer=1-first,deck=barajaJusta(makeDeck(),justa,dealer),hands=[[],[]];sacaBarajados(justa);
- for(let i=0;i<5;i++)hands[first].push(deck.shift());for(let i=0;i<5;i++)hands[dealer].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
+ const cambio=await preguntaCartas(1),ra=cambio?dealer:first; // V1.03.161: con « », ya barajado y antes de repartir; con «las de Don» se intercambian los bloques
+ for(let i=0;i<5;i++)hands[ra].push(deck.shift());for(let i=0;i<5;i++)hands[1-ra].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first,justa};
+ S.cambio=cambio;S.revancha=!!revanchaPendiente&&revanchaPendiente===Number($('#aiLevel').value);revanchaPendiente=0; // V1.03.161
  $('#round').textContent='PARTIDA NUEVA';try{rotuloEspera()}catch(e){}
  $('#notice').textContent='Cartas repartidas';
  $('#claimRonda').disabled=!(first===0&&S.rounda[0]);
@@ -2648,7 +2661,7 @@ function prepareNewGame(){preferredAiLevel=Math.max(1,Math.min(preferredAiLevel,
  {const f=document.getElementById('fireworks');if(f)f.remove()} // V1.03.40: se apagan las estrellitas al empezar otra partida
  
  syncDonVoiceControls();
- currentResultRecorded=false;gameMoveHistory=[];resumedMoves=0;resumedPlayerMoves=0;currentGameStartedAt=null;updateMatchTimer();currentMatchArchiveId=null;viewingArchivedMatch=null;
+ currentResultRecorded=false;gameMoveHistory=[];resumedMoves=0;resumedPlayerMoves=0;currentGameStartedAt=null;updateMatchTimer();currentMatchArchiveId=null;viewingArchivedMatch=null;revanchaOferta=null;
  clearDonSpeechQueue();
  S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
  resetAuditHistory();
@@ -2682,7 +2695,7 @@ function activateGame(){
   // V1.02: conservar los registros del reparto inicial (p. ej., la ronda de Don) en lugar de borrarlos.
   const preStartRecords=auditRecords.filter(r=>r.kind==='move');
   auditRecords=[];
-  auditRecords.push({kind:'header',text:`NUEVO JUEGO\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${S.aiLevel}${S.rule38?'\nRegla «38 que no juegan»: activada':''}${S.falta4?'\nRegla «4 de falta»: activada':''}\nFecha y hora de inicio: ${started.toLocaleString('es-419')}`});
+  auditRecords.push({kind:'header',text:`NUEVO JUEGO\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${S.aiLevel}${S.revancha?'\nREVANCHA':''}${S.rule38?'\nRegla «38 que no juegan»: activada':''}${S.falta4?'\nRegla «4 de falta»: activada':''}\nFecha y hora de inicio: ${started.toLocaleString('es-419')}`});
   appendCycleSectionMarkers(S.cycleNo,S.section);try{adjuntaMano()}catch(e){}
   auditRecords.push(...preStartRecords);
  }
@@ -2698,11 +2711,13 @@ function activateGame(){
   if(donPersonality)donSpeak(donLine('inicio',1));else natSay(natStartText());
  }
 }
-function start(){
- if(S.started)return;
+let repartiendo=false; // V1.03.161: mientras se pregunta con qué cartas jugar, otro toque no reparte de nuevo
+async function start(){
+ if(S.started||repartiendo)return;
  // V1.02 (alternativa C): repartir al comenzar; si el reparto termina la partida (cuatro iguales), no continuar.
- if(!S.hands[0].length&&!S.hands[1].length&&prepareReadyHand()===false)return;
+ if(!S.hands[0].length&&!S.hands[1].length){repartiendo=true;let ok;try{ok=await prepareReadyHand()}finally{repartiendo=false}if(ok===false)return}
  activateGame();
+ if(S.revancha)toast('🔁 REVANCHA: si la ganas, recuperas tu estrella y sumas otra.',5000); // V1.03.161
  if(S.rondaClaimed[1])say('Partida iniciada. Don Barajón tenía ronda y sumó 2 puntos.');
  else if(S.turn===0&&S.rounda[0])say('Partida iniciada. Tienes ronda: puedes reclamar 2 puntos antes de jugar.');
  if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession&&S.started)aiTurn()},900);}
@@ -2715,7 +2730,7 @@ function terminateGame(){
 }
 
 function dealSection(){if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);try{evIniciarSeccion()}catch(e){}if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
-let first=1-S.dealer;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[first].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[S.dealer].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
+let first=1-S.dealer;const ra=S.cambio?S.dealer:first;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[ra].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[1-ra].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.161: con «las de Don» se intercambian los dos bloques; el mazo no cambia */ /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
 function miniCard(c){
  return `<div class="card ${c.color}${isFace(c)?' figcard':''} foto" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${pipOrFig(c)}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
 }
@@ -3357,7 +3372,7 @@ async function endCycle(){
 
  S.justa=banderasNuevas(); // V1.03.152: las banderas empiezan en 0 en cada ciclo
  S.deck=barajaJusta([...S.table,...S.captured[0],...S.captured[1]],S.justa,1-S.dealer);sacaBarajados(S.justa); // el repartidor del ciclo siguiente
- S.table=[];S.captured=[[],[]];S.dealer=1-S.dealer;S.section=1;S.cycleNo++;S.lastPlayed=null;
+ S.table=[];S.captured=[[],[]];S.dealer=1-S.dealer;S.section=1;S.cycleNo++;S.lastPlayed=null;S.cambio=false;
 
  if(S.score[0]>=40||S.score[1]>=40){
    finish(S.score[0]>=40?0:1,'VICTORIA POR PUNTUACIÓN');
@@ -3370,6 +3385,8 @@ async function endCycle(){
  }else{
    await showEventMessage('EL NUEVO REPARTIDOR ES\nDON BARAJÓN',5500);
  }
+ if(!sessionActive())return;
+ S.cambio=await preguntaCartas(S.cycleNo); // V1.03.161: con « », ya barajado y antes de repartir
  if(!sessionActive())return;
  dealSection();
 }
@@ -3460,11 +3477,33 @@ function registrarRacha(gana,nivel){
  nivel=Math.max(1,Math.min(4,Number(nivel||1)));
  const x=leerRachas(),antes=x[nivel].r,meta=metaEstrellas(x[nivel].p);let completada=false;
  if(gana){x[nivel].r++;if(x[nivel].r>=meta){x[nivel].r=0;x[nivel].p++;completada=true}}else x[nivel].r=Math.min(Math.max(0,x[nivel].r-1),meta-1); // V1.03.44: perder quita una estrella (si hay); el as ganado no se quita
- guardarRachas(x);
+ guardarRachas(x);try{revanchaRecarga(nivel)}catch(e){} // V1.03.161
  return{nivel,antes,ahora:completada?meta:x[nivel].r,meta,completada,premios:x[nivel].p,gana,premio:nombrePremio(nivel,completada?x[nivel].p-1:x[nivel].p)};
+}
+/* V1.03.161 — REVANCHA (Experto y Leyenda). Cada nivel tiene sus revanchas: 1 mientras se busca el bronce, 2 para la plata y 3 para el oro (y después).
+   Se recargan cada vez que las estrellas del nivel quedan en 0 (al empezar, al perder hasta 0 y al ganar una carta). Al perder una partida terminada,
+   con al menos 1 estrella antes de perderla, si quedan revanchas y esa partida no era una revancha, Don la ofrece en la pantalla final (botón REVANCHA).
+   La estrella se pierde como siempre. Aceptar gasta una (de las que había antes de perder) y la partida comienza enseguida; si no la acepta, la conserva.
+   Ganar la revancha devuelve la estrella y suma otra (+2); perderla o dejarla (TERMINAR, partida pendiente, cargar otra) no quita otra estrella. */
+const REVANCHA_KEY='donBarajonRevanchasV1',revanchaNivel=n=>Number(n)===3||Number(n)===4,revanchaTope=p=>p>=2?3:(p===1?2:1);
+let revanchaOferta=null,revanchaPendiente=0;
+function leerRevanchas(){try{const x=JSON.parse(localStorage.getItem(REVANCHA_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return{}}}
+function revanchasQuedan(nivel){const tope=revanchaTope(leerRachas()[nivel].p),n=Number(leerRevanchas()[nivel]);return Number.isFinite(n)?Math.max(0,Math.min(tope,Math.floor(n))):tope} // sin dato: todas (también al publicar esta versión)
+function guardarRevanchas(nivel,n){const x=leerRevanchas();x[nivel]=Math.max(0,n|0);try{localStorage.setItem(REVANCHA_KEY,JSON.stringify(x))}catch(e){}}
+function revanchaRecarga(nivel){if(!revanchaNivel(nivel))return;const r=leerRachas()[nivel];if(r.r===0)guardarRevanchas(nivel,revanchaTope(r.p))}
+function revanchaFin(nivel,gana){ // resultado de una revancha: ganada = devuelve la estrella perdida y suma otra; perdida o dejada = no quita otra
+ nivel=Number(nivel);const x=leerRachas(),antes=x[nivel].r,meta=metaEstrellas(x[nivel].p);let completada=false;
+ if(gana){x[nivel].r+=2;if(x[nivel].r>=meta){x[nivel].r=0;x[nivel].p++;completada=true}guardarRachas(x)}
+ revanchaRecarga(nivel);
+ return{nivel,antes,ahora:completada?meta:x[nivel].r,meta,completada,premios:x[nivel].p,gana:!!gana,revancha:true,premio:nombrePremio(nivel,completada?x[nivel].p-1:x[nivel].p)};
+}
+function textoOfertaRevancha(o){ // se muestra debajo de «Perdiste una estrella…»
+ const x=leerRachas()[o.nivel],M=metaEstrellas(x.p),g=x.r+2,pr=nombrePremio(o.nivel,x.p);
+ return `🔁 Don Barajón te ofrece la revancha${o.quedan>1?` (tienes ${o.quedan})`:''}. Si la ganas, recuperas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, sigues con ${x.r} de ${M}. Si ahora no quieres, la guardas para otra derrota.`;
 }
 function textoRacha(info){
  const n=NIVEL_NOMBRE[info.nivel],as=info.premio||nombrePremio(info.nivel,0),M=info.meta||3;
+ if(info.revancha){if(info.gana){const b=textoRacha({...info,revancha:false});return{html:'¡Ganaste la revancha! Recuperaste tu estrella y sumaste otra. '+b.html,lost:false}}return{html:`Perdiste la revancha, pero no pierdes otra estrella: sigues con ${info.ahora} de ${M} en ${n}.`,lost:true}} // V1.03.161
  if(info.gana){
   const est=`<span class="stars">${'★'.repeat(info.ahora)}${'☆'.repeat(M-info.ahora)}</span>`;
   if(info.completada)return{html:`¡Ya tienes ${info.nivel===4?'la carta':'el'} ${as}! ${info.premios>3?`Es la ${info.premios-2}.ª vez que ${info.nivel===4?'la':'lo'} ganas.`:`Completaste las ${M} estrellas en ${n}.`}<span class="stars">${'★'.repeat(M)}</span>`,lost:false};
@@ -3755,13 +3794,15 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
   currentGameStartedAt=new Date().toISOString();updateMatchTimer();
   auditRecords=[];
   const started=new Date(currentGameStartedAt);
-  auditRecords.push({kind:'header',text:`NUEVO JUEGO\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${Number(S.aiLevel||preferredAiLevel)}\nFecha y hora de inicio: ${started.toLocaleString('es-419')}`});
+  auditRecords.push({kind:'header',text:`NUEVO JUEGO\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${Number(S.aiLevel||preferredAiLevel)}${S.revancha?'\nREVANCHA':''}\nFecha y hora de inicio: ${started.toLocaleString('es-419')}`});
   appendCycleSectionMarkers(S.cycleNo||1,S.section||1);
  }
  if(!currentResultRecorded){
   if(p===0)matchWins.player++;else if(p===1)matchWins.don++;
   const archived=archiveCurrentMatch(p,analysis);currentMatchArchiveId=archived?.id||null;currentResultRecorded=true;saveMatchWins();
-  try{lastRachaInfo=registrarRacha(p===0,S.aiLevel||preferredAiLevel)}catch(e){lastRachaInfo=null} // V1.03.112: Leyenda también da y quita estrellas // V1.03.40: racha de victorias del nivel
+  const nvR=Number(S.aiLevel||preferredAiLevel);revanchaOferta=null; // V1.03.161: la oferta se decide con las estrellas y revanchas de antes de perder
+  if(p===1&&!S.revancha&&revanchaNivel(nvR)){try{const rb=leerRachas()[nvR].r,q=revanchasQuedan(nvR);if(rb>=1&&q>=1)revanchaOferta={nivel:nvR,quedan:q}}catch(e){}}
+  try{lastRachaInfo=S.revancha&&revanchaNivel(nvR)?revanchaFin(nvR,p===0):registrarRacha(p===0,nvR)}catch(e){lastRachaInfo=null} // V1.03.112: Leyenda también da y quita estrellas // V1.03.40: racha de victorias del nivel
   try{queueResult(buildResultRecord(p))}catch(e){} // V1.03: el resultado se envía al marcador general (formulario de Google)
  }
  lockSetup(false);$('#beginGame').disabled=true;$('#endGame').disabled=true;
@@ -3782,7 +3823,7 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
  renderMatchHistory();
  const mostrarFinal=()=>{
  { const sn=$('#streakNote'); // V1.03.40: aviso de racha en la pantalla final
-  if(sn&&lastRachaInfo){const x=textoRacha(lastRachaInfo);sn.innerHTML=x.html;sn.classList.toggle('lost',x.lost);sn.hidden=false}else if(sn)sn.hidden=true; }
+  if(sn&&lastRachaInfo){const x=textoRacha(lastRachaInfo);sn.innerHTML=x.html+(revanchaOferta?`<span class="revancha-oferta">${escHtml(textoOfertaRevancha(revanchaOferta))}</span>`:'');sn.classList.toggle('lost',x.lost);sn.hidden=false}else if(sn)sn.hidden=true; }
  $('#victory').classList.remove('hidden');
  if(p===0)lanzarFuegos(!!(lastRachaInfo&&lastRachaInfo.completada)); // V1.03.40: estrellitas al ganar
  if(lastRachaInfo&&lastRachaInfo.completada){renderMedalla();const nv=lastRachaInfo.nivel;setTimeout(()=>{if(!document.getElementById('victory').classList.contains('hidden'))abrirCeremonia(nv,true)},1100)} // V1.03.41: ceremonia de entrega del as
@@ -4226,8 +4267,9 @@ $('#victoryClose').onclick=cerrarFinPartida;$('#victoryX').onclick=cerrarFinPart
 function showLevelUp(p,rinfo){ // V1.03.131: pantalla final con botones uniformes (CONTINUAR · JUGAR EN: [nivel] · CERRAR)
  const up=$('#levelUp'),note=$('#victoryNote'),ag=$('#again');if(!up||!note||!ag)return;
  ag.textContent='CONTINUAR';ag.hidden=false;ag.dataset.pulsa='';up.dataset.pulsa='';up.hidden=true;up.classList.remove('blink-8s');
+ const rv=$('#revanchaBtn');if(rv){rv.hidden=!(p!==0&&revanchaOferta);rv.dataset.pulsa=rv.hidden?'':'1'} // V1.03.161: con la oferta de revancha late REVANCHA
  const lv=Math.max(1,Math.min(4,Number(S.aiLevel||1))),ri=rinfo||lastRachaInfo;
- if(p!==0){note.hidden=true;ag.dataset.pulsa='1';return} // derrota: CONTINUAR (late) y CERRAR
+ if(p!==0){note.hidden=true;if(!(rv&&!rv.hidden))ag.dataset.pulsa='1';return} // derrota: CONTINUAR (late) y CERRAR; con oferta, REVANCHA
  const n=directAddress(),nextLv=Math.min(4,lv+1);
  const info={1:`¡Me ganaste en Normal${n}! ¿Te atreves con el nivel Avanzado?`,2:`¡Me ganaste en Avanzado${n}! ¿Te atreves con el nivel Experto?`,3:`¡Me ganaste en Experto${n}! ¿Te atreves con el nivel Leyenda? Ahí calculo cada mano hasta el final.`,4:`¡Me ganaste en Leyenda${n}! Eso no le pasa a cualquiera. ¿La revancha?`}[lv];
  note.textContent=(lv<4&&maxOpenLevel()<nextLv)?`¡Me ganaste en ${NIVEL_NOMBRE[lv]}${n}! Consigue ${nombrePremio(lv,0).replace(/^As/,'el As')} y se abre el nivel ${NIVEL_NOMBRE[nextLv]}.`:info; // V1.03.133: solo propone el siguiente nivel si ya está abierto
@@ -4238,6 +4280,11 @@ function showLevelUp(p,rinfo){ // V1.03.131: pantalla final con botones uniforme
  else ag.dataset.pulsa='1';
  if(caso1)ag.hidden=true; // caso 1 (As nuevo): solo JUGAR EN y CERRAR
 }
+$('#revanchaBtn').onclick=()=>{const o=revanchaOferta;if(!o)return; // V1.03.161: aceptar gasta una revancha y la partida comienza enseguida, en el mismo nivel
+ $('#victory').classList.add('hidden');{const f=document.getElementById('fireworks');if(f)f.remove()}finCerrado=false;prepareNewGame();
+ const sl=$('#aiLevel');if(Number(sl.value)!==o.nivel){sl.value=String(o.nivel);sl.oninput()}
+ guardarRevanchas(o.nivel,o.quedan-1);revanchaPendiente=o.nivel;syncMainBtn();goFullscreen();start();
+};
 $('#levelUp').onclick=()=>{const sl=$('#aiLevel');sl.value=String(Number($('#levelUp').dataset.level||1));sl.oninput();finCerrado=false;prepareNewGame();syncMainBtn()}; // V1.03.131: solo cambia de nivel; la partida queda en espera de COMENZAR
 // V1.02: CANCELAR cierra el diálogo de captura sin jugar; la carta sigue en la mano y el turno no cambia.
 $('#cancelChoice').onclick=()=>{$('#choices').classList.add('hidden');if(S.started&&S.turn===0&&!S.busy)say('Captura cancelada. Puedes elegir otra carta o volver a seleccionar la misma.');};
@@ -4320,7 +4367,7 @@ setInterval(checkNewVersion,300000);
 $('#modeBtn').onclick=()=>{if(S.started)return;location.href='amigos/?v='+Date.now()}; // V1.03.50: lleva al modo Amigos (página aparte)
 $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.contains('hidden'))return;return $('#endGame').onclick()}if(nivelCerradoVista(Number($('#aiLevel').value)||1)){volverNivelAbierto();return} /* V1.03.99/110: el botón gris devuelve al último nivel abierto */if(finCerrado){finCerrado=false;prepareNewGame()} /* V1.03.45: después de CERRAR la pantalla final */goFullscreen();return start.apply(this,arguments)}; // V1.03.02: pantalla completa (solo celulares/tabletas Android; el iPhone no la permite)
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
-$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0;const end=await gamePanel({title:'TERMINAR PARTIDA',text:sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
+$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel);const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, no pierdes estrellas y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida, pero no pierdes otra estrella.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(!sinJugar)toast(`Dejaste la revancha: sigues con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.161 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
 $('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las partidas guardadas? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
 function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`CICLO ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
@@ -4663,7 +4710,7 @@ function refreshExpected(){
  const lvUp=$$('levelUp');
  const cer=!$$('ceremonia').classList.contains('hidden');
  {const ag=$$('again'); // V1.03.131: late de forma continua el botón de seguir adelante marcado en showLevelUp
- mark(ag,win&&!panel&&!cer&&!ag.hidden&&ag.dataset.pulsa==='1');mark(lvUp,win&&!panel&&!cer&&!lvUp.hidden&&lvUp.dataset.pulsa==='1');mark($$('cerOk'),false);mark($$('cerVer'),false)}
+ mark(ag,win&&!panel&&!cer&&!ag.hidden&&ag.dataset.pulsa==='1');mark(lvUp,win&&!panel&&!cer&&!lvUp.hidden&&lvUp.dataset.pulsa==='1');{const rv=$$('revanchaBtn');if(rv)mark(rv,win&&!panel&&!cer&&!rv.hidden&&rv.dataset.pulsa==='1')}mark($$('cerOk'),false);mark($$('cerVer'),false)}
  const help=!$$('help').classList.contains('hidden'),share=!$$('sharePanel').classList.contains('hidden');
  mark($$('shareClose'),share&&!panel); // V1.03.26: CERRAR de «Compartir el juego» parpadea todo el tiempo
  mark($$('helpClose'),help&&!panel&&!share); // V1.03.25: CERRAR de la Ayuda parpadea todo el tiempo (estándar de luz intermitente)
@@ -4971,7 +5018,7 @@ function snapRestore(x){
  const sl=$('#aiLevel');sl.value=String(S.aiLevel);updateLevelLabel();
  rule38Enabled=!!S.rule38;falta4Enabled=!!S.falta4;setTwoSwitch($('#rule38Switch'),rule38Enabled);setTwoSwitch($('#falta4Switch'),falta4Enabled);
  $('#firstToggle').dataset.player=String(S.firstPlayer||0);setTwoSwitch($('#firstToggle'),(S.firstPlayer||0)===1);
- auditRecords=[{kind:'header',text:`PARTIDA RETOMADA\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${S.aiLevel}\nFecha y hora de inicio: ${new Date(currentGameStartedAt).toLocaleString('es-419')}`}];
+ auditRecords=[{kind:'header',text:`PARTIDA RETOMADA\nJugador: ${playerName()||'Jugador'}\nNivel de Don Barajón: ${S.aiLevel}${S.revancha?'\nREVANCHA':''}\nFecha y hora de inicio: ${new Date(currentGameStartedAt).toLocaleString('es-419')}`}];
  updateMatchTimer();renderAuditRecords();
  lockSetup(true);$('#beginGame').disabled=false;$('#endGame').disabled=false;
  render();
@@ -4986,10 +5033,11 @@ async function offerResume(){
  const x=snapRead();if(!x||S.started)return;
  const lv=NIVEL_NOMBRE[Number(x.S.aiLevel)];
  try{await checkOwner()}catch(e){} // V1.03.71: se confirma si juega el administrador antes de ofrecer la cancelación sin penalizar
- const adm=!!ownerUnlocked;
- const r=await gamePanel({title:'PARTIDA PENDIENTE',text:adm?`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste una partida a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
+ const adm=!!ownerUnlocked,rev=!!x.S.revancha&&revanchaNivel(x.S.aiLevel); // V1.03.161: dejar una revancha no quita otra estrella
+ const r=await gamePanel({title:rev?'REVANCHA PENDIENTE':'PARTIDA PENDIENTE',text:adm?`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${rev?(x.pm>0?' Si la dejas, cuenta como revancha perdida, pero no pierdes otra estrella.':' Si la dejas, la revancha vuelve a quedar guardada.'):x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
  if(r===false){
-  if(x.pm>0&&!adm){const ri=registrarRacha(false,Number(x.S.aiLevel));if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
+  if(rev){const nv=Number(x.S.aiLevel);if(adm||!(x.pm>0))guardarRevanchas(nv,revanchasQuedan(nv)+1);revanchaFin(nv,false)}
+  else if(x.pm>0&&!adm){const ri=registrarRacha(false,Number(x.S.aiLevel));if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
   snapClear();
  }else snapRestore(x);
 }
@@ -5059,7 +5107,8 @@ async function svCargar(id){
   const r=await gamePanel({title:'HAY UNA PARTIDA EN CURSO',text:mismaPartida?'Vas a volver a ese punto de esta misma partida. ¿Guardas antes el estado actual?':sinJugar?'Todavía no has jugado ninguna carta en la partida actual. Se cierra sin perder estrellas.':'Vas a dejar la partida actual. Puedes guardarla antes, o cerrarla sin guardar: en ese caso cuenta como derrota y pierdes una estrella (si tienes).',left:{label:sinJugar||mismaPartida?'Cargar':'Cargar sin guardar',value:'perder',danger:!sinJugar&&!mismaPartida},right:{label:'Guardar y cargar',value:'guardar'},dismiss:'no'});
   if(r==='no'||r===undefined)return;
   if(r==='guardar'&&!svGuardar())return;
-  if(r==='perder'&&!mismaPartida&&!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
+  if(r==='perder'&&!mismaPartida){if(S.revancha&&revanchaNivel(S.aiLevel)){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);revanchaFin(nv,false)} /* V1.03.161: dejar una revancha no quita otra estrella */
+   else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}}
   const y=svLeer().find(z=>z.id===id);if(!y){toast('No se encontró esa partida guardada.',3000,true);svPintar();return}
   return svAbrir(y);
  }
