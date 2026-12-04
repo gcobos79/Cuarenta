@@ -95,7 +95,7 @@ Archivos
 - estilos.css e index.html : el aspecto (mismo que Solo, con tapete azul).
 - vendor/   : la librería de Supabase (supabase-js 2.118.0, licencia MIT), guardada dentro del sitio.
 - historial.js : guarda las partidas terminadas y, para el administrador, lista y quita del listado.
-- supabase/001_salas.sql, 002_revancha.sql y 003_partidas.sql, 004_historial_admin.sql y 005_actuales_45_min.sql y 006_nivel.sql : las tablas y permisos de la base de datos (002 añade la acción «revancha»).
+- supabase/001_salas.sql, 002_revancha.sql y 003_partidas.sql, 004_historial_admin.sql y 005_actuales_45_min.sql y 006_nivel.sql : las tablas y permisos de la base de datos (002 añade la acción «revancha»). Después: 007 a 009 (el registro completo que se añadió y se retiró) y 010_historial_modo_admin_creada.sql (el listado del histórico de Solo trae también modo, admin y la hora del servidor; es aditivo y se deshace con la definición de 009).
 - pruebas/reglas.test.js : pruebas de las reglas:  node --test amigos/pruebas/reglas.test.js
 
 Seguridad (modelo de confianza entre amigos): no hay cuentas; quien tenga el código puede entrar. Las cartas de los dos viajan dentro del estado de la sala,

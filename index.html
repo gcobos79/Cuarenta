@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.154</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.155</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -467,10 +467,6 @@ body:not(.es-revision) .solo-rev{display:none!important} /* V1.03.146: el histó
 .hj pre{margin:0 0 8px;padding:8px;white-space:pre-wrap;font:inherit;font-size:.76rem;background:#0008;border-radius:6px;opacity:.92}
 .ct.rojo{color:#ff7d7d}.hp-acc{display:flex;gap:6px;flex-wrap:nowrap;margin:8px 0 2px}.hp-acc .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:.78rem}
 .hp-baraja{font-size:.72rem;line-height:1.3;opacity:.85;margin:4px 0 6px;padding-left:2px}
-.hsubtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-#settings .hsub-tab{flex:1 1 30%;width:auto!important;min-width:0;padding:9px 6px;border-radius:10px!important;border:1px solid #c9a45c!important;background:#171b17!important;color:#f0d9a9!important;font:800 10.5px "DM Sans",sans-serif;letter-spacing:.05em;cursor:pointer}
-#settings .hsub-tab.active{background:linear-gradient(180deg,#ffe27a,#e0b13a)!important;color:#2a1706!important;border-color:#fff3b0!important}
-#panelHist .hsub-off,#settings .hsub-tab[hidden]{display:none!important}
 .ev-informe{white-space:pre-wrap;font:inherit;font-size:.8rem;line-height:1.4;background:#0008;border:1px solid #bca16d33;border-radius:8px;padding:10px;margin:0 0 12px}
 .uj{margin:4px 0 8px}.uj .hj{border:1px solid #bca16d33;border-radius:8px;background:#18231b;margin:0 0 6px;padding:0 6px}
 .match-history-item:hover,.match-history-item:focus-visible{border-color:#c49b61;background:#223126;outline:2px solid #c49b61;outline-offset:1px}
@@ -714,21 +710,6 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 #rondaPanel .gp-actions .btn{flex:0 0 auto;width:auto;min-width:96px;padding:11px 26px;font-size:12px}
 #rondaPanel .ronda-nota{font-size:12px;opacity:.85;margin:-6px 0 14px}
 /* V1.03.53 — HISTORIAL DE PARTIDAS de la base de datos (solo administrador, pestaña HISTÓRICOS) */
-.hdb{margin:0 0 14px;padding:12px 10px 10px;border:2px solid #d9c18e;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#3b7bc4 0,#1f4f8f 62%,#0e2c58 100%);box-shadow:0 10px 28px #0008,inset 0 0 0 1px #0007} /* mismos colores que el historial de Amigos */
-#settings .hdb .match-history-head strong{color:#f0d9a9}
-#settings .hdb .panel-note{color:#e8eefb}
-.hdb-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
-#settings .hdb-chip{flex:1 1 0;min-width:60px;width:auto;padding:8px 6px;border-radius:999px!important;border:1px solid #c9a45c!important;background:#171b17!important;color:#d9c69f!important;font:800 10px "DM Sans",sans-serif;letter-spacing:.08em;cursor:pointer}
-#settings .hdb-chip.on{background:linear-gradient(180deg,#ffe27a,#e0b13a)!important;color:#2a1706!important;border-color:#fff3b0!important}
-.hdb-opc{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:12px;color:#e6dcc3}.hdb-opc input{width:18px;height:18px;accent-color:#c9a45c}
-#hdbLista{max-height:260px;overflow:auto;margin-bottom:8px}
-#hdbLista h4{margin:8px 0 4px;font:800 12px "DM Sans",sans-serif;letter-spacing:.14em;color:#f0d9a9}
-#hdbLista .hdb-vacio{margin:4px 0 8px;font-size:12px;color:#e8eefb;opacity:.9}
-#hdbLista .hdb-fila{padding:8px 9px;margin:5px 0;border:1px solid #d9c18e55;border-radius:10px;background:#07142b99;font-size:12px;line-height:1.35}
-#hdbLista .hdb-fila.actual{border-color:#f0d9a9;box-shadow:0 0 10px #f0d9a933}
-#hdbLista .hdb-cuando{display:block;font-size:10px;letter-spacing:.1em;color:#bba27b;text-transform:uppercase}
-#hdbLista .hdb-quien{display:block;font-weight:600;color:#fff4d6}#hdbLista .hdb-quien b{color:#f0d9a9;font-size:14px}
-#hdbLista .hdb-extra{display:block;font-size:11px;color:#d9e6fa}
 /* V1.03.42 — PRUEBA DE GALARDONES (solo administrador, dentro de la pestaña HISTÓRICOS) */
 .admin-pruebas{margin:0 0 14px;padding:10px 10px 4px;border:1px dashed #c9a45c88;border-radius:10px;background:#c9a45c12}
 .admin-pruebas .ap-fila{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -840,11 +821,6 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 #comentPanel .gp-actions{justify-content:center}
 #comentPanel .gp-actions .btn{flex:0 0 auto;width:auto;padding:10px 22px;font-size:10px}
 #comentPanel .btn:disabled{opacity:.45}
-#settings .hdb-vista{font-size:9.5px!important;letter-spacing:.02em!important;padding:9px 2px!important}
-.hdb-com{padding:9px 10px;margin:6px 0;border:1px solid #d9c18e55;border-radius:10px;background:#07142b99}
-.hdb-com .hc-cab{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#c9b795;margin-bottom:4px}
-.hdb-com .hc-cab b{color:#fff4d6;font-size:12px}
-.hdb-com .hc-txt{white-space:pre-wrap;word-break:break-word;color:#e8eefb;font-size:13px;line-height:1.45}
 /* --- Ceremonia / visor de galardones --- */
 #ceremonia{z-index:60;background:radial-gradient(ellipse at 50% 38%,#3a0c17f2 0,#14050aef 62%,#050102f5 100%);overflow:hidden}
 #ceremonia .cer-rayos{position:absolute;left:50%;top:38%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;opacity:.5;
@@ -1142,18 +1118,9 @@ body .settings-stack{display:none!important}
 /* V1.03.77 — Históricos: elegir partidas, evaluar, copiar el historial completo y control de ases */
 .hdb-acciones{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 #settings .hdb-acciones .btn{flex:1 1 0;min-width:96px;padding:9px 6px;font-size:11px;letter-spacing:.04em}
-#hdbLista .hdb-sel{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11px;color:#e6dcc3}
-#hdbLista .hdb-sel input{width:18px;height:18px;accent-color:#c9a45c}
 .hdb-eval{margin:0 0 10px;padding:10px;border:1px solid #d9c18e88;border-radius:10px;background:#07142bcc;color:#e8eefb;font:12px/1.45 "DM Sans",sans-serif;white-space:pre-wrap;max-height:280px;overflow:auto}
 .hdb-eval[hidden]{display:none}
-.hdb-h4{margin:10px 0 4px;font:800 12px "DM Sans",sans-serif;letter-spacing:.14em;color:#f0d9a9}
-#hdbAses .hdb-fila{padding:8px 9px;margin:5px 0;border:1px solid #d9c18e55;border-radius:10px;background:#07142b99;font-size:12px;line-height:1.4;color:#e8eefb}
-#hdbAses .hdb-fila b{color:#fff4d6}
 /* V1.03.78 — Históricos con vistas (RESUMEN, PARTIDAS, JUGADORES) y gráficos */
-.hdb-vistas{display:flex;gap:6px;margin:6px 0 10px}
-#settings .hdb-vista{flex:1 1 0;padding:9px 4px;border-radius:10px!important;border:1px solid #c9a45c!important;background:#171b17!important;color:#f0d9a9!important;font:800 11px "DM Sans",sans-serif;letter-spacing:.08em;cursor:pointer}
-#settings .hdb-vista.on{background:linear-gradient(180deg,#ffe27a,#e0b13a)!important;color:#2a1706!important;border-color:#fff3b0!important}
-#hdbVres[hidden],#hdbVpar[hidden],#hdbVjug[hidden]{display:none}
 .gx-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 0 10px}
 .gx-kpi{padding:9px 10px;border:1px solid #d9c18e66;border-radius:10px;background:#07142bcc;text-align:left}
 .gx-kpi b{display:block;font:800 24px/1.05 "DM Sans",sans-serif;color:#fff4d6}.gx-kpi span{display:block;margin-top:3px;font-size:11px;color:#c9d9f2}
@@ -1223,6 +1190,179 @@ html[data-nivel="2"] .felt{background:radial-gradient(ellipse,#7a5535,#573a25 58
 html[data-nivel="2"] .board{background:linear-gradient(145deg,#221710,#100b07)}
 html[data-nivel="3"] .felt{background:radial-gradient(ellipse,#7e2438,#581829 58%,#350f1a);border-color:#a98550;box-shadow:inset 0 0 40px #12040acc,0 9px 22px #0009}
 html[data-nivel="3"] .board{background:linear-gradient(145deg,#230f15,#10070a)}
+/* ===== V1.03.155 — HISTÓRICOS reestructurado: pestañas, periodo y filtros comunes, tarjetas desplegables ===== */
+#panelHist{--hx-card:#18231b;--hx-card2:#1f2e23;--hx-line:#bca16d33;--hx-line2:#bca16d77;--hx-gold:#f0d9a9;--hx-txt:#f3e8d2;--hx-mut:#b8aa8e;--hx-win:#58c98b;--hx-don:#e8806d;--hx-neu:#a9b9d6;--hx-ami:#7fb2ee}
+#panelHist [hidden]{display:none!important}
+#panelHist[data-hxtab="equipo"] #histDb{display:none}
+#panelHist:not([data-hxtab="equipo"]) #hxEquipo{display:none}
+/* barra de pestañas (fija arriba al desplazarse) */
+#panelHist .hx-tabs{display:flex;gap:4px;margin:0 0 10px;padding:0 0 8px;position:sticky;top:0;z-index:7;background:#101812;border-bottom:1px solid var(--hx-line);overflow-x:auto;scrollbar-width:none}
+#panelHist .hx-tabs::-webkit-scrollbar{display:none}
+#panelHist .hx-tab{flex:1 1 auto;width:auto;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px 5px;border:1px solid #bca16d44;border-radius:10px;background:#171b17;color:#d9c69f;font:800 8.8px/1.1 "DM Sans",sans-serif;letter-spacing:.1px;white-space:nowrap;cursor:pointer}
+#panelHist .hx-tab i{font-style:normal;font-size:15px;line-height:1}
+#panelHist .hx-tab.on{background:linear-gradient(180deg,#ffe27a,#e0b13a);color:#2a1706;border-color:#fff3b0}
+#panelHist .hx-tab:focus-visible,#panelHist .hx-btn:focus-visible,#panelHist .hx-fbtn:focus-visible,#panelHist .hx-per button:focus-visible,#panelHist summary:focus-visible{outline:2px solid #f0d9a9;outline-offset:2px}
+#panelHist .hx-nb{position:absolute;top:2px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e8806d;color:#fff;font:800 9.5px/16px "DM Sans",sans-serif;text-align:center}
+@media(max-width:380px){#panelHist .hx-tab{font-size:8.2px}}
+@media(max-width:340px){#panelHist .hx-tab{font-size:7.4px;padding-left:1px;padding-right:1px}}
+/* barra de contexto: periodo + filtros */
+#panelHist .hx-ctx{margin:0 0 12px}
+#panelHist .hx-fila1{display:flex;gap:6px}
+#panelHist .hx-per{flex:1 1 auto;display:flex;border:1px solid #c9a45c;border-radius:10px;overflow:hidden;background:#171b17}
+#panelHist .hx-per button{flex:1 1 0;width:auto;min-width:0;padding:10px 2px;border:0;border-radius:0;background:transparent;color:#d9c69f;font:800 10px "DM Sans",sans-serif;letter-spacing:.2px;cursor:pointer}
+#panelHist .hx-per button+button{border-left:1px solid #c9a45c55}
+#panelHist .hx-per button.on{background:linear-gradient(180deg,#ffe27a,#e0b13a);color:#2a1706}
+#panelHist .hx-ref{flex:0 0 44px;width:44px;padding:0;border:1px solid #c9a45c;border-radius:10px;background:#171b17;color:#f0d9a9;font-size:19px;line-height:1;cursor:pointer}
+#panelHist .hx-ref.gira{animation:hxgira .9s linear infinite}
+@keyframes hxgira{to{transform:rotate(360deg)}}
+#panelHist .hx-fila2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}
+#panelHist .hx-fbtn{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #bca16d66;border-radius:999px;background:transparent;color:#f0d9a9;font:800 10px "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer}
+#panelHist .hx-fbtn[aria-expanded="true"]{background:#bca16d26}
+#panelHist .hx-nf{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e0b13a;color:#2a1706;font:800 9.5px/16px "DM Sans",sans-serif;text-align:center}
+#panelHist .hx-estado{margin:0;min-width:0;font-size:11px;color:var(--hx-mut);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panelHist .hx-filtros{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0;padding:10px;border:1px solid var(--hx-line);border-radius:12px;background:#0d140f}
+#panelHist .hx-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+#panelHist .hx-f>span{font:800 9px "DM Sans",sans-serif;letter-spacing:.12em;color:var(--hx-mut)}
+#panelHist .hx-sel{width:100%;min-width:0;margin:0;padding:9px 8px;border-radius:8px;background:#171b17;color:#f3e8d2;border:1px solid #bca16d66;font:600 13px "DM Sans",sans-serif}
+#panelHist .hx-chk{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;color:#e6dcc3}
+#panelHist .hx-chk input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;display:grid;place-items:center;border:1.5px solid #c9a45c;border-radius:5px;background:#171b17}
+#panelHist .hx-chk input:checked{background:#e0b13a;border-color:#fff3b0}
+#panelHist .hx-chk input:checked::after{content:"✓";font:800 14px/1 "DM Sans",sans-serif;color:#2a1706}
+#panelHist .hx-lim{grid-column:1/-1;width:auto;justify-self:start;padding:7px 10px;border:1px solid #bca16d66;border-radius:8px;background:transparent;color:#f0d9a9;font:800 10px "DM Sans",sans-serif;letter-spacing:.08em;cursor:pointer}
+/* títulos y cajas */
+#panelHist .hx-h{margin:14px 0 6px;font:800 11.5px "DM Sans",sans-serif;letter-spacing:.14em;color:var(--hx-gold);text-transform:uppercase}
+#panelHist .hx-h small{margin-left:6px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--hx-mut);font-size:11px}
+#panelHist .hx-curso{margin:0 0 10px;padding:9px 10px;border:1px solid #58c98b66;border-radius:10px;background:#58c98b14;font-size:12.5px;line-height:1.4;color:#d8f3e3}
+#panelHist .hx-caja{margin:0 0 10px;padding:11px 11px 10px;border:1px solid var(--hx-line);border-radius:12px;background:var(--hx-card)}
+#panelHist .hx-caja h5{margin:0 0 2px;font:800 12px "DM Sans",sans-serif;letter-spacing:.08em;color:var(--hx-gold);text-transform:uppercase}
+#panelHist .hx-caja .hx-q{margin:0 0 8px;font-size:11px;line-height:1.35;color:var(--hx-mut)}
+#panelHist .hx-caja .hx-nt{margin:7px 0 0;font-size:11px;line-height:1.35;color:var(--hx-mut)}
+/* indicadores */
+#panelHist .hx-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#panelHist .hx-kpi{min-width:0;padding:10px 11px;border:1px solid var(--hx-line);border-radius:12px;background:var(--hx-card)}
+#panelHist .hx-kpi b{display:block;font:800 26px/1 "DM Sans",sans-serif;color:#fff4d6;font-variant-numeric:tabular-nums}
+#panelHist .hx-kpi b small{margin-left:5px;font-size:12px;font-weight:700;color:var(--hx-mut)}
+#panelHist .hx-kpi span{display:block;margin-top:4px;font-size:11px;line-height:1.25;color:var(--hx-mut)}
+#panelHist .hx-kpi.g b{color:var(--hx-win)}#panelHist .hx-kpi.d b{color:var(--hx-don)}
+#panelHist .hx-ins{margin:0 0 10px;padding:4px 11px;border:1px solid var(--hx-line);border-radius:12px;background:var(--hx-card)}
+#panelHist .hx-ins ul{margin:0;padding:0;list-style:none}
+#panelHist .hx-ins li{display:flex;gap:9px;margin:8px 0;font-size:12.5px;line-height:1.35;color:#eadfc7}
+#panelHist .hx-ins li i{flex:0 0 18px;font-style:normal;text-align:center}
+#panelHist .hx-ins li b{color:#fff4d6}
+/* gráficas (reutilizan las barras de siempre) */
+#panelHist .gx-fila{grid-template-columns:76px minmax(0,1fr) 58px;color:#eadfc7}
+#panelHist .gx-barra{height:14px;background:#ffffff14}
+#panelHist .gx-n{color:#fff4d6}
+#panelHist .gx-leyenda{color:#eadfc7}
+#panelHist .gx-o{background:#c9a45c}
+#panelHist .gx-cols{gap:4px;overflow-x:visible}
+#panelHist .gx-col{flex:1 1 0;min-width:0}
+#panelHist .gx-col .dia{font-size:10px}
+#panelHist .gx-cols{height:112px}
+#panelHist .gx-col{color:var(--hx-mut)}
+#panelHist .gx-col .tot{color:#fff4d6}
+/* partidas */
+#panelHist .hx-dia{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 6px;font:800 11px "DM Sans",sans-serif;letter-spacing:.14em;color:var(--hx-gold);text-transform:uppercase}
+#panelHist .hx-dia:first-child{margin-top:4px}
+#panelHist .hx-dia small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--hx-mut);font-size:11px;white-space:nowrap}
+#panelHist details.hx-p{margin:0 0 6px;border:1px solid var(--hx-line);border-left:4px solid var(--hx-neu);border-radius:11px;background:var(--hx-card);overflow:hidden}
+#panelHist details.hx-p.g{border-left-color:var(--hx-win)}
+#panelHist details.hx-p.d{border-left-color:var(--hx-don)}
+#panelHist details.hx-p.a{border-left-color:var(--hx-ami)}
+#panelHist details.hx-p[open]{background:var(--hx-card2);border-color:var(--hx-line2)}
+#panelHist details.hx-p[open].g{border-left-color:var(--hx-win)}#panelHist details.hx-p[open].d{border-left-color:var(--hx-don)}#panelHist details.hx-p[open].a{border-left-color:var(--hx-ami)}
+#panelHist .hx-p summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:9px 10px;cursor:pointer;list-style:none}
+#panelHist .hx-p summary::-webkit-details-marker,#panelHist .hx-j summary::-webkit-details-marker,#panelHist .hx-acc summary::-webkit-details-marker{display:none}
+#panelHist .hx-p-top{display:flex;align-items:center;gap:5px;min-width:0}
+#panelHist .hx-b{flex:none;padding:2px 7px;border-radius:999px;font:800 9px/1.5 "DM Sans",sans-serif;letter-spacing:.08em;white-space:nowrap}
+#panelHist .hx-b.solo{background:#e0b13a26;color:#f0d9a9;border:1px solid #e0b13a66}
+#panelHist .hx-b.ami{background:#7fb2ee24;color:#a9ceff;border:1px solid #7fb2ee66}
+#panelHist .hx-b.niv{background:#ffffff12;color:#eadfc7;border:1px solid #ffffff26}
+#panelHist .hx-b.adm{background:transparent;color:var(--hx-mut);border:1px dashed #bca16d66}
+#panelHist .hx-hora{align-self:center;font-size:11px;color:var(--hx-mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+#panelHist .hx-p-mid{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:8px;font-size:13px;color:#e9dfc8}
+#panelHist .hx-p-mid .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panelHist .hx-p-mid .n.r{text-align:right}
+#panelHist .hx-p-mid .n.w{font-weight:800;color:#fff4d6}
+#panelHist .hx-p-mid .sc{font:800 16px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:#fff4d6;white-space:nowrap}
+#panelHist .hx-p-bot{grid-column:1/-1;font-size:11px;color:var(--hx-mut)}
+#panelHist .hx-p-in{padding:2px 10px 10px;border-top:1px solid var(--hx-line)}
+#panelHist .hx-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:9px 0;font-size:12px}
+#panelHist .hx-kv dt{color:var(--hx-mut)}
+#panelHist .hx-kv dd{margin:0;color:#f3e8d2}
+#panelHist .hx-btns{display:flex;gap:6px;flex-wrap:wrap}
+#panelHist .hx-btn{flex:1 1 0;width:auto;min-width:92px;padding:9px 6px;border:1px solid #c9a45c;border-radius:8px;background:#171b17;color:#f0d9a9;font:800 10px "DM Sans",sans-serif;letter-spacing:.06em;cursor:pointer}
+#panelHist .hx-btn.mas{flex:1 1 100%;margin-top:8px;padding:11px 6px}
+#panelHist .hx-vivo{margin:0 0 6px;padding:9px 10px;border:1px solid #7fb2ee88;border-left:4px solid var(--hx-ami);border-radius:11px;background:#7fb2ee14;font-size:12.5px;color:#e9f1ff}
+#panelHist .hx-vivo .t{display:flex;align-items:center;gap:6px;font:800 9px "DM Sans",sans-serif;letter-spacing:.1em;color:#a9ceff}
+#panelHist .hx-vivo .t i{width:8px;height:8px;border-radius:50%;background:#58c98b;animation:hxlat 1.4s ease-in-out infinite}
+@keyframes hxlat{50%{opacity:.25}}
+/* jugadores */
+#panelHist .hx-orden{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+#panelHist .hx-orden>span{font-size:10px;letter-spacing:.1em;color:var(--hx-mut);font-weight:800}
+#panelHist .hx-orden button{flex:1 1 0;width:auto;min-width:0;padding:7px 3px;border:1px solid #bca16d55;border-radius:999px;background:transparent;color:#d9c69f;font:800 9.5px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+#panelHist .hx-orden button.on{background:#e0b13a;color:#2a1706;border-color:#e0b13a}
+#panelHist details.hx-j{margin:0 0 6px;border:1px solid var(--hx-line);border-radius:12px;background:var(--hx-card);overflow:hidden}
+#panelHist details.hx-j[open]{background:var(--hx-card2);border-color:var(--hx-line2)}
+#panelHist .hx-j summary{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"av nom pct" "av est pct" "av est2 pct" "bar bar bar";gap:1px 10px;align-items:center;padding:9px 10px;cursor:pointer;list-style:none}
+#panelHist .hx-av{grid-area:av;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px "DM Sans",sans-serif;color:#2a1706;background:linear-gradient(180deg,#ffe27a,#e0b13a)}
+#panelHist .hx-av.am{background:linear-gradient(180deg,#bcdcff,#6aa5e8)}
+#panelHist .hx-j-n{grid-area:nom;min-width:0;font-weight:800;font-size:13.5px;color:#fff4d6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panelHist .hx-j-s{grid-area:est;min-width:0;font-size:11px;line-height:1.3;color:var(--hx-mut)}
+#panelHist .nw{white-space:nowrap}
+#panelHist .hx-j-s.dos{grid-area:est2}
+#panelHist .hx-j-pct{grid-area:pct;text-align:right;font:800 19px/1 "DM Sans",sans-serif;color:#fff4d6;font-variant-numeric:tabular-nums}
+#panelHist .hx-j-pct small{display:block;margin-top:3px;font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--hx-mut)}
+#panelHist .hx-mini{grid-area:bar;display:flex;height:6px;margin-top:8px;border-radius:3px;overflow:hidden;background:#ffffff14}
+#panelHist .hx-mini i{display:block;height:100%}
+#panelHist .hx-mini .g{background:var(--hx-win)}#panelHist .hx-mini .d{background:var(--hx-don)}
+#panelHist .hx-j-in{padding:2px 10px 10px;border-top:1px solid var(--hx-line)}
+#panelHist .hx-j-in h6{margin:11px 0 4px;font:800 10px "DM Sans",sans-serif;letter-spacing:.12em;color:var(--hx-gold);text-transform:uppercase}
+#panelHist .hx-ases{width:100%;border-collapse:collapse;font-size:12px}
+#panelHist .hx-ases th{padding:3px 4px;text-align:left;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--hx-mut);text-transform:uppercase}
+#panelHist .hx-ases td{padding:6px 4px;border-top:1px solid var(--hx-line);color:#eadfc7;vertical-align:middle}
+#panelHist .hx-ases tr.bl td{opacity:.45}
+#panelHist .hx-med{display:inline-flex;gap:4px}
+#panelHist .hx-med i{width:15px;height:15px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d}
+#panelHist .hx-med i.b.on{background:#c98a4b;border-color:#f0b987}
+#panelHist .hx-med i.p.on{background:#cfd6df;border-color:#fff}
+#panelHist .hx-med i.o.on{background:#f0c33c;border-color:#fff1a8}
+#panelHist .hx-st{letter-spacing:1px;color:#f0c33c;white-space:nowrap}
+#panelHist .hx-st .off{color:#ffffff30}
+#panelHist .hx-mp{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--hx-line);font-size:11.5px;color:#eadfc7}
+#panelHist .hx-mp:first-of-type{border-top:0}
+#panelHist .hx-mp .c{font-weight:800;font-variant-numeric:tabular-nums;color:#fff4d6}
+#panelHist .hx-mp .f{color:var(--hx-mut);white-space:nowrap}
+#panelHist .hx-dot{width:9px;height:9px;border-radius:50%;background:var(--hx-neu)}
+#panelHist .hx-dot.g{background:var(--hx-win)}#panelHist .hx-dot.d{background:var(--hx-don)}#panelHist .hx-dot.a{background:var(--hx-ami)}
+#panelHist .hx-sin{margin:12px 0 0}
+/* comentarios */
+#panelHist .hx-com{margin:0 0 8px;padding:10px 11px;border:1px solid var(--hx-line);border-radius:12px;background:var(--hx-card)}
+#panelHist .hx-com .cab{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:11px;color:var(--hx-mut)}
+#panelHist .hx-com .cab b{color:#fff4d6;font-size:12.5px}
+#panelHist .hx-com .txt{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.45;color:#f3e8d2}
+#panelHist .hx-com.nuevo{border-color:#e0b13a99;box-shadow:0 0 0 1px #e0b13a33}
+#panelHist .hx-nuevo{margin-left:6px;padding:1px 6px;border-radius:999px;background:#e0b13a;color:#2a1706;font:800 8.5px/1.6 "DM Sans",sans-serif;letter-spacing:.08em}
+/* registro (lo tuyo, en este dispositivo) */
+#panelHist details.hx-acc{margin:8px 0;border:1px solid var(--hx-line);border-radius:12px;background:#141d17;overflow:hidden}
+#panelHist .hx-acc summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;cursor:pointer;list-style:none;font:800 11.5px "DM Sans",sans-serif;letter-spacing:.1em;color:var(--hx-gold)}
+#panelHist .hx-acc summary::after{content:"▾";flex:none;margin-left:6px;color:var(--hx-mut);transition:transform .15s}
+#panelHist .hx-acc[open]>summary::after{transform:rotate(180deg)}
+#panelHist .hx-acc summary em{margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;font-size:11px;color:var(--hx-mut)}
+#panelHist .hx-acc-in{padding:0 10px 10px}
+#panelHist .hx-acc-in .ev-informe{margin:0 0 4px}
+#panelHist .hx-sec .hdb-acciones{margin:0 0 8px}
+body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota de GUARDAR */
+/* vacíos, carga y error */
+#panelHist .hx-vacio{margin:22px 8px;text-align:center;font-size:13px;line-height:1.45;color:#eadfc7}
+#panelHist .hx-vacio b{display:block;margin-bottom:6px;font-size:28px;line-height:1}
+#panelHist .hx-vacio small{display:block;margin-top:6px;font-size:11.5px;color:var(--hx-mut)}
+#panelHist .hx-sk{height:64px;margin:0 0 6px;border-radius:11px;background:linear-gradient(100deg,#18231b 30%,#243627 50%,#18231b 70%);background-size:220% 100%;animation:hxsk 1.2s linear infinite}
+@keyframes hxsk{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){#panelHist .hx-sk,#panelHist .hx-ref.gira,#panelHist .hx-vivo .t i{animation:none}}
+/* pantallas anchas (PC y tabletas) */
+/* El diálogo solo se ensancha (820 px) en pantallas bajas de PC; en el resto mide ~390 px, igual que en el celular */
+@media (orientation:landscape) and (max-height:520px) and (pointer:fine){#panelHist .hx-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#panelHist .hx-filtros{grid-template-columns:repeat(4,minmax(0,1fr))}#panelHist .hx-tab{flex-direction:row;justify-content:center;gap:6px;font-size:10.5px;padding:9px 6px}}
 </style></head><body>
 <!-- V1.03.20: figuras de la J, la Q y la K (dibujadas en el propio archivo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1385,73 +1525,60 @@ html[data-nivel="3"] .board{background:linear-gradient(145deg,#230f15,#10070a)}
    <div class="palco" id="palco" aria-label="El Palco de Honor: tus galardones"></div>
   </section>
   <button id="masAbajo" type="button" aria-label="Ver más abajo" tabindex="-1">↓</button>
-  <section class="settings-tabpanel" id="panelHist" role="tabpanel">
-   <div class="hsubtabs solo-rev" id="histSubtabs" role="tablist" aria-label="Secciones del historial">
-    <button type="button" class="hsub-tab active" data-st="mis" role="tab" aria-selected="true">MIS PARTIDAS</button>
-    <button type="button" class="hsub-tab solo-rev" data-st="perfil" role="tab" aria-selected="false">PERFIL</button>
-    <button type="button" class="hsub-tab solo-rev" data-st="eval" role="tab" aria-selected="false">EVALUACIÓN</button>
-    <button type="button" class="hsub-tab solo-admin" data-st="res" role="tab" aria-selected="false">RESULTADOS</button>
-    <button type="button" class="hsub-tab solo-admin" data-st="com" role="tab" aria-selected="false">COMENTARIOS</button>
-    <button type="button" class="hsub-tab solo-admin" data-st="gal" role="tab" aria-selected="false">GALARDONES</button>
+  <section class="settings-tabpanel" id="panelHist" role="tabpanel" data-hxtab="equipo">
+   <nav class="hx-tabs solo-admin" id="hxTabs" role="tablist" aria-label="Secciones del histórico">
+    <button type="button" class="hx-tab on" data-t="equipo" role="tab" aria-selected="true"><i aria-hidden="true">📁</i><span>REGISTRO</span></button>
+    <button type="button" class="hx-tab" data-t="res" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">📊</i><span>RESUMEN</span></button>
+    <button type="button" class="hx-tab" data-t="par" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">🃏</i><span>PARTIDAS</span></button>
+    <button type="button" class="hx-tab" data-t="jug" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">👥</i><span>JUGADORES</span></button>
+    <button type="button" class="hx-tab" data-t="com" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">💬</i><span>COMENTARIOS</span><b class="hx-nb" id="hxNbCom" hidden></b></button>
+   </nav>
+   <div class="hx-pane" id="hxEquipo" role="tabpanel">
+    <section class="hx-sec" id="hxCurso">
+     <h4 class="hx-h">PARTIDA ACTUAL</h4>
+     <p class="hx-curso solo-rev" id="hxCursoTxt" hidden></p>
+     <div class="hdb-acciones solo-rev"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
+     <div class="hdb-acciones solo-rev"><button class="btn start-btn" id="svSeguir" type="button">💾 GUARDAR Y SEGUIR</button><button class="btn secondary" id="svSalir" type="button">GUARDAR Y SALIR</button></div>
+     <p class="panel-note solo-rev" id="svNota">Guarda esta partida tal como está, con su registro. No cuenta como derrota.</p>
+     <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
+     <p class="panel-note" id="viewCurrentNote"></p>
+    </section>
+    <details class="hx-acc solo-rev" id="hxAccGuardadas"><summary><span id="svTitulo">💾 PARTIDAS GUARDADAS</span></summary><div class="hx-acc-in"><div class="match-history-list" id="svLista"></div></div></details>
+    <details class="hx-acc solo-rev" id="hxAccUltimas" open><summary><span>📋 ÚLTIMAS 5 PARTIDAS</span><em id="hxNbUlt"></em></summary><div class="hx-acc-in"><div class="match-history-list" id="matchHistoryList"><div class="match-history-empty">Todavía no hay partidas guardadas.</div></div><div class="hdb-acciones" style="margin-top:8px"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div></div></details>
+    <details class="hx-acc solo-rev" id="hxAccPerfil"><summary><span>🧬 PERFIL DE JUEGO</span></summary><div class="hx-acc-in"><pre class="ev-informe" id="perfilSubTxt"></pre></div></details>
+    <details class="hx-acc solo-rev" id="hxAccEval"><summary><span>🧪 EVALUACIÓN DEL PERFIL</span><em>experimental</em></summary><div class="hx-acc-in"><div class="hdb-acciones"><button class="btn secondary" id="evalCopiar" type="button">COPIAR INFORME</button></div><pre class="ev-informe" id="evalPerfil"></pre></div></details>
+    <details class="hx-acc solo-admin admin-pruebas" id="adminPruebas" hidden><summary><span>🎖 PRUEBA DE GALARDONES</span><em>solo administrador</em></summary><div class="hx-acc-in">
+     <p class="panel-note">Es una vista previa: no cambia tu avance real ni el marcador.</p>
+     <div class="ap-fila"><span>Pantalla final al ganar · Normal</span><button type="button" data-ap="final" data-n="1" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Pantalla final al ganar · Avanzado</span><button type="button" data-ap="final" data-n="2" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Pantalla final al ganar · Experto</span><button type="button" data-ap="final" data-n="3" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Ceremonia de entrega</span><button type="button" data-ap="cer" data-n="1">BRONCE</button><button type="button" data-ap="cer" data-n="2">PLATA</button><button type="button" data-ap="cer" data-n="3">ORO</button></div>
+     <div class="ap-fila"><span>El Palco de Honor (galardón) con ejemplos</span><button type="button" data-ap="palco" data-m="vacio">VACÍO</button><button type="button" data-ap="palco" data-m="bronce">BRONCE</button><button type="button" data-ap="palco" data-m="plata">BRONCE + PLATA</button><button type="button" data-ap="palco" data-m="oro">LOS TRES</button></div>
+    </div></details>
    </div>
-   <div class="mis-partidas" id="misPartidas" data-sub="mis">
-    <div class="match-history-head solo-rev"><strong>MIS PARTIDAS</strong></div>
-    <div class="match-history-head solo-rev"><strong>GUARDAR PARTIDA</strong></div>
-    <div class="hdb-acciones solo-rev"><button class="btn start-btn" id="svSeguir" type="button">💾 GUARDAR Y SEGUIR</button><button class="btn secondary" id="svSalir" type="button">GUARDAR Y SALIR</button></div>
-    <p class="panel-note solo-rev" id="svNota">Guarda esta partida tal como está, con su registro. No cuenta como derrota.</p>
-    <div class="match-history-head solo-rev"><strong id="svTitulo">PARTIDAS GUARDADAS</strong></div>
-    <div class="match-history-list solo-rev" id="svLista"></div>
-    <div class="match-history-head"><strong>PARTIDA ACTUAL</strong></div>
-    <div class="hdb-acciones solo-rev"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
-    <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
-    <p class="panel-note" id="viewCurrentNote"></p>
-    <div class="match-history-head solo-rev"><strong>ÚLTIMAS 5 PARTIDAS</strong></div>
-    <div class="match-history-list solo-rev" id="matchHistoryList"><div class="match-history-empty">Todavía no hay partidas guardadas.</div></div>
-    <div class="hdb-acciones solo-rev"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div>
-   </div>
-   <div class="hsub-perfil" data-sub="perfil">
-    <div class="match-history-head"><strong>TU PERFIL DE JUEGO</strong></div>
-    <pre class="ev-informe" id="perfilSubTxt"></pre>
-   </div>
-   <div data-sub="eval">
-    <div class="match-history-head"><strong>EVALUACIÓN DEL PERFIL · EXPERIMENTAL</strong></div>
-    <div class="hdb-acciones"><button class="btn secondary" id="evalCopiar" type="button">COPIAR INFORME</button></div>
-    <pre class="ev-informe" id="evalPerfil"></pre>
-   </div>
-   <div class="hdb" id="histDb" hidden>
-    <div data-sub="res">
-    <div class="match-history-head"><strong>RESULTADOS DE TODOS LOS JUGADORES · ADMINISTRADOR</strong></div>
-    <div class="hdb-chips" role="group" aria-label="Periodo"><button type="button" class="hdb-chip on" data-d="1">HOY</button><button type="button" class="hdb-chip" data-d="3">3 DÍAS</button><button type="button" class="hdb-chip" data-d="5">5 DÍAS</button><button type="button" class="hdb-chip" data-d="0">TODOS</button></div>
+   <div class="hx-dueno" id="histDb" hidden>
+    <div class="hx-ctx" id="hxCtx">
+     <div class="hx-fila1">
+      <div class="hx-per" role="group" aria-label="Periodo"><button type="button" data-d="1" class="on">HOY</button><button type="button" data-d="3">3 DÍAS</button><button type="button" data-d="5">5 DÍAS</button><button type="button" data-d="0">TODOS</button></div>
+      <button type="button" class="hx-ref" id="hxRef" aria-label="Actualizar los datos" title="Actualizar">↻</button>
+     </div>
+     <div class="hx-fila2">
+      <button type="button" class="hx-fbtn" id="hxFbtn" aria-expanded="false" aria-controls="hxFiltros"><span>🔎 FILTROS</span><b class="hx-nf" id="hxNf" hidden></b></button>
+      <p class="hx-estado" id="hxEstado" role="status" aria-live="polite"></p>
+     </div>
+     <div class="hx-filtros" id="hxFiltros" hidden>
+      <label class="hx-f"><span>MODO</span><select class="hx-sel" id="hxSelModo"><option value="">Todos</option><option value="solo">Solo</option><option value="amigos">Amigos</option></select></label>
+      <label class="hx-f"><span>NIVEL (SOLO)</span><select class="hx-sel" id="hxSelNivel"><option value="">Todos</option><option>Normal</option><option>Avanzado</option><option>Experto</option><option>Leyenda</option></select></label>
+      <label class="hx-f"><span>JUGADOR</span><select class="hx-sel" id="hxSelJug"><option value="">Todos</option></select></label>
+      <label class="hx-f"><span>RESULTADO (SOLO)</span><select class="hx-sel" id="hxSelRes"><option value="">Todos</option><option value="don">Ganó Don</option><option value="jug">Ganó el jugador</option></select></label>
+      <label class="hx-chk" id="hxChkAdm" hidden><input type="checkbox" id="hdbSinAdmin"><span>Sin mis partidas (administrador)</span></label>
+      <button type="button" class="hx-lim" id="hxLim" hidden>✕ QUITAR FILTROS</button>
+     </div>
     </div>
-    <div data-sub="res com">
-    <input type="checkbox" id="hdbSinAdmin" hidden>
-    </div>
-    <div data-sub="res">
-    <div class="hdb-vistas" role="tablist" aria-label="Vista"><button type="button" class="hdb-vista on" data-v="res" role="tab">RESUMEN</button><button type="button" class="hdb-vista" data-v="par" role="tab">PARTIDAS</button><button type="button" class="hdb-vista" data-v="jug" role="tab">JUGADORES</button></div>
-    <div id="hdbVres" aria-live="polite"></div>
-    <div id="hdbVpar" hidden>
-     <div id="hdbLista" aria-live="polite"></div>
-    </div>
-    <div id="hdbVjug" hidden>
-     <div id="hdbJugadores"></div>
-     <h4 class="hdb-h4">CONTROL DE ASES</h4>
-     <div id="hdbAses" aria-live="polite"></div>
-    </div>
-    <button class="btn secondary" id="hdbActualizar" type="button">ACTUALIZAR HISTORIAL</button>
-    </div>
-    <div data-sub="com">
-    <div class="match-history-head"><strong>COMENTARIOS DE LOS JUGADORES · ADMINISTRADOR</strong></div>
-    <div id="hdbVcom" hidden><div id="hdbComentarios" aria-live="polite"></div></div>
-    </div>
-   </div>
-   <div class="admin-pruebas" id="adminPruebas" data-sub="gal" hidden>
-    <div class="match-history-head"><strong>PRUEBA DE GALARDONES · SOLO ADMINISTRADOR</strong></div>
-    <p class="panel-note">Es una vista previa: no cambia tu avance real ni el marcador.</p>
-    <div class="ap-fila"><span>Pantalla final al ganar · Normal</span><button type="button" data-ap="final" data-n="1" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="3">3 DE 3 + AS</button></div>
-    <div class="ap-fila"><span>Pantalla final al ganar · Avanzado</span><button type="button" data-ap="final" data-n="2" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="3">3 DE 3 + AS</button></div>
-    <div class="ap-fila"><span>Pantalla final al ganar · Experto</span><button type="button" data-ap="final" data-n="3" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="3">3 DE 3 + AS</button></div>
-    <div class="ap-fila"><span>Ceremonia de entrega</span><button type="button" data-ap="cer" data-n="1">BRONCE</button><button type="button" data-ap="cer" data-n="2">PLATA</button><button type="button" data-ap="cer" data-n="3">ORO</button></div>
-    <div class="ap-fila"><span>El Palco de Honor (galardón) con ejemplos</span><button type="button" data-ap="palco" data-m="vacio">VACÍO</button><button type="button" data-ap="palco" data-m="bronce">BRONCE</button><button type="button" data-ap="palco" data-m="plata">BRONCE + PLATA</button><button type="button" data-ap="palco" data-m="oro">LOS TRES</button></div>
+    <div class="hx-pane" id="hxPaneRes" role="tabpanel" hidden></div>
+    <div class="hx-pane" id="hxPanePar" role="tabpanel" hidden></div>
+    <div class="hx-pane" id="hxPaneJug" role="tabpanel" hidden></div>
+    <div class="hx-pane" id="hxPaneCom" role="tabpanel" hidden></div>
    </div>
   </section>
   <div id="settingsCredit" class="settings-credit" role="note"></div>
@@ -1529,7 +1656,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.154'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.155'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3633,14 +3760,14 @@ const esRevision=()=>/^«[\s\S]*\S[\s\S]*»$/.test(rawPlayerName());
 function aplicaRevision(){
  const on=esRevision();document.body.classList.toggle('es-revision',on);
  const t=$('#tabHist');if(t)t.textContent=on?'HISTÓRICOS':'JUGADAS'; // el jugador normal solo ve las dos últimas jugadas
- try{if(!on&&['perfil','eval','res','com','gal'].includes(histSub))histSetSub('mis');if($('#panelHist')?.classList.contains('active'))histSetSub(histSub)}catch(e){}
+ try{hxAplicaRol()}catch(e){}
 }
 async function checkOwner(){
  aplicaRevision();
  const seq=++ownerCheckSeq,m=/^«\s*(.+?)\s*»$/.exec(rawPlayerName());let ok=false;
  if(m){try{ok=(await ownerKeyHash(m[1]))===OWNER_KEY_HASH}catch(e){ok=false}}
  if(seq!==ownerCheckSeq)return;
- ownerUnlocked=ok;try{renderLevelLocks()}catch(e){} /* V1.03.85: con la clave de dueño se abren todos los niveles */document.body.classList.toggle('es-admin',!!ok);const hd=$('#histDb');if(hd)hd.hidden=!ok;syncModeBtn(); // V1.03.83: la pestaña HISTÓRICOS es para todos; el resumen del servidor, solo para el administrador
+ ownerUnlocked=ok;try{renderLevelLocks()}catch(e){} /* V1.03.85: con la clave de dueño se abren todos los niveles */document.body.classList.toggle('es-admin',!!ok);const hd=$('#histDb');if(hd)hd.hidden=!ok;syncModeBtn();try{hxAplicaRol()}catch(e){} // V1.03.83: la pestaña HISTÓRICOS es para todos; el resumen del servidor, solo para el administrador
 }
 function updateOwnerAccess(){clearTimeout(ownerCheckTimer);ownerCheckTimer=setTimeout(checkOwner,200)}
 function setSettingsTab(name){
@@ -3653,13 +3780,11 @@ function setSettingsTab(name){
 }
 // V1.03.53 — historial de partidas de la base de datos (Solo y Amigos). Solo el administrador: la base pide la huella de su clave.
 const HDB={rpc:'https://pzfddyfmvjxelwmugfvo.supabase.co/rest/v1/rpc/historial_listar',salt:'cuarenta-don-barajon:historial:v1'};
-let hdbDias=1,hdbSeq=0;
 async function hdbHuella(clave){
  const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(normalizeOwnerKey(clave)),'PBKDF2',false,['deriveBits']);
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(HDB.salt),iterations:100000,hash:'SHA-256'},k,256);
  return[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-function hdbDesde(dias){if(!dias)return null;const d=new Date();d.setDate(d.getDate()-(dias-1));return`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`}
 const hdbEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function hdbLlamar(fn,cuerpo){
  const m=/^«\s*(.+?)\s*»$/.exec(rawPlayerName());if(!m)throw new Error('sin-clave');
@@ -3668,99 +3793,315 @@ async function hdbLlamar(fn,cuerpo){
  return res.json();
 }
 const hdbMsgError=e=>e.status===403||e.status===401?'Acceso denegado: la clave de administrador no coincide con la registrada en el historial.':'No se pudo cargar. Revisa tu conexión.';
-let hdbDatos={par:[],act:[]},hdbVista='res';
 // cómo terminó la partida: lo guardado, o lo deducido en las partidas antiguas (Solo sin 40 puntos = cuatro iguales; Amigos sin 40 = abandono)
 const hdbEsSolo=p=>p.modo?p.modo==='solo':p.jugador2==='Don Barajón'; // la lista del servidor no trae el modo: en Solo el rival es siempre Don Barajón
 function hdbMotivo(p){return Math.max(p.puntaje1|0,p.puntaje2|0)>=40?'puntos':(hdbEsSolo(p)?'cuatro':'abandono')} // cómo terminó, deducido del marcador
 const hdbDonGana=p=>p.ganador===p.jugador2;
-function hdbFilaPartida(p){
- const[y,mo,d]=String(p.fecha).split('-'),mt=hdbMotivo(p);
- const marcador=mt==='cuatro'?`<span class="hdb-quien">${hdbEsc(p.jugador1)} · ${hdbEsc(p.jugador2)}</span><span class="hdb-extra">Terminó al instante: cuatro cartas iguales en el reparto</span>`:`<span class="hdb-quien">${hdbEsc(p.jugador1)} <b>${p.puntaje1}</b> – <b>${p.puntaje2}</b> ${hdbEsc(p.jugador2)}</span>`;
- const quien=`Ganó ${hdbEsc(p.ganador)}${mt==='cuatro'?' por cuatro cartas iguales':(mt==='abandono'?' porque el otro salió (partida sin terminar)':'')}${p.nivel?` · Nivel ${hdbEsc(p.nivel)}`:''}`;
- return`<div class="hdb-fila"><span class="hdb-cuando">${d}/${mo} · ${hdbEsc(p.hora)}</span>${marcador}<span class="hdb-extra">${quien}</span></div>`;
-}
 const hdbPct=(a,b)=>b?Math.round(100*a/b):0;
 function hdbBarra(et,g,d,o){const n=g+d+(o||0)||1;return`<div class="gx-fila"><span class="gx-et" title="${hdbEsc(et)}">${hdbEsc(et)}</span><div class="gx-barra" role="img" aria-label="${hdbEsc(et)}: ${g} ganan los jugadores, ${d} gana Don Barajón"><i class="gx-g" style="width:${100*g/n}%"></i><i class="gx-d" style="width:${100*d/n}%"></i>${o?`<i class="gx-o" style="width:${100*o/n}%"></i>`:''}</div><span class="gx-n">${g}–${d}</span></div>`}
 function hdbCols(cols,max,pie){return`<div class="gx-cols">${cols.map(c=>{const tot=c.g+c.d,h=max?Math.max(tot?6:0,Math.round(88*tot/max)):0;return`<div class="gx-col" title="${hdbEsc(c.et)}: ${c.g} jugadores, ${c.d} Don"><span class="tot">${tot||''}</span><div class="pila" style="height:${h}px">${c.g?`<i class="gx-g" style="height:${100*c.g/(tot||1)}%"></i>`:''}${c.d?`<i class="gx-d" style="height:${100*c.d/(tot||1)}%"></i>`:''}</div><span class="dia">${hdbEsc(c.et)}</span></div>`}).join('')}</div>`}
-function hdbRenderResumen(){
- const box=$('#hdbVres');if(!box)return;const par=hdbDatos.par,solo=par.filter(hdbEsSolo),am=par.length-solo.length;
- if(!solo.length){box.innerHTML=`<p class="gx-vacio">No hay partidas de Solo en este periodo.${am?` (Hay ${am} de Amigos: míralas en PARTIDAS.)`:''}</p>`;return}
- const gj=solo.filter(p=>!hdbDonGana(p)).length,gd=solo.length-gj,cuatro=solo.filter(p=>hdbMotivo(p)==='cuatro').length;
- const lv=['Normal','Avanzado','Experto','Leyenda'],porNivel=lv.map(n=>{const s=solo.filter(p=>p.nivel===n);return{et:n,g:s.filter(p=>!hdbDonGana(p)).length,d:s.filter(p=>hdbDonGana(p)).length}});
- const sinN=solo.filter(p=>!p.nivel);if(sinN.length)porNivel.push({et:'Sin nivel',g:sinN.filter(p=>!hdbDonGana(p)).length,d:sinN.filter(p=>hdbDonGana(p)).length});
- // por día (los últimos 14 días con partidas)
- const dias={};solo.forEach(p=>{const k=p.fecha;(dias[k]=dias[k]||{g:0,d:0});hdbDonGana(p)?dias[k].d++:dias[k].g++});
- const cols=Object.keys(dias).sort().slice(-14).map(k=>({et:k.slice(8)+'/'+k.slice(5,7),g:dias[k].g,d:dias[k].d})),maxD=Math.max(1,...cols.map(c=>c.g+c.d));
- // qué tan cerca ganan: puntos que alcanzaba Don cuando le ganan por puntos
- const gan=solo.filter(p=>!hdbDonGana(p)&&hdbMotivo(p)==='puntos'),bins=[['0–9',0,9],['10–19',10,19],['20–29',20,29],['30–39',30,39]].map(([et,a,b])=>({et,g:gan.filter(p=>p.puntaje2>=a&&p.puntaje2<=b).length,d:0})),maxB=Math.max(1,...bins.map(b=>b.g));
- // jugadores
- const jug={};solo.forEach(p=>{const j=jug[p.jugador1]=jug[p.jugador1]||{n:0,g:0};j.n++;if(!hdbDonGana(p))j.g++});
- const rank=Object.entries(jug).sort((a,b)=>b[1].g-a[1].g||a[1].n-b[1].n).slice(0,8);
- const fin={puntos:0,cuatro:0,abandono:0};par.forEach(p=>fin[hdbMotivo(p)]++);
- box.innerHTML=`<div class="gx-kpis">
-  <div class="gx-kpi"><b>${solo.length}</b><span>partidas de Solo${am?` · ${am} de Amigos`:''}</span></div>
-  <div class="gx-kpi g"><b>${gj} <small style="font-size:14px">(${hdbPct(gj,solo.length)} %)</small></b><span>veces le ganaron a Don Barajón</span></div>
-  <div class="gx-kpi d"><b>${gd} <small style="font-size:14px">(${hdbPct(gd,solo.length)} %)</small></b><span>veces ganó Don Barajón</span></div>
-  <div class="gx-kpi"><b>${cuatro}</b><span>terminaron por cuatro cartas iguales</span></div></div>
-  <div class="gx-caja"><h5>¿En qué nivel le ganan a Don?</h5><p>Partidas de Solo por nivel de Don Barajón.</p><div class="gx-leyenda"><span><i class="gx-sw g"></i>Ganan los jugadores</span><span><i class="gx-sw d"></i>Gana Don Barajón</span></div>${porNivel.map(n=>hdbBarra(n.et,n.g,n.d)).join('')}<p class="gx-nota">Los números son «jugadores–Don». El % de victorias de los jugadores: ${porNivel.map(n=>`${hdbEsc(n.et)} ${hdbPct(n.g,n.g+n.d)} %`).join(' · ')}.</p></div>
-  <div class="gx-caja"><h5>¿Cuándo le ganan?</h5><p>Partidas por día${cols.length>=14?' (últimos 14 días)':''}: abajo los días, arriba el total.</p><div class="gx-leyenda"><span><i class="gx-sw g"></i>Jugadores</span><span><i class="gx-sw d"></i>Don</span></div>${hdbCols(cols,maxD)}</div>
-  <div class="gx-caja"><h5>¿Por cuánto le ganan?</h5><p>Cuando un jugador le gana por puntos, ¿cuántos puntos había hecho Don Barajón? (${gan.length} victorias por puntos)</p>${gan.length?hdbCols(bins,maxB):'<p class="gx-vacio">Todavía no hay victorias de jugadores por puntos.</p>'}<p class="gx-nota">Barras a la izquierda = victorias amplias; a la derecha = victorias muy ajustadas.</p></div>
-  <div class="gx-caja"><h5>Jugadores que más le ganan</h5><p>Victorias sobre partidas jugadas.</p>${rank.map(([n,j])=>`<div class="gx-fila"><span class="gx-et" title="${hdbEsc(n)}">${hdbEsc(n)}</span><div class="gx-barra" role="img" aria-label="${hdbEsc(n)}: ${j.g} de ${j.n}"><i class="gx-g" style="width:${hdbPct(j.g,j.n)}%"></i></div><span class="gx-n">${j.g}/${j.n}</span></div>`).join('')}</div>
-  <div class="gx-caja"><h5>Cómo terminan las partidas</h5><p>Al llegar a 40 puntos, por cuatro cartas iguales (termina al instante) o por abandono (Amigos).</p>${[['40 puntos',fin.puntos],['Cuatro iguales',fin.cuatro],['Abandono',fin.abandono]].map(([e,n])=>`<div class="gx-fila"><span class="gx-et">${e}</span><div class="gx-barra"><i class="gx-o" style="width:${hdbPct(n,par.length)}%"></i></div><span class="gx-n">${n}</span></div>`).join('')}</div>`;
+/* ===== V1.03.155 — HISTÓRICOS reestructurado =====
+   REGISTRO (lo tuyo, en este dispositivo: partida en curso, guardadas, últimas 5, perfil, evaluación) y, solo para el dueño,
+   RESUMEN · PARTIDAS · JUGADORES · COMENTARIOS con un periodo (HOY · 3 DÍAS · 5 DÍAS · TODOS) y filtros comunes.
+   Los datos del servidor se piden una sola vez (hasta 500 partidas) y el periodo y los filtros se aplican aquí; no cambia nada de cómo se juega. */
+const HX={par:[],act:[],ases:null,coms:null,comErr:null,t:0,seq:0,err:null,cargando:false,comCarga:false,comAntes:0,comMarcado:false};
+const HX_NIV=['Normal','Avanzado','Experto','Leyenda'],HX_COMVISTO='donBarajonHxComVistoV1';
+let hxTab='equipo',hxElegida=false,hxDias=1,hxF={modo:'',nivel:'',jug:'',res:'',sinAdm:false},hxOrd='act',hxMax=30,hxFab=false;
+const hxAb=new Set(),hxJAb=new Set();
+const hxMin=s=>String(s==null?'':s).trim().toLowerCase();
+const hxHM=d=>d.toLocaleTimeString('es-419',{hour:'numeric',minute:'2-digit'});
+const hxHM24=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(s||''));return m?hxHM(new Date(2000,0,1,+m[1],+m[2])):String(s||'')};
+const hxDM=d=>d.toLocaleDateString('es-419',{day:'numeric',month:'short'}).replace(/\./g,'');
+const hxDiaClave=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+function hxEtqDia(d){const mismo=(a,b)=>a.toDateString()===b.toDateString();if(mismo(d,new Date()))return{t:'HOY',s:hxDM(d)};if(mismo(d,new Date(Date.now()-864e5)))return{t:'AYER',s:hxDM(d)};return{t:d.toLocaleDateString('es-419',{weekday:'short'}).replace(/\./g,'')+' '+hxDM(d),s:''}}
+function hxCuando(f){const m=Math.round((Date.now()-f.getTime())/6e4);if(m<1)return'ahora mismo';if(m<60)return`hace ${m} min`;if(m<1440)return`hace ${Math.round(m/60)} h`;return hxEtqDia(f).t==='AYER'?'ayer':'el '+hxDM(f)}
+// ---- datos ----
+function hxNorm(p){
+ const solo=hdbEsSolo(p),j1=String(p.jugador1||'Sin nombre'),j2=String(p.jugador2||(solo?'Don Barajón':'Jugador 2')),m=/^(\d+)-(\d+)-(\d+)/.exec(String(p.fecha)),h=String(p.hora||'0:0').split(':');
+ const loc=m?Date.UTC(+m[1],+m[2]-1,+m[3],+h[0]||0,+h[1]||0):0; // el reloj de quien jugó, tal cual se guardó
+ return{id:String(p.id||p.fecha+p.hora+j1),solo,j1,j2,a:p.puntaje1|0,b:p.puntaje2|0,nivel:solo?(p.nivel||''):'',gano:p.ganador,donGana:solo&&p.ganador===j2,motivo:hdbMotivo(p),adm:p.admin===undefined?undefined:!!p.admin,loc,cr:p.creada?Date.parse(p.creada):0,hora:p.hora,fin:0,f:null,dia:''};
 }
-function hdbRenderJugadores(){
- const box=$('#hdbJugadores');if(!box)return;const solo=hdbDatos.par.filter(hdbEsSolo),m={};
- solo.forEach(p=>{const j=m[p.jugador1]=m[p.jugador1]||{n:0,g:0,u:''};j.n++;if(!hdbDonGana(p))j.g++;const k=p.fecha+' '+p.hora;if(k>j.u)j.u=k});
- const l=Object.entries(m).sort((a,b)=>b[1].n-a[1].n);
- box.innerHTML=l.length?`<div class="gx-caja"><h5>Jugadores de Solo</h5><p>Partidas contra Don Barajón en este periodo.</p>${l.map(([n,j])=>`<div class="gx-fila"><span class="gx-et" title="${hdbEsc(n)}">${hdbEsc(n)}</span>${`<div class="gx-barra"><i class="gx-g" style="width:${hdbPct(j.g,j.n)}%"></i><i class="gx-d" style="width:${100-hdbPct(j.g,j.n)}%"></i></div>`}<span class="gx-n">${j.g}–${j.n-j.g}</span></div>`).join('')}<p class="gx-nota">Verde: victorias del jugador sobre Don; rojo: derrotas. Total de partidas por jugador: ${l.map(([n,j])=>`${hdbEsc(n)} ${j.n}`).join(' · ')}.</p></div>`:'<p class="gx-vacio">No hay jugadores de Solo en este periodo.</p>';
+// La base guarda la hora del reloj de cada jugador (hay jugadores en otras zonas horarias). Con la hora de registro (creada) se deduce su zona y todo se muestra en tu hora.
+// Una partida jugada sin conexión se registra más tarde (la diferencia sale «rara», no múltiplo de media hora): entonces se usa la zona habitual de ese nombre (salvo nombres que mezclan zonas, como «Sin nombre»).
+function hxTiempos(){
+ const c30=m=>Math.ceil(m/30-1e-9)*30,por={},hab={};
+ HX.par.forEach(p=>{if(p.cr&&p.loc){p.d=(p.loc-p.cr)/6e4;p.d30=c30(p.d);p.exa=p.d30-p.d<=1.6;if(p.exa){const k=hxMin(p.j1),z=por[k]=por[k]||{};z[p.d30]=(z[p.d30]||0)+1}}});
+ Object.keys(por).forEach(k=>{const v=Object.entries(por[k]).sort((a,b)=>b[1]-a[1]);if(!v[1]||v[1][1]<2)hab[k]=Number(v[0][0])});
+ HX.par.forEach(p=>{
+  if(p.cr&&p.loc){const h=hab[hxMin(p.j1)],tarde=h===undefined?-1:h-p.d,tz=!p.exa&&tarde>=0&&tarde<=720?h:p.d30;p.fin=p.loc-tz*6e4}
+  else if(p.loc){const d=new Date(p.loc);p.fin=new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes()).getTime()}
+  p.f=new Date(p.fin);p.dia=hxDiaClave(p.f);
+ });
+ HX.par.sort((x,y)=>y.fin-x.fin);
 }
-function hdbMostrarVista(v){hdbVista=v;document.querySelectorAll('.hdb-vista').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});$('#hdbVres').hidden=v!=='res';$('#hdbVpar').hidden=v!=='par';$('#hdbVjug').hidden=v!=='jug';$('#hdbVcom').hidden=v!=='com';if(v==='com')hdbCargarComentarios()}
-async function hdbCargar(){
- const box=$('#hdbLista');if(!box||!ownerUnlocked)return;const seq=++hdbSeq;box.innerHTML='<p class="hdb-vacio">Cargando…</p>';$('#hdbVres').innerHTML='<p class="gx-vacio">Cargando…</p>';
- document.querySelectorAll('.hdb-chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.d)===hdbDias));
-  try{
-  const r=await hdbLlamar('historial_listar',{p_desde:hdbDesde(hdbDias),p_sin_admin:$('#hdbSinAdmin').checked});
-  if(seq!==hdbSeq)return;const act=r.actuales||[],par=r.partidas||[];hdbDatos={par,act};
-  let h=`<h4>JUEGOS ACTUALES (${act.length})</h4>`+(act.length?act.map(a=>`<div class="hdb-fila actual"><span class="hdb-cuando">Sala ${hdbEsc(a.codigo)}</span><span class="hdb-quien">${hdbEsc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${hdbEsc(a.jugador2)}</span><span class="hdb-extra">Ciclo ${a.ciclo||1} · sección ${a.seccion||1}/4 · en juego</span></div>`).join(''):'<p class="hdb-vacio">No hay juegos en curso.</p>');
-  h+=`<h4>ANTERIORES (${par.length})</h4>`+(par.length?par.map(hdbFilaPartida).join(''):'<p class="hdb-vacio">No hay partidas terminadas en este periodo.</p>');
-  box.innerHTML=h;hdbRenderResumen();hdbRenderJugadores();hdbCargarAses(seq);
- }catch(e){if(seq!==hdbSeq)return;const m=`<p class="hdb-vacio">${hdbMsgError(e)}</p>`;box.innerHTML=m;$('#hdbVres').innerHTML=m}
+const hxDesdeMs=d=>{if(!d)return 0;const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()-(d-1)).getTime()};
+const hxEnPeriodo=()=>{const ms=hxDesdeMs(hxDias);return HX.par.filter(p=>p.fin>=ms)};
+function hxFiltradas(base){
+ return(base||hxEnPeriodo()).filter(p=>(!hxF.modo||(hxF.modo==='solo')===p.solo)&&(!hxF.nivel||p.nivel===hxF.nivel)&&(!hxF.jug||hxMin(p.j1)===hxF.jug||(!p.solo&&hxMin(p.j2)===hxF.jug))&&(!hxF.res||(p.solo&&(hxF.res==='don')===p.donGana))&&(!hxF.sinAdm||!p.adm));
 }
-// control de ases: lo último que informó cada jugador de Solo (ases ganados y racha de estrellas por nivel)
-async function hdbCargarAses(seq){
- const box=$('#hdbAses');if(!box)return;
+async function hxCargar(forzar){
+ if(!ownerUnlocked){hxPintar();return}
+ if(!forzar&&((HX.t&&Date.now()-HX.t<9e4)||HX.cargando)){hxPintar();return}
+ const seq=++HX.seq,rf=$('#hxRef');HX.cargando=true;HX.err=null;if(rf)rf.classList.add('gira');hxPintar();
  try{
-  const lista=await hdbLlamar('historial_ases',{p_sin_admin:$('#hdbSinAdmin').checked});if(seq&&seq!==hdbSeq)return;
-  const nombre={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'};
-  box.innerHTML=lista.length?lista.map(j=>{const a=j.ases||{};const f=n=>{const x=a[n]||{r:0,p:0},meta=metaEstrellas(x.p|0);return`${nombre[n]} <b>×${x.p|0}</b> (racha ${x.r|0}/${meta})`};const tot=[1,2,3,4].reduce((s,n)=>s+((a[n]&&a[n].p)|0),0);const[y,mo,d]=String(j.fecha).split('-');return`<div class="hdb-fila"><b>${hdbEsc(j.jugador)}</b> · ${tot} ${tot===1?'as':'ases'}<span class="hdb-extra">${f(1)} · ${f(2)} · ${f(3)}${a[4]?' · '+f(4):''}</span><span class="hdb-cuando">dato del ${d}/${mo} ${hdbEsc(j.hora)}</span></div>`}).join(''):'<p class="hdb-vacio">Todavía ningún jugador ha informado ases (se guardan al terminar cada partida).</p>';
- }catch(e){box.innerHTML=`<p class="hdb-vacio">${hdbMsgError(e)}</p>`}
+  const[r,as]=await Promise.all([hdbLlamar('historial_listar',{p_desde:null,p_sin_admin:false}),hdbLlamar('historial_ases',{p_sin_admin:false}).catch(()=>null)]);
+  if(seq!==HX.seq)return;
+  HX.par=(r.partidas||[]).map(hxNorm);HX.act=r.actuales||[];HX.ases=Array.isArray(as)?as:null;HX.t=Date.now();hxTiempos();
+ }catch(e){if(seq!==HX.seq)return;HX.err=e}
+ HX.cargando=false;if(rf)rf.classList.remove('gira');hxPintar();
+ if(!HX.err)hxComCargar(false);
 }
+const hxComVistoGet=()=>{try{return Number(localStorage.getItem(HX_COMVISTO))||0}catch(e){return 0}};
+async function hxComCargar(forzar){
+ if(!ownerUnlocked||HX.comCarga||(!forzar&&HX.coms))return;
+ HX.comCarga=true;
+ try{const l=await hdbLlamar('comentarios_listar',{});HX.coms=Array.isArray(l)?l:[];HX.comErr=null}catch(e){HX.comErr=e}
+ HX.comCarga=false;hxComMarcar();hxComInsignia();if(hxTab==='com')hxPintar();
+}
+const hxComVis=()=>(HX.coms||[]).filter(c=>!(hxF.sinAdm&&c.admin));
+function hxComInsignia(){const b=$('#hxNbCom');if(!b)return;const v=hxComVistoGet(),n=hxTab==='com'?0:hxComVis().filter(c=>Date.parse(c.creada)>v).length;b.hidden=!n;b.textContent=n>9?'9+':String(n)}
+function hxComMarcar(){ // al abrir COMENTARIOS, lo que ya viste deja de contar como nuevo (las tarjetas nuevas se marcan en esta visita)
+ if(hxTab!=='com'||!HX.coms||HX.comMarcado)return;
+ HX.comAntes=hxComVistoGet();HX.comMarcado=true;
+ const m=Math.max(0,...HX.coms.map(c=>Date.parse(c.creada)||0));try{localStorage.setItem(HX_COMVISTO,String(m))}catch(e){}
+}
+// ---- piezas ----
+const hxVacio=(i,t,s,b)=>`<div class="hx-vacio"><b aria-hidden="true">${i}</b>${t}${s?`<small>${s}</small>`:''}${b||''}</div>`;
+const hxSk=n=>`<div aria-hidden="true">${'<div class="hx-sk"></div>'.repeat(n)}</div>`;
+const hxError=e=>hxVacio('📡',hdbEsc(hdbMsgError(e)),'',`<div class="hx-btns" style="margin-top:12px"><button type="button" class="hx-btn" data-hx="reintentar">REINTENTAR</button></div>`);
+const hxPuntos=p=>p.motivo==='cuatro'?'<span class="sc">4 iguales</span>':`<span class="sc">${p.a} – ${p.b}</span>`;
+function hxTextoMotivo(p){return p.motivo==='cuatro'?'cuatro cartas iguales en el reparto (termina al instante)':p.motivo==='abandono'?'el otro jugador salió (partida sin terminar)':'llegó a 40 puntos'}
+// ---- RESUMEN ----
+function hxInsights(rows,solo){
+ const L=[],niv=HX_NIV.map(n=>{const s=solo.filter(p=>p.nivel===n);return{n,t:s.length,g:s.filter(p=>!p.donGana).length}}).filter(x=>x.t>=3);
+ if(niv.length){const f=[...niv].sort((x,y)=>y.g/y.t-x.g/x.t)[0];if(f.g)L.push(['🟢',`Donde más le ganan a Don: <b>${f.n}</b> (${hdbPct(f.g,f.t)} %, ${f.g} de ${f.t}).`]);niv.filter(x=>!x.g).forEach(x=>L.push(['🔴',`Nadie le ha ganado a Don en <b>${x.n}</b> (0 de ${x.t}).`]))}
+ const ult=solo.find(p=>!p.donGana);if(ult)L.push(['🏆',`Última victoria sobre Don: <b>${hdbEsc(ult.j1)}</b>${ult.nivel?' en '+ult.nivel:''}, ${hxCuando(ult.f)}.`]);
+ const ap=solo.filter(p=>!p.donGana&&p.motivo==='puntos').sort((x,y)=>y.b-x.b)[0];if(ap&&ap.b>=20)L.push(['⚔️',`Victoria más ajustada: <b>${hdbEsc(ap.j1)}</b> ${ap.a}–${ap.b} frente a Don${ap.nivel?' ('+ap.nivel+')':''}.`]);
+ const c={};rows.forEach(p=>{[p.j1].concat(p.solo?[]:[p.j2]).forEach(n=>{const k=hxMin(n);(c[k]=c[k]||{n,t:0}).t++})});
+ const top=Object.values(c).sort((x,y)=>y.t-x.t)[0];if(top&&Object.keys(c).length>1)L.push(['👤',`Más activo: <b>${hdbEsc(top.n)}</b> (${top.t} ${top.t===1?'partida':'partidas'}).`]);
+ const c4=rows.filter(p=>p.motivo==='cuatro').length;if(c4)L.push(['🃏',`${c4} ${c4===1?'partida terminó':'partidas terminaron'} por cuatro cartas iguales.`]);
+ if(HX.act.length)L.push(['🔵',`Ahora hay <b>${HX.act.length}</b> ${HX.act.length===1?'juego':'juegos'} de Amigos en curso.`]);
+ return L.slice(0,6);
+}
+function hxPanelRes(rows){
+ if(!rows.length)return hxVacio('📭','No hay partidas con este filtro.','Prueba con un periodo más largo o quita los filtros.',`<div class="hx-btns" style="margin-top:12px"><button type="button" class="hx-btn" data-hx="dias" data-d="0">VER TODAS LAS FECHAS</button></div>`);
+ const solo=rows.filter(p=>p.solo),am=rows.length-solo.length,gj=solo.filter(p=>!p.donGana).length,gd=solo.length-gj,jug=new Set();
+ rows.forEach(p=>{jug.add(hxMin(p.j1));if(!p.solo)jug.add(hxMin(p.j2))});
+ const pc=n=>solo.length?`<small>${hdbPct(n,solo.length)} %</small>`:'';
+ let h=`<div class="hx-kpis"><div class="hx-kpi"><b>${rows.length}</b><span>${rows.length===1?'partida':'partidas'}<br>${solo.length} Solo · ${am} Amigos</span></div><div class="hx-kpi"><b>${jug.size}</b><span>${jug.size===1?'jugador distinto':'jugadores distintos'}</span></div><div class="hx-kpi g"><b>${solo.length?gj:'—'}${pc(gj)}</b><span>veces le ganaron a Don</span></div><div class="hx-kpi d"><b>${solo.length?gd:'—'}${pc(gd)}</b><span>veces ganó Don Barajón</span></div></div>`;
+ const ins=hxInsights(rows,solo);
+ if(ins.length)h+=`<h4 class="hx-h">LO MÁS NOTABLE</h4><div class="hx-ins"><ul>${ins.map(([i,t])=>`<li><i aria-hidden="true">${i}</i><span>${t}</span></li>`).join('')}</ul></div>`;
+ if(solo.length){
+  const porNivel=HX_NIV.map(n=>{const s=solo.filter(p=>p.nivel===n);return{et:n,g:s.filter(p=>!p.donGana).length,d:s.filter(p=>p.donGana).length}}).filter(x=>x.g+x.d),sinN=solo.filter(p=>!p.nivel);
+  if(sinN.length)porNivel.push({et:'Sin nivel',g:sinN.filter(p=>!p.donGana).length,d:sinN.filter(p=>p.donGana).length});
+  h+=`<div class="hx-caja"><h5>¿En qué nivel le ganan a Don?</h5><p class="hx-q">Partidas de Solo por nivel.</p><div class="gx-leyenda"><span><i class="gx-sw g"></i>Ganan los jugadores</span><span><i class="gx-sw d"></i>Gana Don Barajón</span></div>${porNivel.map(n=>hdbBarra(n.et,n.g,n.d)).join('')}<p class="hx-nt">Los números son «jugadores–Don». % de victorias de los jugadores: ${porNivel.map(n=>`${hdbEsc(n.et)} ${hdbPct(n.g,n.g+n.d)} %`).join(' · ')}.</p></div>`;
+  let cols,tit,q;
+  if(hxDias===1){cols=Array.from({length:8},(_,i)=>({et:(i*3)+'–'+(i*3+3),g:0,d:0}));solo.forEach(p=>{cols[Math.floor(p.f.getHours()/3)][p.donGana?'d':'g']++});tit='¿A qué hora se juega?';q='Partidas de Solo por franja de 3 horas (en tu reloj): abajo la franja, arriba el total.'}
+  else{const ds={};solo.forEach(p=>{(ds[p.dia]=ds[p.dia]||{g:0,d:0})[p.donGana?'d':'g']++});const ks=Object.keys(ds).sort().slice(-14),largo=ks.length<=7;cols=ks.map(k=>({et:largo?k.slice(8)+'/'+k.slice(5,7):String(+k.slice(8)),g:ds[k].g,d:ds[k].d}));tit='¿Cuándo se juega?';q=`Partidas de Solo por día${ks.length>=14?' (últimos 14 días)':''}: abajo el ${largo?'día':'día del mes'}, arriba el total.`}
+  h+=`<div class="hx-caja"><h5>${tit}</h5><p class="hx-q">${q}</p><div class="gx-leyenda"><span><i class="gx-sw g"></i>Jugadores</span><span><i class="gx-sw d"></i>Don</span></div>${hdbCols(cols,Math.max(1,...cols.map(c=>c.g+c.d)))}</div>`;
+  const gan=solo.filter(p=>!p.donGana&&p.motivo==='puntos'),bins=[['0–9',0,9],['10–19',10,19],['20–29',20,29],['30–39',30,39]].map(([et,a,b])=>({et,g:gan.filter(p=>p.b>=a&&p.b<=b).length,d:0}));
+  h+=`<div class="hx-caja"><h5>¿Por cuánto le ganan?</h5><p class="hx-q">Cuando un jugador gana por puntos, ¿cuántos había hecho Don Barajón? (${gan.length} ${gan.length===1?'victoria':'victorias'} por puntos)</p>${gan.length?hdbCols(bins,Math.max(1,...bins.map(b=>b.g))):'<p class="hx-q">Todavía no hay victorias de jugadores por puntos.</p>'}<p class="hx-nt">Barras a la izquierda = victorias amplias; a la derecha = victorias muy ajustadas.</p></div>`;
+ }
+ const fin={puntos:0,cuatro:0,abandono:0};rows.forEach(p=>fin[p.motivo]++);
+ h+=`<div class="hx-caja"><h5>Cómo terminan las partidas</h5><p class="hx-q">Al llegar a 40 puntos, por cuatro cartas iguales (termina al instante) o porque alguien salió (Amigos).</p>${[['40 puntos',fin.puntos],['4 iguales',fin.cuatro],['Abandono',fin.abandono]].map(([e,n])=>`<div class="gx-fila"><span class="gx-et">${e}</span><div class="gx-barra"><i class="gx-o" style="width:${hdbPct(n,rows.length)}%"></i></div><span class="gx-n">${n}</span></div>`).join('')}</div>`;
+ return h+`<div class="hx-btns"><button type="button" class="hx-btn" data-hx="ir" data-t="par">VER LAS ${rows.length} PARTIDAS →</button><button type="button" class="hx-btn" data-hx="ir" data-t="jug">VER JUGADORES →</button><button type="button" class="hx-btn mas" data-hx="copiarres">📋 COPIAR ESTE RESUMEN</button></div>`;
+}
+function hxTextoResumen(rows){
+ const solo=rows.filter(p=>p.solo),gj=solo.filter(p=>!p.donGana).length,per={1:'Hoy',3:'Últimos 3 días',5:'Últimos 5 días',0:'Todas las fechas'}[hxDias];
+ const ins=hxInsights(rows,solo).map(([,t])=>'• '+plainFromHtml(t)).join('\n');
+ return`RESUMEN DEL HISTÓRICO · ${per}${hxF.modo||hxF.nivel||hxF.jug||hxF.res?' (con filtros)':''}\n${rows.length} partidas (${solo.length} Solo, ${rows.length-solo.length} Amigos)${solo.length?`\nLe ganaron a Don: ${gj} de ${solo.length} (${hdbPct(gj,solo.length)} %)`:''}${ins?'\n'+ins:''}`;
+}
+// ---- PARTIDAS ----
+function hxVivos(){if(hxF.modo==='solo'||hxF.nivel||hxF.res)return[];return(HX.act||[]).filter(a=>!hxF.jug||hxMin(a.jugador1)===hxF.jug||hxMin(a.jugador2)===hxF.jug)}
+function hxTarjeta(p){
+ const cl=p.solo?(p.donGana?'d':'g'):'a',gj1=p.gano===p.j1,gj2=p.gano===p.j2&&!gj1,rel=p.f?hxHM(p.f):'';
+ const abre=hxAb.has(p.id)?' open':'';
+ const bot=p.motivo==='cuatro'?'🃏 Terminó al instante: cuatro cartas iguales':`🏆 Ganó ${hdbEsc(p.gano)}${p.motivo==='abandono'?' · el otro salió':''}`;
+ const ed=hxEtqDia(p.f),dTxt=ed.t==='HOY'?'hoy':ed.t==='AYER'?'ayer':hxDM(p.f),reloj=hxHM24(p.hora),otro=p.f&&reloj&&reloj!==rel?`<dt>Reloj de ${hdbEsc(p.j1)}</dt><dd>${reloj}</dd>`:'',dl=p.cr&&p.fin?Math.round((p.cr-p.fin)/6e4):0;
+ return`<details class="hx-p ${cl}" data-id="${hdbEsc(p.id)}"${abre}><summary><span class="hx-p-top"><span class="hx-b ${p.solo?'solo':'ami'}">${p.solo?'SOLO':'AMIGOS'}</span>${p.solo&&p.nivel?`<span class="hx-b niv">${hdbEsc(p.nivel)}</span>`:''}${p.adm?'<span class="hx-b adm" title="Partida del administrador">ADM</span>':''}</span><span class="hx-hora">${rel}</span><span class="hx-p-mid"><span class="n${gj1?' w':''}">${hdbEsc(p.j1)}</span>${hxPuntos(p)}<span class="n r${gj2?' w':''}">${hdbEsc(p.j2)}</span></span><span class="hx-p-bot">${bot}</span></summary><div class="hx-p-in"><dl class="hx-kv"><dt>Modo</dt><dd>${p.solo?'Solo · contra Don Barajón':'Amigos'}</dd>${p.solo?`<dt>Nivel</dt><dd>${hdbEsc(p.nivel||'sin nivel')}</dd>`:''}<dt>Resultado</dt><dd>Ganó ${hdbEsc(p.gano)} · ${hxTextoMotivo(p)}</dd><dt>Terminó</dt><dd>${dTxt} a las ${rel}</dd>${otro}${dl>20?`<dt>Registro</dt><dd>Se subió ${dl} min después (jugó sin conexión)</dd>`:''}</dl><div class="hx-btns"><button type="button" class="hx-btn" data-hx="jug" data-k="${hdbEsc(hxMin(p.j1))}">VER A ${hdbEsc(p.j1.toUpperCase().slice(0,14))} →</button><button type="button" class="hx-btn" data-hx="copiar" data-id="${hdbEsc(p.id)}">COPIAR</button></div></div></details>`;
+}
+function hxPanelPar(rows){
+ let h='';const vivos=hxVivos();
+ if(vivos.length)h+=`<h4 class="hx-h">EN VIVO <small>${vivos.length}</small></h4>`+vivos.map(a=>`<div class="hx-vivo"><div class="t"><i></i>SALA ${hdbEsc(a.codigo)}</div>${hdbEsc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${hdbEsc(a.jugador2)}<br><small>Ciclo ${a.ciclo||1} · sección ${a.seccion||1}/4</small></div>`).join('');
+ if(!rows.length)return h+hxVacio('📭','No hay partidas con este filtro.','Prueba con un periodo más largo o quita los filtros.',`<div class="hx-btns" style="margin-top:12px"><button type="button" class="hx-btn" data-hx="dias" data-d="0">VER TODAS LAS FECHAS</button></div>`);
+ const tot={};rows.forEach(p=>{const t=tot[p.dia]=tot[p.dia]||{n:0,g:0,d:0};t.n++;if(p.solo){p.donGana?t.d++:t.g++}});
+ let dia='';
+ rows.slice(0,hxMax).forEach(p=>{
+  if(p.dia!==dia){dia=p.dia;const e=hxEtqDia(p.f),t=tot[dia];h+=`<h4 class="hx-dia"><span>${e.t}${e.s?' · '+e.s:''}</span><small>${t.n} ${t.n===1?'partida':'partidas'}${t.g+t.d?` · ${t.g}–${t.d}`:''}</small></h4>`}
+  h+=hxTarjeta(p);
+ });
+ if(rows.length>hxMax)h+=`<div class="hx-btns"><button type="button" class="hx-btn mas" data-hx="mas">VER MÁS (${rows.length-hxMax} más)</button></div>`;
+ return h+`<p class="hx-nt" style="margin:10px 2px 0;font-size:11px;color:var(--hx-mut)">Los números son «jugadores–Don» de Solo. La hora está en tu reloj.${HX.par.length>=500?' Se muestran las últimas 500 partidas.':''}</p>`;
+}
+// ---- JUGADORES ----
+const hxAsesMapa=()=>{const m={};(HX.ases||[]).forEach(a=>{m[hxMin(a.jugador)]=a});return m};
+function hxAsesTabla(as){
+ const a=as.ases||{},nv=['','Normal','Avanzado','Experto','Leyenda'];
+ const filas=[1,2,3,4].filter(n=>n<4||a[4]||((a[3]&&a[3].p)|0)>=1).map(n=>{
+  const x=a[n]||{p:0,r:0},p=Math.min(3,x.p|0),meta=metaEstrellas(p),r=Math.min(x.r|0,meta);
+  const med=`<span class="hx-med" role="img" aria-label="${p} de 3 cartas ganadas"><i class="b${p>=1?' on':''}"></i><i class="p${p>=2?' on':''}"></i><i class="o${p>=3?' on':''}"></i></span>`;
+  const est=p>=3?'<span class="hx-st">✔ completo</span>':`<span class="hx-st" role="img" aria-label="Racha ${r} de ${meta} estrellas">${'★'.repeat(r)}<span class="off">${'★'.repeat(meta-r)}</span></span>`;
+  return`<tr><td>${nv[n]}</td><td>${med}</td><td>${est}</td></tr>`;
+ }).join('');
+ const[,mo,d]=String(as.fecha||'').split('-');
+ return`<h6>CARTAS Y RACHA DE ESTRELLAS</h6><table class="hx-ases"><thead><tr><th>Nivel</th><th>Bronce · plata · oro</th><th>Racha</th></tr></thead><tbody>${filas}</tbody></table><p class="hx-nt" style="margin:6px 0 0;font-size:11px;color:var(--hx-mut)">Dato del ${d}/${mo}, ${hxHM24(as.hora)}${/\.$/.test(hxHM24(as.hora))?'':'.'} Cada victoria suma una ★ y cada derrota resta una; con 3★ se gana bronce, con 4★ plata y con 5★ oro.</p>`;
+}
+function hxResJug(p,k){return p.solo?(p.donGana?'d':'g'):((hxMin(p.j1)===k?p.gano===p.j1:p.gano===p.j2)?'g':'d')}
+function hxMini(p,k){
+ const es1=hxMin(p.j1)===k,pts=p.motivo==='cuatro'?'4 iguales':(es1||p.solo?`${p.a}–${p.b}`:`${p.b}–${p.a}`),rival=p.solo?'Don Barajón':(es1?p.j2:p.j1);
+ return`<div class="hx-mp"><i class="hx-dot ${hxResJug(p,k)}"></i><span class="f">${hxEtqDia(p.f).t==='HOY'?hxHM(p.f):hxDM(p.f)+' '+hxHM(p.f)}</span><span>${p.solo?'Solo'+(p.nivel?' · '+hdbEsc(p.nivel):''):'Amigos · vs '+hdbEsc(rival)}</span><span class="c">${pts}</span></div>`;
+}
+function hxJugadorCard(x,as){
+ const pct=x.ns?hdbPct(x.gs,x.ns):(x.na?hdbPct(x.wa,x.na):null),est=[],est2=[];
+ if(x.ns)est.push(`Solo ${x.ns} (${x.gs}–${x.ns-x.gs})`);if(x.na)est.push(`Amigos ${x.na} (${x.wa}–${x.na-x.wa})`);
+ if(x.u)est2.push(hxCuando(new Date(x.u)));
+ let cartas=0;if(as&&as.ases)[1,2,3,4].forEach(n=>{cartas+=Math.min(3,((as.ases[n]&&as.ases[n].p)|0))});
+ if(as)est2.push(`🏅 ${cartas} ${cartas===1?'carta':'cartas'}`);
+ const barra=x.ns?`<span class="hx-mini"><i class="g" style="width:${hdbPct(x.gs,x.ns)}%"></i><i class="d" style="width:${100-hdbPct(x.gs,x.ns)}%"></i></span>`:(x.na?`<span class="hx-mini"><i class="a" style="width:${hdbPct(x.wa,x.na)}%"></i><i class="n" style="width:${100-hdbPct(x.wa,x.na)}%"></i></span>`:'');
+ const k=hdbEsc(x.k),cuerpo=`<div class="hx-j-in">${as?hxAsesTabla(as):'<h6>CARTAS Y RACHA DE ESTRELLAS</h6><p class="hx-nt" style="margin:0;font-size:11.5px;color:var(--hx-mut)">Todavía no informó sus cartas (se guardan al terminar cada partida de Solo).</p>'}${x.rows.length?`<h6>ÚLTIMAS PARTIDAS</h6>${x.rows.slice(0,5).map(p=>hxMini(p,x.k)).join('')}<div class="hx-btns"><button type="button" class="hx-btn mas" data-hx="todas" data-k="${k}">VER TODAS SUS PARTIDAS →</button></div>`:''}</div>`;
+ return`<details class="hx-j" data-k="${k}"${hxJAb.has(x.k)?' open':''}><summary><span class="hx-av${x.ns?'':' am'}" aria-hidden="true">${hdbEsc((x.nom||'?').trim().charAt(0).toUpperCase())}</span><span class="hx-j-n">${hdbEsc(x.nom)}</span><span class="hx-j-s">${est.map(t=>`<span class="nw">${t}</span>`).join(' · ')||'sin partidas en este periodo'}</span>${est2.length?`<span class="hx-j-s dos">${est2.map(t=>`<span class="nw">${t}</span>`).join(' · ')}</span>`:''}${pct==null?'':`<span class="hx-j-pct">${pct} %<small>${x.ns?'LE GANA A DON':'VICTORIAS'}</small></span>`}${barra}</summary>${cuerpo}</details>`;
+}
+function hxPanelJug(rows){
+ const m={},j=n=>{const k=hxMin(n);return m[k]=m[k]||{k,nom:n,ns:0,gs:0,na:0,wa:0,u:0,rows:[]}};
+ rows.forEach(p=>{
+  const a=j(p.j1);a.rows.push(p);a.u=Math.max(a.u,p.fin);
+  if(p.solo){a.ns++;if(!p.donGana)a.gs++}else{a.na++;if(p.gano===p.j1)a.wa++;const o=j(p.j2);o.rows.push(p);o.u=Math.max(o.u,p.fin);o.na++;if(p.gano===p.j2)o.wa++}
+ });
+ const ord={act:(x,y)=>(y.ns+y.na)-(x.ns+x.na)||y.u-x.u,gan:(x,y)=>y.gs-x.gs||hdbPct(y.gs,y.ns)-hdbPct(x.gs,x.ns)||y.ns-x.ns,rec:(x,y)=>y.u-x.u},l=Object.values(m).sort(ord[hxOrd]||ord.act),as=hxAsesMapa();
+ let h=`<div class="hx-orden" role="group" aria-label="Ordenar jugadores"><span>ORDEN</span>${[['act','MÁS ACTIVOS'],['gan','MÁS LE GANAN'],['rec','RECIENTES']].map(([k,t])=>`<button type="button" data-hx="ord" data-o="${k}" class="${hxOrd===k?'on':''}">${t}</button>`).join('')}</div>`;
+ h+=l.length?l.map(x=>hxJugadorCard(x,as[x.k])).join(''):hxVacio('👥','No hay jugadores con este filtro.');
+ if(!hxF.modo&&!hxF.nivel&&!hxF.jug&&!hxF.res&&HX.ases){
+  const otros=HX.ases.filter(a=>!(hxMin(a.jugador) in m));
+  if(otros.length)h+=`<details class="hx-acc hx-sin"><summary><span>SIN PARTIDAS EN ESTE PERIODO</span><em>${otros.length}</em></summary><div class="hx-acc-in">${otros.map(a=>hxJugadorCard({k:hxMin(a.jugador),nom:a.jugador,ns:0,gs:0,na:0,wa:0,u:0,rows:[]},a)).join('')}</div></details>`;
+ }
+ return h;
+}
+// ---- COMENTARIOS ----
+function hxPanelCom(){
+ hxComMarcar();
+ if(HX.comErr&&!HX.coms)return hxError(HX.comErr);
+ if(!HX.coms){hxComCargar(false);return hxSk(3)}
+ const vis=hxComVis();
+ if(!vis.length)return hxVacio('💬','Todavía no hay comentarios.','La invitación aparece como mensaje del día tras 10 días de uso, y luego cada 30 días (60 si ya comentó). También está el botón en Preferencias.',`<div class="hx-btns" style="margin-top:12px"><button type="button" class="hx-btn" data-hx="reintentar">↻ ACTUALIZAR</button></div>`);
+ return`<h4 class="hx-h">COMENTARIOS <small>${vis.length}</small></h4>`+vis.map(c=>{const d=new Date(c.creada),nuevo=Date.parse(c.creada)>HX.comAntes&&HX.comMarcado&&HX.comAntes>0;return`<div class="hx-com${nuevo?' nuevo':''}"><div class="cab"><b>${hdbEsc(c.jugador)}${nuevo?'<span class="hx-nuevo">NUEVO</span>':''}</b><span>${hxDM(d)} · ${hxHM(d)}${c.version?' · '+hdbEsc(c.version):''}</span></div><div class="txt">${hdbEsc(c.texto)}</div></div>`}).join('')+`<div class="hx-btns"><button type="button" class="hx-btn mas" data-hx="reintentar">↻ ACTUALIZAR</button></div>`;
+}
+// ---- REGISTRO (lo tuyo, en este dispositivo) ----
+function hxPintarEquipo(){
+ const en=!!S.started&&$('#victory').classList.contains('hidden'),t=$('#hxCursoTxt');
+ if(t){if(en){t.textContent=`En juego · Nivel ${NIVEL_NOMBRE[Number(S.aiLevel)]||''} · ${playerName()||'Jugador'} ${S.score[0]} – Don ${S.score[1]} · ciclo ${S.cycleNo}, sección ${S.section}`;t.hidden=false}else{t.textContent='';t.hidden=true}}
+ const n=$('#hxNbUlt');if(n)n.textContent=matchHistory.length?`${matchHistory.length}`:'';
+ const ap=$('#adminPruebas');if(ap)ap.hidden=!ADMIN_PRUEBAS_ON;
+ try{if(esRevision()){if($('#hxAccPerfil')?.open)$('#perfilSubTxt').textContent=perfilTexto();if($('#hxAccEval')?.open)evPintar()}}catch(e){}
+}
+// ---- pintar ----
+function hxPintarCtx(){
+ const c=$('#hxCtx');if(!c)return;c.hidden=hxTab==='com';
+ document.querySelectorAll('#hxCtx .hx-per button').forEach(b=>b.classList.toggle('on',Number(b.dataset.d)===hxDias));
+ const base=hxEnPeriodo(),cuenta={},nom={};
+ base.forEach(p=>[p.j1].concat(p.solo?[]:[p.j2]).forEach(n=>{const k=hxMin(n);cuenta[k]=(cuenta[k]||0)+1;nom[k]=nom[k]||n}));
+ if(hxF.jug&&!(hxF.jug in nom)){cuenta[hxF.jug]=0;nom[hxF.jug]=hxF.jug}
+ const ks=Object.keys(cuenta).sort((a,b)=>cuenta[b]-cuenta[a]||nom[a].localeCompare(nom[b])),sig=ks.map(k=>k+':'+cuenta[k]).join('|'),sj=$('#hxSelJug');
+ if(sj.dataset.sig!==sig){sj.innerHTML='<option value="">Todos</option>'+ks.map(k=>`<option value="${hdbEsc(k)}">${hdbEsc(nom[k])} (${cuenta[k]})</option>`).join('');sj.dataset.sig=sig}
+ sj.value=hxF.jug;$('#hxSelModo').value=hxF.modo;$('#hxSelNivel').value=hxF.nivel;$('#hxSelRes').value=hxF.res;
+ const hayAdm=HX.par.some(p=>p.adm!==undefined);$('#hxChkAdm').hidden=!hayAdm;$('#hdbSinAdmin').checked=hxF.sinAdm;
+ const nf=(hxF.modo?1:0)+(hxF.nivel?1:0)+(hxF.jug?1:0)+(hxF.res?1:0)+(hxF.sinAdm?1:0),bf=$('#hxNf');
+ bf.hidden=!nf;bf.textContent=nf;$('#hxLim').hidden=!nf;
+ $('#hxFbtn').setAttribute('aria-expanded',String(hxFab));$('#hxFiltros').hidden=!hxFab;
+ const e=$('#hxEstado');
+ if(!HX.t&&!HX.err)e.textContent='Cargando…';
+ else if(HX.err&&!HX.par.length)e.textContent='Sin conexión';
+ else{const n=hxFiltradas(base).length;e.textContent=`${n===base.length?n:n+' de '+base.length} ${base.length===1?'partida':'partidas'}${HX.t?' · '+hxHM(new Date(HX.t)):''}${HX.err?' · sin conexión':''}`}
+}
+function hxTopBarra(){ // la barra de pestañas queda fija justo debajo del título de Configuración (que también queda fijo)
+ try{const t=document.querySelector('#settings .settings-title'),b=$('#hxTabs');if(!t||!b)return;b.style.top=Math.max(0,Math.round((parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight))+'px'}catch(e){}
+}
+window.addEventListener('resize',hxTopBarra);
+function hxPintar(){
+ const P=$('#panelHist');if(!P)return;hxTopBarra();
+ if(!ownerUnlocked)hxTab='equipo';
+ P.dataset.hxtab=hxTab;
+ document.querySelectorAll('#hxTabs .hx-tab').forEach(b=>{const on=b.dataset.t===hxTab;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+ if(hxTab==='equipo'){hxPintarEquipo();return}
+ hxPintarCtx();
+ const cajas={res:$('#hxPaneRes'),par:$('#hxPanePar'),jug:$('#hxPaneJug'),com:$('#hxPaneCom')};
+ Object.entries(cajas).forEach(([k,e])=>{if(e)e.hidden=k!==hxTab});
+ const e=cajas[hxTab];if(!e)return;
+ if(hxTab==='com'){e.innerHTML=hxPanelCom();hxComInsignia();return}
+ hxComInsignia();
+ if(!HX.t&&!HX.err){e.innerHTML=hxSk(5);return}
+ if(HX.err&&!HX.par.length){e.innerHTML=hxError(HX.err);return}
+ const rows=hxFiltradas();
+ e.innerHTML=hxTab==='res'?hxPanelRes(rows):hxTab==='par'?hxPanelPar(rows):hxPanelJug(rows);
+}
+function hxAlTope(){ // si ya bajaste por la lista, al cambiar de pestaña vuelves al inicio de esta sección
+ try{const d=document.querySelector('#settings .settings-dialog'),p=$('#panelHist'),t=document.querySelector('#settings .settings-title');if(!d||!p)return;
+  const bajo=t?(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight:0,falta=p.getBoundingClientRect().top-(d.getBoundingClientRect().top+bajo);if(falta<0)d.scrollTop+=falta}catch(e){}
+}
+function hxIr(t,auto){
+ if(!['equipo','res','par','jug','com'].includes(t))t='equipo';
+ if(t!=='equipo'&&!ownerUnlocked)t='equipo';
+ if(hxTab==='com'&&t!=='com')HX.comMarcado=false;
+ hxTab=t;if(!auto)hxElegida=true;
+ if(t==='equipo')hxPintar();else hxCargar(false);
+ if(!auto)hxAlTope();
+}
+function hxAplicaRol(){ // dueño: abre en RESUMEN; los demás solo ven REGISTRO
+ const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;
+ if(ownerUnlocked&&!hxElegida&&hxTab==='equipo')hxTab='res';
+ if(!ownerUnlocked)hxTab='equipo';
+ if($('#panelHist')?.classList.contains('active'))hxPintar();
+}
+// ---- eventos ----
+(function(){
+ const P=$('#panelHist');if(!P)return;
+ const copiar=async p=>{const ok=await hdbCopiarTexto(`PARTIDA · ${p.solo?'Solo · Nivel '+(p.nivel||'—'):'Amigos'} · ${p.j1} ${p.a} – ${p.b} ${p.j2} · Ganó ${p.gano} · ${p.f.toLocaleString('es-419')}`);toast(ok?'Partida copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
+ P.addEventListener('click',async e=>{
+  const t=e.target.closest('.hx-tab');if(t){hxIr(t.dataset.t);return}
+  const dd=e.target.closest('.hx-per button');if(dd){hxDias=Number(dd.dataset.d);hxMax=30;hxCargar(false);return}
+  if(e.target.closest('#hxRef')){HX.coms=null;hxCargar(true);return}
+  if(e.target.closest('#hxFbtn')){hxFab=!hxFab;hxPintarCtx();return}
+  if(e.target.closest('#hxLim')){hxF={modo:'',nivel:'',jug:'',res:'',sinAdm:false};hxMax=30;hxPintar();return}
+  const a=e.target.closest('[data-hx]');if(!a)return;
+  const w=a.dataset.hx;
+  if(w==='ir')hxIr(a.dataset.t);
+  else if(w==='dias'){hxDias=Number(a.dataset.d);hxF={modo:'',nivel:'',jug:'',res:'',sinAdm:false};hxCargar(false)}
+  else if(w==='mas'){hxMax+=30;hxPintar()}
+  else if(w==='reintentar'){hxCargar(true);hxComCargar(true)}
+  else if(w==='ord'){hxOrd=a.dataset.o;hxPintar()}
+  else if(w==='copiarres'){const ok=await hdbCopiarTexto(hxTextoResumen(hxFiltradas()));toast(ok?'Resumen copiado.':'No se pudo copiar. Prueba otra vez.',3000)}
+  else if(w==='copiar'){const p=HX.par.find(x=>x.id===a.dataset.id);if(p)copiar(p)}
+  else if(w==='jug'){const k=a.dataset.k;hxJAb.add(k);hxIr('jug');setTimeout(()=>{const el=P.querySelector(`.hx-j[data-k="${CSS.escape(k)}"]`);if(el)el.scrollIntoView({block:'center'})},60)}
+  else if(w==='todas'){hxF.jug=a.dataset.k;hxMax=30;hxIr('par')}
+ });
+ P.addEventListener('change',e=>{
+  const i=e.target.id;
+  if(i==='hxSelModo')hxF.modo=e.target.value;else if(i==='hxSelNivel')hxF.nivel=e.target.value;else if(i==='hxSelJug')hxF.jug=e.target.value;else if(i==='hxSelRes')hxF.res=e.target.value;else if(i==='hdbSinAdmin')hxF.sinAdm=e.target.checked;else return;
+  hxMax=30;hxPintar();
+ });
+ P.addEventListener('toggle',e=>{
+  const d=e.target;if(!d||!d.classList)return;
+  if(d.classList.contains('hx-p')){d.open?hxAb.add(d.dataset.id):hxAb.delete(d.dataset.id)}
+  else if(d.classList.contains('hx-j')){d.open?hxJAb.add(d.dataset.k):hxJAb.delete(d.dataset.k)}
+  else if(d.id==='hxAccPerfil'&&d.open){try{$('#perfilSubTxt').textContent=perfilTexto()}catch(x){}}
+  else if(d.id==='hxAccEval'&&d.open){try{evPintar()}catch(x){}}
+ },true);
+ P.addEventListener('keydown',e=>{ // flechas ← → entre pestañas
+  const t=e.target.closest&&e.target.closest('.hx-tab');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+  const b=[...document.querySelectorAll('#hxTabs .hx-tab')],i=b.indexOf(t),n=b[(i+(e.key==='ArrowRight'?1:b.length-1))%b.length];
+  e.preventDefault();n.focus();hxIr(n.dataset.t);
+ });
+})();
+
 async function hdbCopiarTexto(texto){try{await navigator.clipboard.writeText(texto);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=texto;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(x){return false}}}
-$('#hdbActualizar').onclick=hdbCargar;
-$('#hdbSinAdmin').onchange=hdbCargar;
-document.querySelectorAll('.hdb-chip').forEach(c=>{c.onclick=()=>{hdbDias=Number(c.dataset.d);hdbCargar()}});
-document.querySelectorAll('.hdb-vista').forEach(b=>{b.onclick=()=>hdbMostrarVista(b.dataset.v)});
-/* V1.03.145 — HISTÓRICOS en sub-pestañas. Todos ven MIS PARTIDAS y PERFIL; el dueño ve además EVALUACIÓN, RESULTADOS, COMENTARIOS y GALARDONES. */
-let histSub='mis';
-const HIST_SOLO_DUENO=['res','com','gal'],HIST_SOLO_REV=['perfil','eval'];
-function histSetSub(sub){
- const galTab=document.querySelector('#histSubtabs [data-st="gal"]');if(galTab)galTab.hidden=!ADMIN_PRUEBAS_ON; // GALARDONES solo si la prueba de galardones está activada
- if(HIST_SOLO_DUENO.includes(sub)&&!ownerUnlocked)sub='mis';
- if(HIST_SOLO_REV.includes(sub)&&!esRevision())sub='mis';
- if(sub==='gal'&&!ADMIN_PRUEBAS_ON)sub='mis';
- histSub=sub;
- document.querySelectorAll('#histSubtabs .hsub-tab').forEach(b=>{const on=b.dataset.st===sub;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
- document.querySelectorAll('#panelHist [data-sub]').forEach(e=>e.classList.toggle('hsub-off',!e.dataset.sub.split(' ').includes(sub)));
- try{
-  if(sub==='perfil'){const t=$('#perfilSubTxt');if(t)t.textContent=perfilTexto()}
-  else if(sub==='eval')evPintar();
-  else if(sub==='res')hdbMostrarVista(['res','par','jug'].includes(hdbVista)?hdbVista:'res');
-  else if(sub==='com')hdbMostrarVista('com');
-  else if(sub==='mis')renderUltimasJugadas();
- }catch(e){}
+function refreshHistTab(){
+ try{if(esRevision())svPintar()}catch(e){}
+ try{if(esRevision())evPintar()}catch(e){}
+ const has=!!currentGameStartedAt&&auditRecords.length>0;
+ $('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';
+ renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();
+ hxAplicaRol();hxPintarEquipo();
+ if(ownerUnlocked&&hxTab!=='equipo')hxCargar(false);
 }
-document.querySelectorAll('#histSubtabs .hsub-tab').forEach(b=>{b.onclick=()=>histSetSub(b.dataset.st)});
-function refreshHistTab(){try{if(esRevision())svPintar()}catch(e){}const hd=$('#histDb');if(hd)hd.hidden=!ownerUnlocked;try{if(esRevision())evPintar()}catch(e){}if(ownerUnlocked)hdbCargar();const has=!!currentGameStartedAt&&auditRecords.length>0;$('#viewCurrentLog').disabled=!has;$('#copyCurrentLog').disabled=!has;$('#viewCurrentNote').textContent=has?'':'Todavía no hay una partida en curso.';renderUltimasJugadas();$('#clearMatchHistory').disabled=!matchHistory.length;renderMatchHistory();try{histSetSub(histSub)}catch(e){}}
 $('#settingsBtn').onclick=()=>{$('#settings').classList.remove('hidden');viewingArchivedMatch=null;setAuditMode(false);setPanelView(null);setSettingsTab(S.started?'prefs':settingsTab);renderMatchHistory();blink8($('#helpBtn'))};
 $('#closeSettings').onclick=()=>{$('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)};
 $('#settings').addEventListener('click',e=>{if(e.target.id==='settings'){ $('#settings').classList.add('hidden');setAuditMode(false);setPanelView(null)}});
@@ -4080,14 +4421,6 @@ async function invitarCompartir(){
  compartirAplazar(21);
  const r=await gamePanel({title:'¿TE GUSTA EL JUEGO?',text:'Si te ha gustado, compártelo con tus amigos. ¡Mientras más jugadores, más divertido! — Don Barajón',left:{label:'AHORA NO',value:false},right:{label:'📤 COMPARTIR',value:true},dismiss:false});
  if(r===true){compartirAplazar(60);openShare()}
-}
-async function hdbCargarComentarios(){
- const box=$('#hdbComentarios');if(!box)return;box.innerHTML='<p class="hdb-vacio">Cargando…</p>';
- try{
-  const lista=await hdbLlamar('comentarios_listar',{});
-  const vis=lista.filter(c=>!($('#hdbSinAdmin').checked&&c.admin));
-  box.innerHTML=vis.length?vis.map(c=>{const d=new Date(c.creada),f=`${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;return`<div class="hdb-com"><div class="hc-cab"><b>${hdbEsc(c.jugador)}</b><span>${f}${c.version?' · '+hdbEsc(c.version):''}</span></div><div class="hc-txt">${hdbEsc(c.texto)}</div></div>`}).join(''):'<p class="hdb-vacio">Todavía no hay comentarios.</p>';
- }catch(e){box.innerHTML=`<p class="hdb-vacio">${hdbMsgError(e)}</p>`}
 }
 // ===== V1.03.13 =====
 const isPhoneUI=()=>window.matchMedia('(max-width:600px) and (pointer:coarse)').matches;
@@ -4598,7 +4931,7 @@ function svTexto(x){
 function svPintar(){
  const lista=$('#svLista');if(!lista)return;
  const a=svLeer().sort((p,q)=>q.t-p.t);
- $('#svTitulo').textContent=`PARTIDAS GUARDADAS (${a.length} de ${SV_MAX})`;
+ $('#svTitulo').textContent=`💾 PARTIDAS GUARDADAS (${a.length} de ${SV_MAX})`;
  const en=!!S.started&&$('#victory').classList.contains('hidden');$('#svSeguir').disabled=!en;$('#svSalir').disabled=!en;
  $('#svNota').textContent=en?'Guarda esta partida tal como está, con su registro. No cuenta como derrota.':'Para guardar, primero hay que tener una partida en curso.';
  lista.innerHTML=a.length?'':'<div class="match-history-empty">Todavía no hay partidas guardadas.</div>';
