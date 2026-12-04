@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.162</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.163</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1671,7 +1671,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.162'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.163'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -4314,7 +4314,7 @@ try{
   if(sl&&preferredAiLevel!==mx){sl.value=String(mx);sl.oninput();try{renderStarsMeter()}catch(e){}}
  }
 }catch(e){}
-$('#playerName').onchange=()=>{try{localStorage.setItem(PLAYER_NAME_KEY,rawPlayerName())}catch(e){}renderMatchWins();updateOwnerAccess();};
+$('#playerName').onchange=()=>{try{localStorage.setItem(PLAYER_NAME_KEY,rawPlayerName())}catch(e){}renderMatchWins();updateOwnerAccess();try{asignarNumero()}catch(e){}}; // V1.03.163: otro primer nombre, otro número
 $('#playerGender').onclick=()=>{setGender($('#playerGender').dataset.value==='female'?'male':'female');try{localStorage.setItem(PLAYER_GENDER_KEY,$('#playerGender').dataset.value)}catch(e){}};
 /* V1.03.11: mientras Configuración está abierta se marca el documento (en pantallas táctiles se oculta el juego detrás para aligerar el dibujo) */
 (function(){const st=document.getElementById('settings');if(!st||!window.MutationObserver)return;const sync=()=>document.body.classList.toggle('modal-open',!st.classList.contains('hidden'));sync();new MutationObserver(sync).observe(st,{attributes:true,attributeFilter:['class']})})();
@@ -4489,9 +4489,9 @@ function buildResultRecord(winner){
  const sc=[...S.score];sc[winner]=Math.min(40,sc[winner]);
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),last=gameMoveHistory[gameMoveHistory.length-1];
  const seconds=Math.max(0,Math.floor((Date.now()-new Date(currentGameStartedAt||Date.now()).getTime())/1000));
- return {id:newResultId(),admin:!!ownerReal,/* V1.03.160: también con VER COMO JUGADOR NORMAL */hora:`${pad(now.getHours())}:${pad(now.getMinutes())}`,jugador:playerName()||'Sin nombre',puntosJugador:Math.min(40,sc[0]),puntosDon:Math.min(40,sc[1]),
+ return {id:newResultId(),admin:!!ownerReal,/* V1.03.160: también con VER COMO JUGADOR NORMAL */hora:`${pad(now.getHours())}:${pad(now.getMinutes())}`,jugador:nombreServidor()/* V1.03.163: con su número */,puntosJugador:Math.min(40,sc[0]),puntosDon:Math.min(40,sc[1]),
   fecha:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,nivel:({1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'})[Number(S.aiLevel)]||'',
-  jugadas:gameMoveHistory.length,ciclos:last?last.cycle:1,segundos:seconds,ganador:winner===0?(playerName()||'Sin nombre'):'Don Barajón',
+  jugadas:gameMoveHistory.length,ciclos:last?last.cycle:1,segundos:seconds,ganador:winner===0?nombreServidor():'Don Barajón',
   ases:(()=>{try{return leerRachas()}catch(e){return null}})()};
 }
 function pad2(n){return String(n).padStart(2,'0')}
@@ -4520,7 +4520,7 @@ async function flushResultQueue(){
   for(const r of readResultQueue()){if(await sendResult(r))writeResultQueue(readResultQueue().filter(x=>x.id!==r.id));else break;}
  }finally{flushingResults=false}
 }
-function queueResult(r){writeResultQueue([...readResultQueue(),r]);flushResultQueue()}
+function queueResult(r){writeResultQueue([...readResultQueue(),r]);flushResultQueue();try{asignarNumero()}catch(e){}} // V1.03.163: si aún falta su número, se pide para la próxima partida
 window.addEventListener('online',flushResultQueue);
 flushResultQueue();
 
@@ -4558,7 +4558,7 @@ function abrirComentario(){
   can.onclick=()=>fin(false);
   w.onclick=e=>{if(e.target===w&&!ta.value.trim())fin(false)};
   env.onclick=()=>{const t=ta.value.trim();if(!t)return;
-   comentColaGuardar([...comentCola(),{id:newResultId(),jugador:playerName()||'Sin nombre',texto:t.slice(0,2000),version:GAME_VERSION,admin:!!ownerReal}]);comentVaciarCola();fin(true)};
+   comentColaGuardar([...comentCola(),{id:newResultId(),jugador:nombreServidor()/* V1.03.163 */,texto:t.slice(0,2000),version:GAME_VERSION,admin:!!ownerReal}]);comentVaciarCola();fin(true)};
   document.addEventListener('keydown',tecla,true);
   w.classList.remove('hidden');refreshExpected();
   setTimeout(()=>{try{ta.focus({preventScroll:true})}catch(e){}},80);
@@ -4690,13 +4690,13 @@ syncCardSound();
 refreshVoiceSelect();
 
 // --- Panel propio del juego (confirmaciones y nombre), con el estilo de la mesa
-function gamePanel({title,text,input=false,placeholder='',left,right,dismiss=null,extra=null}){
+function gamePanel({title,text,input=false,placeholder='',value='',left,right,dismiss=null,extra=null}){ // value: texto ya escrito en la casilla (V1.03.163)
  return new Promise(resolve=>{
   const wrap=document.getElementById('gamePanel'),inp=document.getElementById('gpInput'),y=document.getElementById('gpYes'),n=document.getElementById('gpNo'),ex=document.getElementById('gpExtra');
   ex.hidden=!extra;if(extra){ex.textContent=extra.label;ex.className='btn secondary'}
   document.getElementById('gpTitle').textContent=title;document.getElementById('gpText').textContent=text;
   n.hidden=!left;if(left){n.textContent=left.label;n.className='btn '+(left.danger?'danger':'secondary')}y.textContent=right.label;y.className='btn start-btn';
-  wrap.classList.toggle('panel-high',!!input);inp.hidden=!input;inp.value='';inp.placeholder=placeholder;
+  wrap.classList.toggle('panel-high',!!input);inp.hidden=!input;inp.value=value;inp.placeholder=placeholder;
   const out=b=>b&&b.value==='input'?inp.value:(b?b.value:undefined);
   const cancelValue=dismiss!==null?dismiss:(input?null:(right.value===false?false:(left?left.value:right.value)));
   const done=v=>{wrap.classList.add('hidden');ex.hidden=true;ex.onclick=y.onclick=n.onclick=wrap.onclick=inp.onkeydown=null;document.removeEventListener('keydown',key,true);refreshExpected();resolve(v)};
@@ -4806,14 +4806,63 @@ async function suggestChrome(intentos=0){
 setTimeout(()=>suggestChrome(),3200);
 const NAME_ASKED_KEY='donBarajonNameAsked';
 setTimeout(async()=>{try{
- if(localStorage.getItem(NAME_ASKED_KEY)!==null)return;
+ if(localStorage.getItem(NAME_ASKED_KEY)!==null){pedirNombreUnaVez();return} // V1.03.163: ya jugaba antes
  localStorage.setItem(NAME_ASKED_KEY,'1');
- if(localStorage.getItem(PLAYER_NAME_KEY)!==null||S.started)return;
+ if(localStorage.getItem(PLAYER_NAME_KEY)!==null||S.started){pedirNombreUnaVez();return}
  const typed=await gamePanel({title:'BIENVENIDO',text:'Ingresa tu nombre. Puedes cancelar e ingresarlo después desde Configuración.',input:true,placeholder:'Tu nombre',left:{label:'Ahora no',value:null},right:{label:'Guardar',value:'input'}});
  const name=(typed||'').trim().slice(0,20);
- if(!name)return;
- $('#playerName').value=name;localStorage.setItem(PLAYER_NAME_KEY,name);renderMatchWins();updateOwnerAccess();
+ if(name){$('#playerName').value=name;localStorage.setItem(PLAYER_NAME_KEY,name);renderMatchWins();updateOwnerAccess();}
+ localStorage.setItem(NOMBRE_PEDIDO_KEY,'1');asignarNumero(); // V1.03.163: con nombre o sin él («Sin nombre (n)»)
 }catch(e){}},300);
+/* V1.03.163 — NÚMERO DE JUGADOR: el servidor da a cada jugador su primer nombre con un número («Juan (1)», «Juan (2)», «Sin nombre (1)»…;
+   función jugador_numero, amigos/supabase/011_jugadores_numero.sql) para distinguir en el histórico a jugadores con el mismo nombre.
+   El jugador nunca ve el número: solo viaja en sus resultados y comentarios (nombreServidor()). Se guarda en este dispositivo por primer nombre
+   (donBarajonNumeroV1 = {'juan':'Juan (1)','':'Sin nombre (3)'}): si cambia su primer nombre recibe otro número y, si vuelve al anterior, recupera el suyo.
+   El jugador nuevo lo recibe al responder BIENVENIDO; a quien ya jugaba se le pide el nombre una sola vez (donBarajonNombrePedidoV1).
+   El dueño (la clave exacta) no lleva número y su clave nunca se envía. Sin conexión se juega igual y el número se pide después. */
+const NUMERO_KEY='donBarajonNumeroV1',NOMBRE_PEDIDO_KEY='donBarajonNombrePedidoV1';
+function numerosLeer(){try{const x=JSON.parse(localStorage.getItem(NUMERO_KEY)||'null');if(x&&typeof x==='object'&&!Array.isArray(x))return x}catch(e){}return{}}
+const numeroBase=()=>firstName().slice(0,20).toLowerCase(); // '' = sin nombre
+function numeroJugador(){if(ownerReal)return '';const n=numerosLeer()[numeroBase()];return typeof n==='string'?n:''}
+function nombreServidor(){return numeroJugador()||playerName()||'Sin nombre'} // el nombre que va al servidor (resultados y comentarios)
+async function esDuenoNombre(){const m=/^«\s*(.+?)\s*»$/.exec(rawPlayerName());if(!m)return false;let h=null;try{h=await ownerKeyHash(m[1])}catch(e){}return h===OWNER_KEY_HASH}
+async function nombreEnviable(){ // con « » solo se envía un nombre completo que no sea la clave del dueño (ni a medio escribir)
+ const raw=rawPlayerName();if(!/[«»]/.test(raw))return true;
+ const m=/^«\s*(.+?)\s*»$/.exec(raw);if(!m)return false;
+ let h=null;try{h=await ownerKeyHash(m[1])}catch(e){}return !!h&&h!==OWNER_KEY_HASH;
+}
+let numeroEnCurso=null;
+function asignarNumero(){ // pide el número del nombre actual si aún no lo tiene; nunca frena el juego
+ const b=numeroBase(),raw0=rawPlayerName();
+ if(numeroEnCurso&&numeroEnCurso.b===b)return numeroEnCurso.p;
+ const yo={b,p:null};numeroEnCurso=yo;
+ yo.p=(async()=>{
+  try{
+   if(localStorage.getItem(NOMBRE_PEDIDO_KEY)===null||numeroJugador()||ownerReal||!(await nombreEnviable())||rawPlayerName()!==raw0)return '';
+   const res=await fetch('https://pzfddyfmvjxelwmugfvo.supabase.co/rest/v1/rpc/jugador_numero',{method:'POST',headers:{apikey:RESULT_DB.key,'Content-Type':'application/json'},body:JSON.stringify({p_nombre:firstName()})});
+   if(!res.ok)return '';
+   const n=await res.json();
+   if(typeof n!=='string'||!/^.{1,30} \(\d{1,9}\)$/.test(n)||numeroBase()!==b)return ''; // si el nombre cambió mientras se pedía, el nuevo se pide después
+   const x=numerosLeer(),ks=Object.keys(x);if(ks.length>=20)delete x[ks[0]];x[b]=n;localStorage.setItem(NUMERO_KEY,JSON.stringify(x));return n;
+  }catch(e){return ''}
+  finally{if(numeroEnCurso===yo)numeroEnCurso=null}
+ })();
+ return yo.p;
+}
+async function pedirNombreUnaVez(n=0){ // a quien ya jugaba se le pide el nombre una sola vez; después solo se pide el número si falta
+ try{
+  if(localStorage.getItem(NOMBRE_PEDIDO_KEY)!==null){asignarNumero();return}
+  const ocupado=()=>dailyBusy()||repartiendo||!!snapRead(),luego=()=>{if(n<720)setTimeout(()=>pedirNombreUnaVez(n+1),2500)};
+  if(ocupado()){luego();return} // espera a que no haya otra ventana, partida ni partida pendiente
+  if(ownerReal||await esDuenoNombre()){localStorage.setItem(NOMBRE_PEDIDO_KEY,'1');return} // el dueño no lleva número: no se le pregunta
+  if(ocupado()){luego();return} // algo se abrió mientras se comprobaba
+  const typed=await gamePanel({title:'TU NOMBRE',text:'Escribe tu nombre una vez más. Puedes dejar el que tienes o cambiarlo.',input:true,value:rawPlayerName(),placeholder:'Tu nombre',left:{label:'Dejarlo así',value:null},right:{label:'Guardar',value:'input'}});
+  localStorage.setItem(NOMBRE_PEDIDO_KEY,'1');
+  if(typeof typed==='string'){const name=typed.trim().slice(0,20);$('#playerName').value=name;localStorage.setItem(PLAYER_NAME_KEY,name);renderMatchWins();updateOwnerAccess()}
+  asignarNumero();
+ }catch(e){}
+}
+window.addEventListener('online',()=>{try{asignarNumero()}catch(e){}});
 
 /* ===== V1.03.25: Ayuda, lectura en voz alta, instalar, compartir y mensaje del día ===== */
 const SITE_URL='https://gcobos79.github.io/Cuarenta/';
