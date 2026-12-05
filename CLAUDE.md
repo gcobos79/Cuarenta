@@ -1,8 +1,8 @@
 # Cuarenta · Don Barajón — instrucciones para Claude
 
 - **Este repositorio es el juego real** (se publica en https://gcobos79.github.io/Cuarenta/). Trabaja siempre aquí.
-  Las copias del juego en artefactos de claude.ai están desactualizadas: no las edites. Si alguien pide cambios
-  sobre una copia, avisa primero y compara su `GAME_VERSION` con la de `index.html`.
+  No hay otras copias del juego: el artefacto viejo de claude.ai se borró. Si aparece una copia, no la edites;
+  avisa y compara su `GAME_VERSION` con la de `index.html`.
   El repositorio CUARENTA-DON-BARAJON es otro: sus reglas (V1.01, Pull Requests) no se aplican aquí.
 - **Si este chat no tiene el repo conectado, dilo en la primera respuesta.**
 - **Solo** = `index.html` (un solo archivo). **Amigos** = `amigos/` (página aparte, con su `LEEME.txt` y pruebas en `amigos/pruebas`).

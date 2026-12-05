@@ -7,7 +7,7 @@ Resumen de la conversación del 27-11-2026 para continuar el trabajo en el proye
 - **Pull request:** https://github.com/gcobos79/Cuarenta/pull/2, en la rama `nivel4-leyenda`, sin unir a `main`.
 - **Versión:** Solo **V1.03.84**. Parte de la V1.03.83 de `main`.
 - **Archivos tocados:** `index.html`. **Nuevos:** `motor/nivel4.js`, `motor/reglas.js`, `motor/LEEME.md` y `simulador/` (con `niveles-actuales.js`, `partida.js` y `torneo.js`).
-- **Copia de prueba en claude.ai:** existe un artefacto «CUARENTA Don Barajón» basado en una versión vieja (V1.03.29 → V1.03.34). Tiene un sistema de ases propio, de una victoria por as, que **no** se llevó al repositorio. La fuente válida es el repositorio.
+- **Única versión:** el repositorio. El artefacto viejo de claude.ai (V1.03.29–34, con un sistema de ases propio que nunca se llevó al juego) se borró el 04-12-2026.
 
 ## Por qué existe el Nivel 4
 

@@ -1,6 +1,6 @@
 // CUARENTA · Don Barajón — reglas compartidas por el juego y el simulador.
-// Las funciones de captura y conteo están copiadas tal cual del juego (V1.03.29),
-// para que el simulador juegue exactamente con las mismas reglas.
+// Las funciones de captura y conteo son copia exacta de las de index.html
+// (comprobado con 20 000 mesas al azar en V1.03.163), para que el simulador juegue con las mismas reglas.
 (function (root) {
   'use strict';
   const R = ['A', '2', '3', '4', '5', '6', '7', 'J', 'Q', 'K'];
