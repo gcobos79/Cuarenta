@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.168</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.169</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1702,7 +1702,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.168'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.169'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1941,7 +1941,29 @@ function barajaJusta(cartas,est,dealer){
   if(rehacer){const dis={r:[0,1].map(p=>ronda[p]&&est.r[p]===0),c:coin&&est.c===0,q:cuatro&&q===0}; /* V1.03.154: solo se anotan los eventos que provocaron la nueva barajada (los que tenían la bandera en 0) */ [0,1].forEach(p=>{if(ronda[p]&&est.r[p]===0)est.r[p]=1});if(coin&&est.c===0)est.c=1;if(cuatro&&q===0)est.q=1;(est.dsc=est.dsc||[]).push(dis);continue}
   [0,1].forEach(p=>{if(ronda[p])est.r[p]=0});if(coin)est.c=0;if(cuatro)est.q=0;break;
  }
- return d;
+ return regla5050(d,est,randInt);
+}
+// V1.03.169 — REGLA 50-50 (Solo y Amigos; copia en amigos/reglas.js). Ya pasado el barajado justo y antes de repartir, solo en la SECCIÓN 1 de la tanda:
+// si las dos manos comparten exactamente 3 valores (cada valor cuenta una vez: 2,2,4,5,7 contra 2,7,J,Q,K son 2), se sortea sí/no al 50 %.
+// No: no se cambia nada. Sí: se elige al azar uno de esos valores en una de las dos manos (donde ese valor no esté repetido, para que la coincidencia
+// desaparezca) y esa carta se cambia por una carta al azar del resto del mazo (secciones 2 a 4) que deje exactamente 2 valores en común.
+// El cambio no puede crear en ninguna sección una ronda, cuatro iguales o coincidencias de 4 que no estuvieran. Queda en est.f50 (sin cartas) para el registro.
+function valoresComunes(a,b){const s=new Set(b.map(x=>x.value));return [...new Set(a.map(x=>x.value))].filter(v=>s.has(v))}
+function eventosSeccion(d,k){const b=d.slice(10*k,10*k+10),m=[b.slice(0,5),b.slice(5)];return m.map(h=>{const c={};h.forEach(x=>{c[x.value]=(c[x.value]||0)+1});const mx=Math.max(...Object.values(c));return (mx===3?1:0)|(mx>=4?2:0)}).concat(coincidencias(m[0],m[1])>=4?4:0)}
+function regla5050(d,est,azar){
+ if(est)est.f50=null;
+ const com=valoresComunes(d.slice(0,5),d.slice(5,10));
+ if(com.length!==3)return d;
+ if(azar(2)===0){if(est)est.f50={si:false,cambio:false};return d}
+ const nuevos=(d2,k)=>{const a=eventosSeccion(d,k),b=eventosSeccion(d2,k);return b.some((x,i)=>x&~a[i])};
+ const ops=[];
+ com.forEach(v=>[0,1].forEach(l=>{const h=d.slice(5*l,5*l+5);if(h.filter(x=>x.value===v).length!==1)return;const pos=5*l+h.findIndex(x=>x.value===v),cands=[];
+  for(let j=10;j<d.length;j++){const d2=d.slice();[d2[pos],d2[j]]=[d2[j],d2[pos]];if(valoresComunes(d2.slice(0,5),d2.slice(5,10)).length!==2)continue;if(nuevos(d2,0)||nuevos(d2,Math.floor(j/10)))continue;cands.push(d2)}
+  if(cands.length)ops.push(cands)}));
+ if(!ops.length){if(est)est.f50={si:true,cambio:false};return d}
+ const cands=ops[azar(ops.length)];
+ if(est)est.f50={si:true,cambio:true};
+ return cands[azar(cands.length)];
 }
 /* V1.03.152 — HISTÓRICO DEL BARAJADO: cada vez que una baraja se descarta (ronda, cuatro iguales en una mano o coincidencias) se anota el evento y que se barajó de nuevo, sin cartas. */
 let barajasPend=[];
@@ -1950,7 +1972,8 @@ function textoBarajado(x){
  if(x.q)l.push('cuatro iguales en una mano');if(x.c)l.push('coincidencias entre los dos jugadores');
  return 'BARAJADO: se encontró '+(l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0])+' (bandera en 0) y se barajó de nuevo.';
 }
-function sacaBarajados(est){const a=(est&&est.dsc)||[];if(est)est.dsc=[];a.forEach(x=>barajasPend.push(textoBarajado(x)))}
+function sacaBarajados(est){const a=(est&&est.dsc)||[];if(est)est.dsc=[];a.forEach(x=>barajasPend.push(textoBarajado(x)));if(est&&est.f50)barajasPend.push(texto5050(est.f50))}
+function texto5050(f){return '50-50: la sección 1 traía 3 coincidencias entre los dos jugadores; '+(f.si?(f.cambio?'el sorteo dijo sí y se cambió una carta.':'el sorteo dijo sí, pero no había un cambio posible.'):'el sorteo dijo no y no se cambió nada.')}
 function figSVG(c){return `<svg class="fig" viewBox="0 0 200 280" aria-hidden="true"><use href="#fig${c.rank}"/></svg>`}
 const isFace=c=>c.rank==='J'||c.rank==='Q'||c.rank==='K';
 function pipOrFig(c){return isFace(c)?figSVG(c):`<b class="pip">${c.suit}</b>`}
@@ -2030,7 +2053,18 @@ function gameplayMessage(p,c,take,caida,limpia,pts,tableAfter){
   : `Con el ${c.rank}${c.suit}, ${result}.${remaining} ${next}`.replace('..','.');
 }
 const donRecentLines=[];
+// V1.03.169: con personalidad, Don no repite una frase dentro de la misma tanda (donTandaDichas, se vacía al repartir la sección 1 de cada tanda y al empezar partida).
+// Si ya dijo todas las de ese grupo, puede repetir, pero nunca la última que dijo de ese grupo (donTandaUltima). El modo neutral sigue como antes.
+const donTandaDichas=new Set(),donTandaUltima={};
+function donTandaNueva(){donTandaDichas.clear();for(const k in donTandaUltima)delete donTandaUltima[k]}
 function chooseDonLine(group,lines){
+ if(!group.startsWith('n.')){
+  let pool=lines.filter(x=>!donTandaDichas.has(x));
+  if(!pool.length){pool=lines.filter(x=>x!==donTandaUltima[group]);if(!pool.length)pool=lines}
+  const elegida=pool[Math.floor(Math.random()*pool.length)];
+  donTandaDichas.add(elegida);donTandaUltima[group]=elegida;
+  return elegida;
+ }
  const fresh=lines.filter(x=>!donRecentLines.includes(group+'|'+x));
  const pool=fresh.length?fresh:lines;
  const chosen=pool[Math.floor(Math.random()*pool.length)];
@@ -2681,7 +2715,7 @@ async function barajarYServir(ciclo,mazo,est,dealer){ // devuelve el mazo que se
  return{deck:mazo,est,cambio};
 }
 async function prepareReadyHand(){
- donSecHist=[];
+ donSecHist=[];donTandaNueva(); // V1.03.169
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
  barajasPend=[];const dealer=1-first,hands=[[],[]];let justa=banderasNuevas(),deck=barajaJusta(makeDeck(),justa,dealer),cambio=false;
@@ -2784,7 +2818,7 @@ function terminateGame(){
  prepareNewGame();
 }
 
-function dealSection(){if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);try{evIniciarSeccion()}catch(e){}if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
+function dealSection(){if(S.section===1)donTandaNueva(); /* V1.03.169 */if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);try{evIniciarSeccion()}catch(e){}if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
 let first=1-S.dealer;const ra=S.cambio?S.dealer:first;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[ra].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[1-ra].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.161: con «las de Don» se intercambian los dos bloques; el mazo no cambia */ /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
 function miniCard(c){
  return `<div class="card ${c.color}${isFace(c)?' figcard':''} foto" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${pipOrFig(c)}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;

@@ -48,7 +48,7 @@
 
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
-  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Nivel 3 (Experto).
+  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Frases de Don sin repetir en la tanda (V1.03.169) · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·

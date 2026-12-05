@@ -221,3 +221,41 @@ test('la baraja descartada solo anota eventos con la bandera en 0', () => {
   }
   assert.ok(vistas > 5, 'no se vio ninguna baraja descartada: ' + vistas);
 });
+
+// ---- V2.58: regla 50-50 en la sección 1 ----
+test('regla 50-50: solo con 3 valores en común en la sección 1; sí/no al azar; con sí quedan 2 y no aparecen eventos nuevos', () => {
+  const { regla5050, valoresComunes, barajaJusta } = Reglas;
+  const ev = (d, k) => { const b = d.slice(10 * k, 10 * k + 10), m = [b.slice(0, 5), b.slice(5)];
+    const mx = h => { const c = {}; h.forEach(x => { c[x.value] = (c[x.value] || 0) + 1; }); return Math.max(...Object.values(c)); };
+    const co = (a, b2) => { const m2 = {}; a.forEach(x => { m2[x.value] = (m2[x.value] || 0) + 1; }); let n = 0; b2.forEach(x => { if (m2[x.value] > 0) { m2[x.value]--; n++; } }); return n; };
+    return { r: m.map(h => mx(h) === 3), q: m.map(h => mx(h) >= 4), c: co(m[0], m[1]) >= 4 }; };
+  let tres = 0, si = 0, no = 0, cambios = 0;
+  for (let s = 1; s <= 4000; s++) {
+    const rnd = semilla(s * 7 + 3), d = Reglas.mezclar(crearBaraja(), rnd), est = {};
+    const antes = valoresComunes(d.slice(0, 5), d.slice(5, 10)).length;
+    const d2 = regla5050(d, est, n => Math.floor(rnd() * n));
+    assert.equal(d2.length, 40); assert.equal(new Set(d2.map(x => x.id)).size, 40);
+    if (antes !== 3) { assert.equal(est.f50, null); assert.deepEqual(d2, d); continue; }
+    tres++;
+    if (!est.f50.si) { no++; assert.deepEqual(d2, d); continue; }
+    si++;
+    if (!est.f50.cambio) continue;
+    cambios++;
+    assert.equal(valoresComunes(d2.slice(0, 5), d2.slice(5, 10)).length, 2);
+    const dif = d.map((x, i) => x.id !== d2[i].id ? i : -1).filter(i => i >= 0);
+    assert.equal(dif.length, 2); assert.ok(dif[0] < 10 && dif[1] >= 10, 'una carta de la sección 1 se cambia por una del resto');
+    [0, 1, 2, 3].forEach(k => { const a = ev(d, k), b = ev(d2, k);
+      [0, 1].forEach(i => { assert.ok(!b.r[i] || a.r[i]); assert.ok(!b.q[i] || a.q[i]); }); assert.ok(!b.c || a.c); });
+  }
+  assert.ok(tres > 200, 'casos con 3 en común: ' + tres);
+  assert.ok(Math.abs(si - no) < tres * 0.15, 'sí/no cerca del 50 %: ' + si + '/' + no);
+  assert.ok(cambios >= si * 0.95, 'casi siempre hay un cambio posible: ' + cambios + '/' + si);
+  // ejemplos del dueño
+  const B2 = id => crearBaraja().find(c => c.id === id);
+  const h = ids => ids.map(B2);
+  assert.equal(valoresComunes(h(['2.0', '4.0', '5.0', 'J.0', 'Q.0']), h(['2.1', '3.1', '5.1', 'Q.1', 'K.1'])).length, 3);
+  assert.equal(valoresComunes(h(['2.0', '2.1', '4.0', '5.0', '7.0']), h(['2.2', '7.1', 'J.1', 'Q.1', 'K.1'])).length, 2);
+  // barajaJusta la aplica: lo que sirve nunca trae 3 en común cuando el sorteo dijo sí y hubo cambio
+  for (let s = 1; s <= 500; s++) { const est = { r: [0, 0], c: 0, q: 0 }; const d = barajaJusta(crearBaraja(), est, 1, semilla(s));
+    if (est.f50 && est.f50.cambio) assert.equal(valoresComunes(d.slice(0, 5), d.slice(5, 10)).length, 2); }
+});

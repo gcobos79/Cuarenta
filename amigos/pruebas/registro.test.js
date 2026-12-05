@@ -40,10 +40,10 @@ function partida(op, semillaN, alCambio, maxPasos) {
 const COMBOS = [{}, { rule38: true }, { falta4: true }, { rule38: true, falta4: true }];
 
 test('una partida completa con el motor queda registrada sin avisos, con todas las jugadas y el resultado, para los dos asientos', () => {
-  const cont = { ronda: 0, bono: 0, conteo: 0, llega38: 0, bloqueo38: 0, falta4: 0, rebaraja: 0, fin: 0 };
+  const cont = { ronda: 0, bono: 0, conteo: 0, llega38: 0, bloqueo38: 0, falta4: 0, rebaraja: 0, cincuenta: 0, fin: 0 };
   let n = 0;
   COMBOS.forEach(op => {
-    for (let sem = 1; sem <= 4; sem++) {
+    for (let sem = 1; sem <= 6; sem++) { // V2.58: 6 semillas (la regla 50-50 cambia el azar y con 4 no salía ninguna ronda)
       const regs = [0, 1].map(() => Registro.crear({ almacen: almacenFalso(), reloj: reloj() }));
       let nJugadas = 0, ultima = null;
       const E = partida(op, 100 * sem + (op.rule38 ? 7 : 0) + (op.falta4 ? 13 : 0), (ev, E, que) => {
@@ -58,7 +58,7 @@ test('una partida completa con el motor queda registrada sin avisos, con todas l
         assert.equal(L.estado, 'fin'); assert.equal(L.ganador, E.ganador); assert.equal(L.motivo, E.motivo);
         assert.deepEqual(L.marc, E.score);
         assert.equal(jugadas(L).length, nJugadas, 'una línea por cada jugada');
-        assert.equal(L.recs.filter(r => r.kind === 'baraja').length, E.barajados.length, 'una línea por cada baraja descartada');
+        assert.equal(L.recs.filter(r => r.kind === 'baraja').length, E.barajados.length + (E.cincuenta || []).length, 'una línea por cada baraja descartada y por cada sorteo 50-50');
         assert.equal(L.recs.filter(r => r.kind === 'result').length, 1);
         assert.equal(L.recs[0].kind, 'header');
         const turnos = jugadas(L).map(r => Number(/TURNO (\d+)/.exec(r.text)[1]));

@@ -71,6 +71,10 @@
             if (l.length) L.pend.push('BARAJADO: se encontró ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0]) + ' (bandera en 0) y se barajó de nuevo.');
             break;
           }
+          case 'cincuenta': { // V2.58: regla 50-50
+            L.pend.push('50-50: la sección 1 traía 3 coincidencias entre los dos jugadores; ' + (e.si ? (e.cambio ? 'el sorteo dijo sí y se cambió una carta.' : 'el sorteo dijo sí, pero no había un cambio posible.') : 'el sorteo dijo no y no se cambió nada.'));
+            break;
+          }
           case 'reparto': {
             L.cic = e.ciclo; L.sec = e.seccion;
             if (e.seccion === 1) {

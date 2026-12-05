@@ -48,13 +48,49 @@
       if (rehacer) { const dis = { r: [0, 1].map(p => ronda[p] && est.r[p] === 0), c: coin && est.c === 0, q: cuatro && q === 0 }; [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push(dis); continue; }
       [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
-    return d;
+    rnd = rnd || azarSeguro;
+    return regla5050(d, est, n => Math.floor(rnd() * n));
+  }
+  // V2.58 (Solo V1.03.169) — REGLA 50-50 (copia de la de index.html). Ya pasado el barajado justo y antes de repartir, solo en la SECCIÓN 1 de la tanda:
+  // si las dos manos comparten exactamente 3 valores (cada valor cuenta una vez), se sortea sí/no al 50 %. No: no se cambia nada. Sí: se elige al azar
+  // uno de esos valores en una de las dos manos (donde no esté repetido) y esa carta se cambia por una carta al azar de las secciones 2 a 4 que deje
+  // exactamente 2 valores en común, sin crear rondas, cuatro iguales ni coincidencias de 4 que no estuvieran. Queda en est.f50 (sin cartas).
+  function valoresComunes(a, b) { const s = new Set(b.map(x => x.value)); return [...new Set(a.map(x => x.value))].filter(v => s.has(v)); }
+  function eventosSeccion(d, k) {
+    const b = d.slice(10 * k, 10 * k + 10), m = [b.slice(0, 5), b.slice(5)];
+    return m.map(h => { const c = {}; h.forEach(x => { c[x.value] = (c[x.value] || 0) + 1; }); const mx = Math.max(...Object.values(c)); return (mx === 3 ? 1 : 0) | (mx >= 4 ? 2 : 0); }).concat(coincidencias(m[0], m[1]) >= 4 ? 4 : 0);
+  }
+  function regla5050(d, est, azar) {
+    if (est) est.f50 = null;
+    const com = valoresComunes(d.slice(0, 5), d.slice(5, 10));
+    if (com.length !== 3) return d;
+    if (azar(2) === 0) { if (est) est.f50 = { si: false, cambio: false }; return d; }
+    const nuevos = (d2, k) => { const a = eventosSeccion(d, k), b = eventosSeccion(d2, k); return b.some((x, i) => x & ~a[i]); };
+    const ops = [];
+    com.forEach(v => [0, 1].forEach(l => {
+      const h = d.slice(5 * l, 5 * l + 5); if (h.filter(x => x.value === v).length !== 1) return;
+      const pos = 5 * l + h.findIndex(x => x.value === v), cands = [];
+      for (let j = 10; j < d.length; j++) {
+        const d2 = d.slice(); [d2[pos], d2[j]] = [d2[j], d2[pos]];
+        if (valoresComunes(d2.slice(0, 5), d2.slice(5, 10)).length !== 2) continue;
+        if (nuevos(d2, 0) || nuevos(d2, Math.floor(j / 10))) continue;
+        cands.push(d2);
+      }
+      if (cands.length) ops.push(cands);
+    }));
+    if (!ops.length) { if (est) est.f50 = { si: true, cambio: false }; return d; }
+    const cands = ops[azar(ops.length)];
+    if (est) est.f50 = { si: true, cambio: true };
+    return cands[azar(cands.length)];
   }
   // V2.53 (Solo V1.03.152) — HISTÓRICO DEL BARAJADO: cada baraja descartada se anota (ronda de quién, cuatro iguales en una mano o coincidencias), sin cartas.
   function anotarBarajados(E, ciclo, ev) {
     const a = (E.justa && E.justa.dsc) || []; if (E.justa) E.justa.dsc = [];
     E.barajados = E.barajados || [];
     a.forEach(x => { const r = { ciclo, ronda: [!!x.r[0], !!x.r[1]], cuatro: !!x.q, coincidencias: !!x.c }; E.barajados.push(r); if (ev) ev.push(Object.assign({ tipo: 'rebaraja' }, r)); });
+    // V2.58: resultado de la regla 50-50 de esta tanda (solo si la sección 1 traía 3 valores en común), sin cartas
+    const f = E.justa && E.justa.f50;
+    if (f) { const r = { ciclo, si: !!f.si, cambio: !!f.cambio }; (E.cincuenta = E.cincuenta || []).push(r); if (ev) ev.push(Object.assign({ tipo: 'cincuenta' }, r)); }
   }
   function semilla(n) { // generador repetible para las pruebas
     return function () { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -214,5 +250,5 @@
     repartir(E, ev);
   }
 
-  return { R, SU, V, crearBaraja, mezclar, barajaJusta, semilla, capturasLegales, expandirCaptura, combinaciones, puntosConteo, valorRonda, nueva, opciones, puedeRonda, reclamarRonda, jugar };
+  return { R, SU, V, crearBaraja, mezclar, barajaJusta, regla5050, valoresComunes, semilla, capturasLegales, expandirCaptura, combinaciones, puntosConteo, valorRonda, nueva, opciones, puedeRonda, reclamarRonda, jugar };
 });

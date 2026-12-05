@@ -1,4 +1,6 @@
-CUARENTA · AMIGOS — V2.57
+CUARENTA · AMIGOS — V2.58
+
+Regla 50-50 (V2.58 / Solo V1.03.169): solo en la sección 1 de cada tanda, ya pasado el barajado justo y antes de repartir, si las dos manos comparten exactamente 3 valores (cada valor cuenta una vez) se sortea sí/no al 50 %. Con sí, una de esas cartas (al azar, de cualquiera de las dos manos) se cambia por una carta al azar del resto del mazo para que queden 2 valores en común, sin crear rondas, cuatro iguales ni coincidencias de 4. El registro de la última partida anota el sorteo, sin cartas (evento «cincuenta», E.cincuenta). Código: regla5050() en reglas.js.
 
 Tanda (V2.57 / Solo V1.03.168): el «ciclo» (las 4 secciones) se llama TANDA en la línea de arriba («Tanda 1 · Sección 1/4»), en FIN DE LA TANDA, en el registro de la última partida, en la lista de juegos actuales y en la voz («Nueva tanda. Reparte…»). Las dos frases nuevas de la voz suenan con la voz sintética hasta grabarlas con voz/generar_amigos.py. Los nombres internos (ciclo, cycle) no cambian.
 
