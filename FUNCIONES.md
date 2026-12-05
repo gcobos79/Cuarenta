@@ -110,6 +110,14 @@ solo con « » en el nombre o con la clave (`solo-rev`). En HISTÓRICOS → REGI
 
 en HISTÓRICOS, cualquier botón cuyo texto lleve COPIAR (PARTIDA ACTUAL, ÚLTIMA PARTIDA DE AMIGOS, tarjetas de ÚLTIMAS 5 PARTIDAS, COPIAR INFORME, COPIAR ESTE RESUMEN, tarjetas de PARTIDAS) brilla en dorado al aplastarlo y se apaga solo en 1 s (clase `brillo-copiar`, `@keyframes brilloCopiar`; un solo `click` en captura sobre `#panelHist button`, así también alcanza los botones que se crean después). Solo confirma que el botón recibió el toque: no cambia lo que se copia ni los avisos. Con «reducir movimiento» el brillo es fijo, sin animación. Fuera del histórico (Compartir, Amigos) no cambia nada.
 
+## Reparto del ciclo (Solo V1.03.166, solo « » o clave)
+
+en HISTÓRICOS → REGISTRO → PARTIDA ACTUAL, tocar la línea «En juego · … · ciclo X, sección Y · VER REPARTO ›» (`#hxCursoTxt`) abre `#repartoCiclo` (`repartoDelCiclo()`): las 40 cartas del ciclo en curso en sus 4 secciones, cada una con las 5 del repartidor arriba y las 5 del que juega primero abajo, cartas reales (`card()`), la sección en curso marcada en verde («ya jugada / en juego / por repartir») y un solo botón CERRAR (o Escape). Pedido expreso del dueño: es la única vista que muestra las cartas de Don y las que faltan repartir, y solo con `esRevision()`; sin « » el toque no hace nada. El mazo completo se copia al servir cada ciclo (`S.mazoCiclo`, en `prepareReadyHand()` y al empezar cada ciclo, después de `barajarYServir()`; viaja con la copia de la partida). Respeta «las de Don» (`S.cambio`): las primeras 5 de cada sección van a quien comienza, o a quien reparte si se jugó con las de Don. Partidas retomadas de antes de V1.03.166: solo se ven las secciones que faltan repartir (sacadas de `S.deck`). Solo mira; no cambia nada de la partida. Probado con Playwright (iPhone 14 emulado, red bloqueada): 40 cartas distintas, sección 1 igual a las manos repartidas, sección 3 con «las de Don», partida sin `mazoCiclo` y sin « ».
+
+## Luz de cometa en el mensaje del día (Solo V1.03.166)
+
+ENTENDIDO y CERRAR del mensaje del día (`tryMensajes()` y el antiguo `tryDaily()`) llevan la misma luz dorada que COMENZAR y CON AMIGOS (`luzGiro`, vuelta cada 6 s). `gamePanel({... luz:true})` pone la clase `con-luz` en `#gamePanel` y la quita al cerrar; los demás paneles (y el botón extra) no cambian. Con «reducir movimiento» no hay luz.
+
 # Perfil (modo sombra: Don no lo usa)
 
 ## Perfil de juego (Solo V1.03.139)
