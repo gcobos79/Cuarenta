@@ -47,12 +47,12 @@
 - `index.html` es muy largo: busca y lee solo las partes que hacen falta.
 
 ## Índice de `FUNCIONES.md`
-- **Partida:** Revancha (V1.03.161, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`) · ¿Con qué cartas juegas? (solo « ») ·
+- **Partida:** Revancha (V1.03.161, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
   Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
   Comentarios de jugadores · Invitación a compartir.
-- **HISTÓRICOS y registro:** pestañas (V1.03.155, `hx*`) · Historial por tarjetas (V1.03.141, `resumenPartida()`) · Partidas guardadas a mano (V1.03.153) ·
+- **HISTÓRICOS y registro:** pestañas (V1.03.155, `hx*`) · Historial por tarjetas (V1.03.141, `resumenPartida()`) · Partidas guardadas a mano (V1.03.153; cargar borra, V1.03.165) ·
   Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Brillo de COPIAR (V1.03.158).
 - **Perfil, en modo sombra (Don no lo usa):** Perfil de juego (V1.03.139) · Detector de patrones (V1.03.140, `motor/detector.js`) · Evaluación del perfil (V1.03.143).
