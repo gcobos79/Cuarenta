@@ -26,7 +26,7 @@
     bloqueo: { limpia: 'Con 38, la limpia no suma para tu amigo.', ronda: 'Con 38, la ronda no suma para tu amigo.', bono: 'Con 38, el bono de la ronda no suma para tu amigo.', conteo: 'Con 38, el conteo de cartas no suma para tu amigo.', falta: 'Con 38, los 4 de falta no suman para tu amigo.' },
     conteo: n => `Conteo de cartas: tu amigo suma ${n} puntos.`
   };
-  const INICIO = ['Comienza el juego', 'Nuevo ciclo', 'Nueva sección'];
+  const INICIO = ['Comienza el juego', 'Nueva tanda', 'Nueva sección'];
   const INICIO_AMIGO = INICIO.map(p => `${p}. Repartes tú y juega primero tu amigo.`).concat(INICIO.map(p => `${p}. Reparte tu amigo y juegas primero tú.`));
   const OTRAS = ['Tu amigo salió de la partida. Ganaste.', 'Tu amigo se desconectó.', 'Tu amigo volvió.'];
 

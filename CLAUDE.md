@@ -19,7 +19,7 @@
 - Di con honestidad qué se probó (pruebas automáticas, revisión visual o manual) y aclara si no fue en un celular real o no se jugaron partidas completas.
 
 ## Privacidad y seguridad
-- Don Barajón nunca ve las cartas ocultas del jugador. Nunca leas, registres, muestres ni filtres cartas ocultas del oponente para decidir ni para auditorías. Única excepción, pedida por el dueño: la ventana REPARTO DEL CICLO (V1.03.166, solo « » o clave).
+- Don Barajón nunca ve las cartas ocultas del jugador. Nunca leas, registres, muestres ni filtres cartas ocultas del oponente para decidir ni para auditorías. Única excepción, pedida por el dueño: la ventana REPARTO DE LA TANDA (V1.03.166, solo « » o clave).
 - **Clave de dueño** = el nombre exacto entre « » (en el código solo está su huella, `OWNER_KEY_HASH`). Nunca uses ni pidas la clave real: en las pruebas
   se simula reemplazando `crypto.subtle` para que solo «Prueba» coincida. El nombre que se guarda o se muestra nunca lleva « ni ».
 - El histórico es una herramienta del dueño: el jugador normal solo ve JUGADAS; con « » en el nombre se ve el histórico de ese dispositivo; con la clave, todo.
@@ -47,12 +47,12 @@
 - `index.html` es muy largo: busca y lee solo las partes que hacen falta.
 
 ## Índice de `FUNCIONES.md`
-- **Partida:** Revancha (V1.03.161, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
+- **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
   Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
   Comentarios de jugadores · Invitación a compartir.
 - **HISTÓRICOS y registro:** pestañas (V1.03.155, `hx*`) · Historial por tarjetas (V1.03.141, `resumenPartida()`) · Partidas guardadas a mano (V1.03.153; cargar borra, V1.03.165) ·
-  Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Brillo de COPIAR (V1.03.158) · Reparto del ciclo (V1.03.166, `repartoDelCiclo()`) · Luz de cometa en el mensaje del día (V1.03.166).
+  Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Brillo de COPIAR (V1.03.158) · Reparto de la tanda (V1.03.166, `repartoDelCiclo()`) · Luz de cometa en el mensaje del día (V1.03.166).
 - **Perfil, en modo sombra (Don no lo usa):** Perfil de juego (V1.03.139) · Detector de patrones (V1.03.140, `motor/detector.js`) · Evaluación del perfil (V1.03.143).

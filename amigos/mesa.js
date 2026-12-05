@@ -122,7 +122,7 @@
       // una sola línea arriba del tapete: ciclo, sección y a quién le toca (lo propio en dorado)
       const mio = jugando && (red ? D.turn === S.asiento : false);
       const quien = jugando ? ` · <b class="quien${mio ? ' mio' : ''}">${mio ? '¡TU TURNO!' : (red ? RELOJ : 'TURNO DE ' + esc(MAY(nom(D.turn))))}</b>` : '';
-      $('#estado').innerHTML = `Ciclo ${D.cycle} · Sección ${D.section}/4${quien}`;
+      $('#estado').innerHTML = `Tanda ${D.cycle} · Sección ${D.section}/4${quien}`;
       if (red && jugando) {
         const riv = S.jugadores.find(j => j.asiento === arriba());
         if (riv && S.conectados.length && !S.conectados.includes(riv.id)) $('#aviso').textContent = `${riv.nombre} no está conectado. Cuando vuelva, la partida sigue donde se quedó.`;
@@ -214,7 +214,7 @@
     try {
       const r = await Historial.listar(claveAdmin, histDias, sinAdmin()), act = r.actuales || [], par = r.partidas || [];
       if (!$('#histLista')) return;
-      let h = `<h4>JUEGOS ACTUALES (${act.length})</h4>` + (act.length ? act.map(a => `<div class="fila-h actual"><span class="cuando">Sala ${esc(a.codigo)}</span><span class="quien">${esc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${esc(a.jugador2)}</span><span class="extra">Ciclo ${a.ciclo || 1} · sección ${a.seccion || 1}/4 · en juego</span></div>`).join('') : '<p class="vacio">No hay juegos en curso.</p>');
+      let h = `<h4>JUEGOS ACTUALES (${act.length})</h4>` + (act.length ? act.map(a => `<div class="fila-h actual"><span class="cuando">Sala ${esc(a.codigo)}</span><span class="quien">${esc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${esc(a.jugador2)}</span><span class="extra">Tanda ${a.ciclo || 1} · sección ${a.seccion || 1}/4 · en juego</span></div>`).join('') : '<p class="vacio">No hay juegos en curso.</p>');
       h += `<h4>ANTERIORES (${par.length})</h4>` + (par.length ? par.map(p => `<div class="fila-h"><span class="cuando">${fechaCorta(p.fecha)} · ${esc(p.hora)}</span><span class="quien">${esc(p.jugador1)} <b>${p.puntaje1}</b> – <b>${p.puntaje2}</b> ${esc(p.jugador2)}</span><span class="extra">Ganó ${esc(p.ganador)}${motivoTxt(p)}${p.nivel ? ` · Nivel ${esc(p.nivel)}` : ''}</span></div>`).join('') : '<p class="vacio">No hay partidas terminadas en este periodo.</p>');
       lista.innerHTML = h;
     } catch (e) {
@@ -261,7 +261,7 @@
       else if (e.tipo === 'conteo') {
         const [a, b] = e.capturadas, [pa, pb] = e.puntos;
         const res = pa || pb ? `${MAY(nom(pa ? 0 : 1))} GANA ${pa || pb} PUNTOS` : 'NADIE SUMA PUNTOS';
-        if (!rapido) await Efectos.grande(`FIN DEL CICLO\n${MAY(nom(0))}: ${a} CARTAS · ${MAY(nom(1))}: ${b} CARTAS\n${res}`, 4800);
+        if (!rapido) await Efectos.grande(`FIN DE LA TANDA\n${MAY(nom(0))}: ${a} CARTAS · ${MAY(nom(1))}: ${b} CARTAS\n${res}`, 4800);
       } else if (e.tipo === 'fin') {
         const mot = { cuatro: 'por cuatro cartas iguales', caida38: 'con una caída estando en 38', '40': 'al llegar a 40 puntos', abandono: 'porque el otro jugador salió de la partida' }[e.motivo] || '';
         if (modo === 'local') victoriasLocal[e.ganador]++;

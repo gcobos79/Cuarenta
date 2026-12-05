@@ -55,7 +55,7 @@
 
     function aplicar(L, eventos, snap, ctx, ahora) {
       const nom = p => L.nombres[p] || ('Jugador ' + (p + 1));
-      const linea = () => `CICLO ${L.cic} · SECCIÓN ${L.sec}`;
+      const linea = () => `TANDA ${L.cic} · SECCIÓN ${L.sec}`;
       const sumaMarc = (p, n) => { if (p === 0 || p === 1) L.marc[p] += n | 0; };
       const mov = (texto, extra) => L.recs.push(Object.assign({ kind: 'move', cycle: L.cic, section: L.sec, text: texto }, extra || {}));
       const conMarcador = (antes, texto) => `${texto}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}`;
@@ -75,7 +75,7 @@
             L.cic = e.ciclo; L.sec = e.seccion;
             if (e.seccion === 1) {
               L.mesa = []; L.lev = [0, 0]; // cada ciclo empieza con la mesa vacía y sin cartas levantadas
-              L.recs.push({ kind: 'cycle-marker', cycle: e.ciclo, text: 'CICLO ' + e.ciclo });
+              L.recs.push({ kind: 'cycle-marker', cycle: e.ciclo, text: 'TANDA ' + e.ciclo });
               L.pend.splice(0).forEach(t => L.recs.push({ kind: 'baraja', cycle: e.ciclo, text: t }));
             }
             L.recs.push({ kind: 'section', cycle: e.ciclo, section: e.seccion, text: 'SECCIÓN ' + e.seccion });
@@ -93,7 +93,7 @@
             const limpiaPts = e.limpia ? Math.max(0, pts - (e.caida ? 2 : 0)) : 0;
             const mesa = L.mesa.length ? `Cartas que quedan en la mesa: ${L.mesa.map(x => x.t).join(', ')}.` : 'La mesa queda vacía.';
             const total = (L.lev && tomadas.length) ? `\nTotal levantado: ${L.lev[e.jugador]}.` : '';
-            mov(`CICLO ${L.cic} · SECCIÓN ${L.sec} · TURNO ${L.turno}\nJUGADOR: ${nom(e.jugador)}\nCARTA JUGADA: ${carta(c)}\nCARTAS CAPTURADAS: ${tomadas.length ? tomadas.map(carta).join(', ') : 'ninguna'}\nCANTIDAD LEVANTADA: ${tomadas.length ? tomadas.length + 1 : 0}\nCAÍDA: ${e.caida ? 'SÍ (+2)' : 'NO'} · LIMPIA: ${e.limpia ? (limpiaPts ? 'SÍ (+2)' : 'SÍ (sin puntos: 38 que no juegan)') : 'NO'}\nPUNTOS DE LA JUGADA: ${pts}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}\n${mesa}${total}`,
+            mov(`TANDA ${L.cic} · SECCIÓN ${L.sec} · TURNO ${L.turno}\nJUGADOR: ${nom(e.jugador)}\nCARTA JUGADA: ${carta(c)}\nCARTAS CAPTURADAS: ${tomadas.length ? tomadas.map(carta).join(', ') : 'ninguna'}\nCANTIDAD LEVANTADA: ${tomadas.length ? tomadas.length + 1 : 0}\nCAÍDA: ${e.caida ? 'SÍ (+2)' : 'NO'} · LIMPIA: ${e.limpia ? (limpiaPts ? 'SÍ (+2)' : 'SÍ (sin puntos: 38 que no juegan)') : 'NO'}\nPUNTOS DE LA JUGADA: ${pts}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}\n${mesa}${total}`,
               { p: e.jugador, c: c.id, t: tomadas.map(x => x.id), ca: !!e.caida, li: !!e.limpia, pt: pts, sc: L.marc.slice() });
             break;
           }
@@ -109,7 +109,7 @@
           }
           case 'falta4': {
             const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
-            mov(conMarcador(antes, `CICLO ${L.cic} · SECCIÓN 1\n4 DE FALTA\n${nom(e.jugador)} cobra ${e.puntos | 0} puntos porque ${nom(e.repartidor)} no levantó ninguna carta en la primera mano.`));
+            mov(conMarcador(antes, `TANDA ${L.cic} · SECCIÓN 1\n4 DE FALTA\n${nom(e.jugador)} cobra ${e.puntos | 0} puntos porque ${nom(e.repartidor)} no levantó ninguna carta en la primera mano.`));
             break;
           }
           case 'llega38':
@@ -125,7 +125,7 @@
             eventos.slice(i + 1).forEach(x => { if (x && x.tipo === 'bloqueo38' && x.por === 'conteo' && (x.jugador === 0 || x.jugador === 1)) pts[x.jugador] = 0; }); // con 38 el conteo no suma
             sumaMarc(0, pts[0]); sumaMarc(1, pts[1]);
             if (L.lev && (L.lev[0] !== e.capturadas[0] || L.lev[1] !== e.capturadas[1])) hueco = true;
-            L.recs.push({ kind: 'cycle', cycle: L.cic, section: 4, text: conMarcador(antes, `CICLO ${L.cic} · CIERRE DEL CICLO\nCartas capturadas: ${nom(0)} ${e.capturadas[0]} · ${nom(1)} ${e.capturadas[1]}\nConteo: ${nom(0)} ${pts[0]} puntos · ${nom(1)} ${pts[1]} puntos`) });
+            L.recs.push({ kind: 'cycle', cycle: L.cic, section: 4, text: conMarcador(antes, `TANDA ${L.cic} · CIERRE DE LA TANDA\nCartas capturadas: ${nom(0)} ${e.capturadas[0]} · ${nom(1)} ${e.capturadas[1]}\nConteo: ${nom(0)} ${pts[0]} puntos · ${nom(1)} ${pts[1]} puntos`) });
             break;
           }
           case 'fin': {
@@ -165,7 +165,7 @@
         if (!eventos.length || (snap && snap.estado === 'fin' && !eventos.some(e => e && e.tipo === 'fin'))) return null; // nada que registrar (o una partida que ya terminó)
         L = nuevo(ctx, snap, ahora, true); // se empezó a registrar a mitad de la partida
         sincroniza(L, snap);
-        L.recs.push({ kind: 'aviso', cycle: L.cic, section: L.sec, text: `AVISO: este dispositivo empezó a registrar a mitad de la partida${snap ? ` (marcador ${marc(L.marc)}, ciclo ${L.cic}, sección ${L.sec})` : ''}: lo anterior no está en este registro.` });
+        L.recs.push({ kind: 'aviso', cycle: L.cic, section: L.sec, text: `AVISO: este dispositivo empezó a registrar a mitad de la partida${snap ? ` (marcador ${marc(L.marc)}, tanda ${L.cic}, sección ${L.sec})` : ''}: lo anterior no está en este registro.` });
         const fin = eventos.find(e => e && e.tipo === 'fin');
         if (fin) aplicar(L, [fin], null, ctx, ahora); // si esa tanda terminó la partida, se anota el resultado
         L.ult = ahora; guardar(L); return L;

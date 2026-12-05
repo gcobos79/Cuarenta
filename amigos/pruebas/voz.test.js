@@ -45,7 +45,7 @@ test('frases por evento: lo mío en segunda persona y lo del amigo en tercera; c
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'conteo', puntos: [0, 8] }, 0), ['Conteo de cartas: tu amigo suma 8 puntos.']);
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'conteo', puntos: [0, 0] }, 0), ['Nadie suma por conteo de cartas.']);
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'reparto', ciclo: 1, seccion: 1, repartidor: 0, comienza: 1 }, 0), ['Comienza el juego. Repartes tú y juega primero tu amigo.']);
-  assert.deepEqual(Voz.frasesDeEvento({ tipo: 'reparto', ciclo: 2, seccion: 1, repartidor: 0, comienza: 1 }, 1), ['Nuevo ciclo. Reparte tu amigo y juegas primero tú.']);
+  assert.deepEqual(Voz.frasesDeEvento({ tipo: 'reparto', ciclo: 2, seccion: 1, repartidor: 0, comienza: 1 }, 1), ['Nueva tanda. Reparte tu amigo y juegas primero tú.']);
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'fin', ganador: 0, motivo: 'abandono' }, 0), ['Tu amigo salió de la partida. Ganaste.']);
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'fin', ganador: 1, motivo: '40' }, 0), ['Tu amigo ganó la partida.']);
 });
