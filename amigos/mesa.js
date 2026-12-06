@@ -47,14 +47,16 @@
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const limpia = t => (t || '').replace(/[«»]/g, '').trim().replace(/\s+/g, ' ').slice(0, 20); // V2.51: el nombre nunca lleva « ni »
   // V2.59 — 2 o 4 jugadores. Con 4 (dos parejas) el asiento s es del equipo s % 2; marcador, cartas levantadas y partidas ganadas van por equipo.
-  // En pantalla: abajo tú, arriba tu compañero, y los dos rivales en la franja de en medio (a la izquierda el que juega antes que tú; a la derecha, el que juega después).
+  // En pantalla, igual que con 2: abajo tú y arriba UNA fila: la del jugador que tiene el turno o, cuando te toca a ti, la del que juega después de ti.
+  // Cada jugador tiene su número (asiento + 1 = orden de entrada a la sala = orden de juego).
   const nJug = () => { const D = V || E; return D ? (D.n || 2) : (modo === 'red' && S ? S.maximo : (modo === 'local' ? nLocal : 2)); };
   const cuatro = () => nJug() === 4;
   const equipoDe = s => (cuatro() ? s % 2 : s);
   const yo = () => (modo === 'red' ? S.asiento : (cuatro() ? ((V || E) ? (V || E).turn : 0) : 0)); // quién escucha y mira (prueba local: el de abajo; con 4, el que tiene el turno)
-  const abajo = () => yo(), arriba = () => (cuatro() ? (abajo() + 2) % 4 : 1 - abajo());
-  const izquierda = () => (abajo() + 3) % 4, derecha = () => (abajo() + 1) % 4; // solo con 4
-  const jugadorEn = dom => (dom === 0 ? abajo() : dom === 1 ? arriba() : dom === 2 ? izquierda() : derecha());
+  const abajo = () => yo();
+  const arriba = () => { if (!cuatro()) return 1 - abajo(); const D = V || E, t = D ? D.turn : -1; return t >= 0 && t !== abajo() ? t : (abajo() + 1) % 4; };
+  const jugadorEn = dom => (dom === 0 ? abajo() : arriba());
+  const numero = p => p + 1; // con 4: jugador 1, 2, 3 o 4
   const nom = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).nombre || 'Esperando…') : nombres[p]);
   const nomEq = t => (cuatro() ? `${nom(t)} y ${nom(t + 2)}` : nom(t)); // nombre del equipo (con 2 jugadores, el del jugador)
   const MAY = t => String(t).toLocaleUpperCase();
@@ -98,8 +100,12 @@
     const red = modo === 'red', D = V, jugando = !!D && D.estado === 'jugando';
     const n4 = cuatro(), miEq = red ? equipoDe(S.asiento) : -1;
     $('#n0').textContent = nomEq(0) + (miEq === 0 ? ' (tú)' : ''); $('#n1').textContent = nomEq(1) + (miEq === 1 ? ' (tú)' : '');
-    $('#e0').textContent = nom(jugadorEn(0)); $('#e1').textContent = nom(jugadorEn(1)) + (n4 ? ' · compañero' : '');
-    document.body.classList.toggle('cuatro', n4); $('#rivales').hidden = !n4 || !D;
+    if (n4) { // con 4: el nombre y el número de cada fila se ven también en el celular
+      const pa = jugadorEn(1), mio = abajo();
+      $('#e0').textContent = red ? `Tú · Jugador ${numero(mio)}` : `${nom(mio)} · Jugador ${numero(mio)}`;
+      $('#e1').textContent = `Jugador ${numero(pa)} · ${nom(pa)} · ${equipoDe(pa) === equipoDe(mio) ? 'compañero' : 'rival'}`;
+    } else { $('#e0').textContent = nom(jugadorEn(0)); $('#e1').textContent = nom(jugadorEn(1)); }
+    document.body.classList.toggle('cuatro', n4);
     const finVisible = !!D && D.estado === 'fin' && panelFin;
     document.body.classList.toggle('sin-mesa', !D || finVisible); // en el menú, el lobby y el panel de revancha no hay cartas: el tapete usa todo el espacio
     $('#config').hidden = !!modo; $('#lobby').hidden = !(red && !D); $('#estado').hidden = !D; $('#revancha').hidden = !finVisible; $('#mesa').hidden = finVisible;
@@ -111,7 +117,6 @@
     if (!D) {
       $('#p0').textContent = '00'; $('#p1').textContent = '00'; $('#c0').textContent = '00'; $('#c1').textContent = '00'; $('#mano0').innerHTML = ''; $('#mano1').innerHTML = ''; $('#mesa').innerHTML = '';
       ['sc0', 'sc1'].forEach(i => $('#' + i).classList.remove('activo')); ['.fila.yo', '.fila.opp'].forEach(s => $(s).classList.remove('su-turno', 'sin-turno'));
-      $('#rvIzq').innerHTML = ''; $('#rvDer').innerHTML = '';
       avisoFijo = !modo ? '' : (red ? (S.anfitrion ? (S.maximo === 4 ? 'Cuando entren tus 3 amigos, pulsa COMENZAR.' : 'Cuando entre tu amigo, pulsa COMENZAR.') : 'Esperando a que el anfitrión comience la partida.') : '');
       $('#aviso').textContent = avisoFijo; turnoMioAntes = false;
     } else {
@@ -129,15 +134,10 @@
         $(dom === 0 ? '.fila.yo' : '.fila.opp').classList.toggle('sin-turno', jugando && D.turn !== p);
       });
       [0, 1].forEach(t => $('#sc' + t).classList.toggle('activo', jugando && equipoDe(D.turn) === t));
-      if (n4) [[2, '#rvIzq'], [3, '#rvDer']].forEach(([dom, sel]) => { // los dos rivales: nombre y cartas boca abajo (con «ver», de frente en la prueba local)
-        const p = jugadorEn(dom), turno = jugando && D.turn === p, cara = !red && ver;
-        $(sel).className = 'rival' + (turno ? ' su-turno' : '') + (jugando && !turno ? ' sin-turno' : '');
-        $(sel).innerHTML = `<span class="rv-nom">${dom === 2 ? '◀ ' : ''}${esc(nom(p))}${dom === 3 ? ' ▶' : ''}</span><div class="mano rv-mano" id="mano${dom}">${D.hands[p].map(c => cara ? cartaHTML(c) : dorsoHTML).join('')}</div>`;
-      });
       $('#mesa').innerHTML = D.table.map(c => cartaHTML(c, c.id === ultimaCartaId ? ' ultima' : '')).join('');
       // una sola línea arriba del tapete: ciclo, sección y a quién le toca (lo propio en dorado)
       const mio = jugando && (red ? D.turn === S.asiento : false);
-      const quien = jugando ? ` · <b class="quien${mio ? ' mio' : ''}">${mio ? '¡TU TURNO!' : (red ? (n4 ? RELOJ + ' ' + esc(MAY(nom(D.turn))) : RELOJ) : 'TURNO DE ' + esc(MAY(nom(D.turn))))}</b>` : '';
+      const quien = jugando ? `${n4 ? '<br>' : ' · '}<b class="quien${mio ? ' mio' : ''}">${mio ? '¡TU TURNO!' : (red ? (n4 ? `${RELOJ} ESPERANDO LA JUGADA DE: ${esc(MAY(nom(D.turn)))} (${numero(D.turn)})` : RELOJ) : 'TURNO DE ' + esc(MAY(nom(D.turn))) + (n4 ? ` (${numero(D.turn)})` : ''))}</b>` : '';
       $('#estado').innerHTML = `Tanda ${D.cycle} · Sección ${D.section}/${n4 ? 2 : 4}${quien}`;
       if (red && jugando) {
         const riv = S.jugadores.find(j => j.id !== S.id && S.conectados.length && !S.conectados.includes(j.id));
@@ -172,10 +172,11 @@
     $('#lobby .lb-ayuda').textContent = S.maximo === 4 ? 'Dile a tus 3 amigos que entren a Amigos y escriban este código.' : 'Dile a tu amigo que entre a Amigos y escriba este código.';
     $('#lbJugadores').innerHTML = Array.from({ length: S.maximo }, (_, i) => {
       const j = S.jugadores.find(x => x.asiento === i);
-      const par = S.maximo === 4 ? `<small class="pareja">Pareja ${i % 2 + 1}</small>` : ''; // con 4: asientos 1.º y 3.º contra 2.º y 4.º
-      if (!j) return `<li class="vacio">${par}Esperando a un amigo…</li>`;
+      const par = S.maximo === 4 ? `<small class="pareja">Pareja ${i % 2 + 1}</small>` : ''; // con 4: jugadores 1 y 3 contra 2 y 4
+      const num = S.maximo === 4 ? `<b class="num">${i + 1}</b>` : ''; // número de jugador = orden de juego
+      if (!j) return `<li class="vacio">${num}${par}Esperando a un amigo…</li>`;
       const on = !S.conectados.length || S.conectados.includes(j.id);
-      return `<li>${par}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${i === 0 ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
+      return `<li>${num}${par}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${i === 0 ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
     }).join('');
     const o = S.opciones || {}; $('#lbOpciones').textContent = `${S.maximo === 4 ? '4 jugadores, por parejas · ' : ''}Reglas: ${o.rule38 ? '38 que no juegan' : 'sin 38'} · ${o.falta4 ? '4 de falta' : 'sin 4 de falta'}`;
   }
@@ -262,7 +263,7 @@
     return `${MAY(nom(e.jugador))}\n${que}\n+${e.puntos} PUNTOS`; // con 4 también se nombra a quien jugó
   };
   async function animar(jug) { // sobre lo que se ve ahora (V): sale de la mano, viaja a la mesa y se levantan las cartas
-    const dom = [0, 1, 2, 3].find(d => jugadorEn(d) === jug.jugador), mano = $('#mano' + dom);
+    const dom = [0, 1].find(d => jugadorEn(d) === jug.jugador), mano = dom === undefined ? null : $('#mano' + dom);
     if (!mano) return;
     try { await Efectos.animarJugada({ carta: jug.carta, captura: jug.captura, mano, pila: $('#sc' + equipoDe(jug.jugador)), mesa: $('#mesa'), vivo: () => !!modo, ajustar: ajustarMesa }); }
     catch (e) { console.error(e); document.querySelectorAll('.card.flight').forEach(x => x.remove()); }

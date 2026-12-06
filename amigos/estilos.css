@@ -342,18 +342,13 @@ html body .card.foto>*{visibility:hidden!important}
 @media (prefers-reduced-motion:reduce){#btnCrear::after,#btnUnirme::after,#principal::after{animation:none!important;display:none!important}}
 /* texto de guía del campo del código: gris */
 #codigoSala::placeholder{color:#8e96a3;opacity:1}
-/* V2.59 — partida de 4 (dos parejas): arriba el compañero; en esta franja, los dos rivales (izquierda: juega antes que tú; derecha: después) */
-.rivales{display:flex;justify-content:space-between;gap:8px;margin:2px 0 0}
-.rivales[hidden]{display:none}
-.rival{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 4px;border:1px solid #a8875455;border-radius:10px;background:#0a1a3366;transition:border-color .25s,box-shadow .25s,opacity .3s}
-.rival.su-turno{border-color:var(--oro-claro);box-shadow:0 0 10px #f0d9a955}
-.rival.sin-turno{opacity:.6}
-.rival .rv-nom{font:700 10px "DM Sans",sans-serif;letter-spacing:.1em;color:#e8d3a6;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rival .rv-mano{--ch:34px;--cw:calc(var(--ch)*.7);min-height:var(--ch);gap:2px;flex:none}
-.rival .rv-mano .card{box-shadow:0 2px 4px #0008}
-body.sin-mesa .rivales{display:none}
+/* V2.59 — partida de 4 (dos parejas): la mesa es igual que la de 2; el nombre y el número de cada fila se ven también en el celular */
+body.cuatro .etq{display:block;max-width:none;text-align:center;font-size:10px;letter-spacing:.1em;color:#e8d3a6}
+body.cuatro .fila.yo .etq{order:2;margin-top:2px}
+.lb-jugadores .num{flex:0 0 auto;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#c9a45c;color:#1a1712;font:800 12px "DM Sans",sans-serif}
 .lb-jugadores .pareja{flex:0 0 auto;font:600 9px "DM Sans",sans-serif;letter-spacing:.12em;color:#bba27b;text-transform:uppercase;border:1px solid #bba27b66;border-radius:6px;padding:1px 5px}
 .config .opc.jugadores .jug-opc{display:flex;gap:14px}
 .config .opc.jugadores label{display:flex;align-items:center;gap:5px;cursor:pointer}
 .config .opc.jugadores input{width:18px;height:18px;accent-color:#c9a45c}
 .config .solo4[hidden]{display:none}
+body.cuatro .estado .reloj{width:14px;height:19px;margin:-4px 4px -3px 0}
