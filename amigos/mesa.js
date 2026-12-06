@@ -237,7 +237,7 @@
     try {
       const r = await Historial.listar(claveAdmin, histDias, sinAdmin()), act = r.actuales || [], par = r.partidas || [];
       if (!$('#histLista')) return;
-      let h = `<h4>JUEGOS ACTUALES (${act.length})</h4>` + (act.length ? act.map(a => `<div class="fila-h actual"><span class="cuando">Sala ${esc(a.codigo)}</span><span class="quien">${esc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${esc(a.jugador2)}</span><span class="extra">Tanda ${a.ciclo || 1} · sección ${a.seccion || 1}/4 · en juego</span></div>`).join('') : '<p class="vacio">No hay juegos en curso.</p>');
+      let h = `<h4>JUEGOS ACTUALES (${act.length})</h4>` + (act.length ? act.map(a => `<div class="fila-h actual"><span class="cuando">Sala ${esc(a.codigo)}</span><span class="quien">${esc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${esc(a.jugador2)}</span><span class="extra">Tanda ${a.ciclo || 1} · sección ${a.seccion || 1}/${a.maximo === 4 ? 2 : 4} · en juego</span></div>`).join('') : '<p class="vacio">No hay juegos en curso.</p>');
       h += `<h4>ANTERIORES (${par.length})</h4>` + (par.length ? par.map(p => `<div class="fila-h"><span class="cuando">${fechaCorta(p.fecha)} · ${esc(p.hora)}</span><span class="quien">${esc(p.jugador1)} <b>${p.puntaje1}</b> – <b>${p.puntaje2}</b> ${esc(p.jugador2)}</span><span class="extra">Ganó ${esc(p.ganador)}${motivoTxt(p)}${p.nivel ? ` · Nivel ${esc(p.nivel)}` : ''}</span></div>`).join('') : '<p class="vacio">No hay partidas terminadas en este periodo.</p>');
       lista.innerHTML = h;
     } catch (e) {
@@ -301,8 +301,8 @@
   // V2.55: registro de la última partida en línea, solo en este dispositivo (ver registro.js). Nunca puede frenar ni cambiar el juego: cualquier fallo se ignora.
   const REG = (typeof Registro !== 'undefined') ? Registro.crear({ almacen: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   function anotarRegistro(eventos, snap) {
-    if (!REG || modo !== 'red' || !S || S.maximo === 4) return; // el registro de la última partida es solo de la partida de 2
-    try { REG.anotar(eventos, snap, { yo: S.asiento, codigo: S.codigo, nombres: [nom(0), nom(1)] }); } catch (e) { console.error(e); }
+    if (!REG || modo !== 'red' || !S) return;
+    try { REG.anotar(eventos, snap, S.maximo === 4 ? { yo: S.asiento, codigo: S.codigo, n: 4, nombres: [0, 1, 2, 3].map(nom) } : { yo: S.asiento, codigo: S.codigo, nombres: [nom(0), nom(1)] }); } catch (e) { console.error(e); }
   }
   function encolarEv(eventos, snap) { anotarRegistro(eventos, snap); pendEv++; return serieEv(async () => { try { await procesar(eventos, snap, pendEv > 1); } finally { pendEv--; if (pendEv === 0) preguntarRonda(); } }); }
   function avisarTurno() { // un sonido suave cuando te toca jugar (solo en línea)

@@ -1092,8 +1092,8 @@ body .score .score-line .cl:last-child strong{color:#bcd7f5!important}
 /* V1.03.149 — TAPETE POR NIVEL: Normal = verde (el de siempre) · Avanzado = nogal con filo dorado · Experto = vino tinto · Leyenda = su imagen (más arriba). El fondo de la mesa (.board) acompaña el tono. */
 html[data-nivel="2"] body .felt{border-color:#c9a45c!important;background:radial-gradient(ellipse,#7a5535,#573a25 58%,#37230f)!important;box-shadow:inset 0 0 40px #1c0f06b3,inset 0 0 0 2px #c9a45c55,0 9px 22px #0009!important}
 html[data-nivel="2"] body .board{background:linear-gradient(145deg,#221710,#100b07)!important}
-html[data-nivel="3"] body .felt{border-color:#a98550!important;background:radial-gradient(ellipse,#7e2438,#581829 58%,#350f1a)!important;box-shadow:inset 0 0 40px #12040acc,0 9px 22px #0009!important}
-html[data-nivel="3"] body .board{background:linear-gradient(145deg,#230f15,#10070a)!important}
+html[data-nivel="3"] body .felt{border-color:#a98550!important;background:radial-gradient(ellipse,#d9826e,#b45d4c 58%,#7a3529)!important;box-shadow:inset 0 0 40px #3a1209cc,0 9px 22px #0009!important} /* V1.03.171: Experto en salmón (antes vino tinto) */
+html[data-nivel="3"] body .board{background:linear-gradient(145deg,#2a1410,#120807)!important}
 }
 /* V1.03.69 — botón CON AMIGOS: una luz dorada con estela de cometa da una vuelta al marco cada 6 s */
 @property --luz-giro{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -1221,8 +1221,8 @@ html body .card.foto>*{visibility:hidden!important}
 /* V1.03.149 — mismo tapete por nivel en PC y tabletas (el celular lo tiene en su bloque propio, más arriba). Leyenda queda como estaba. */
 html[data-nivel="2"] .felt{background:radial-gradient(ellipse,#7a5535,#573a25 58%,#37230f);border-color:#c9a45c;box-shadow:inset 0 0 40px #1c0f06b3,inset 0 0 0 2px #c9a45c55,0 9px 22px #0009}
 html[data-nivel="2"] .board{background:linear-gradient(145deg,#221710,#100b07)}
-html[data-nivel="3"] .felt{background:radial-gradient(ellipse,#7e2438,#581829 58%,#350f1a);border-color:#a98550;box-shadow:inset 0 0 40px #12040acc,0 9px 22px #0009}
-html[data-nivel="3"] .board{background:linear-gradient(145deg,#230f15,#10070a)}
+html[data-nivel="3"] .felt{background:radial-gradient(ellipse,#d9826e,#b45d4c 58%,#7a3529);border-color:#a98550;box-shadow:inset 0 0 40px #3a1209cc,0 9px 22px #0009}
+html[data-nivel="3"] .board{background:linear-gradient(145deg,#2a1410,#120807)}
 /* ===== V1.03.155 — HISTÓRICOS reestructurado: pestañas, periodo y filtros comunes, tarjetas desplegables ===== */
 #panelHist{--hx-card:#18231b;--hx-card2:#1f2e23;--hx-line:#bca16d33;--hx-line2:#bca16d77;--hx-gold:#f0d9a9;--hx-txt:#f3e8d2;--hx-mut:#b8aa8e;--hx-win:#58c98b;--hx-don:#e8806d;--hx-neu:#a9b9d6;--hx-ami:#7fb2ee}
 #panelHist [hidden]{display:none!important}
@@ -4138,7 +4138,7 @@ function hxTarjeta(p){
 }
 function hxPanelPar(rows){
  let h='';const vivos=hxVivos();
- if(vivos.length)h+=`<h4 class="hx-h">EN VIVO <small>${vivos.length}</small></h4>`+vivos.map(a=>`<div class="hx-vivo"><div class="t"><i></i>SALA ${hdbEsc(a.codigo)}</div>${hdbEsc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${hdbEsc(a.jugador2)}<br><small>Tanda ${a.ciclo||1} · sección ${a.seccion||1}/4</small></div>`).join('');
+ if(vivos.length)h+=`<h4 class="hx-h">EN VIVO <small>${vivos.length}</small></h4>`+vivos.map(a=>`<div class="hx-vivo"><div class="t"><i></i>SALA ${hdbEsc(a.codigo)}</div>${hdbEsc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${hdbEsc(a.jugador2)}<br><small>Tanda ${a.ciclo||1} · sección ${a.seccion||1}/${a.maximo===4?2:4}</small></div>`).join('');
  if(!rows.length)return h+hxVacio('📭','No hay partidas con este filtro.','Prueba con un periodo más largo o quita los filtros.',`<div class="hx-btns" style="margin-top:12px"><button type="button" class="hx-btn" data-hx="dias" data-d="0">VER TODAS LAS FECHAS</button></div>`);
  const tot={};rows.forEach(p=>{const t=tot[p.dia]=tot[p.dia]||{n:0,g:0,d:0};t.n++;if(p.solo){p.donGana?t.d++:t.g++}});
  let dia='';
@@ -4206,12 +4206,13 @@ function hxPanelCom(){
    (mismo origen) y se muestra, con el mismo visor de registros de Solo, a quien lleva « » en el nombre o la clave de dueño (.solo-rev). */
 const AMI_KEY='donBarajonAmigosUltimaV1';
 function amiLeer(){try{const o=JSON.parse(localStorage.getItem(AMI_KEY)||'null');return o&&o.v===1&&Array.isArray(o.recs)&&Array.isArray(o.nombres)&&Array.isArray(o.marc)?o:null}catch(e){return null}}
-function amiTitulo(L){return`${L.nombres[0]} ${L.marc[0]} – ${L.marc[1]} ${L.nombres[1]}`}
+function amiEq(L,t){return L.n===4?`${L.nombres[t]} y ${L.nombres[t+2]}`:L.nombres[t]} // V1.03.171: partidas de 4 de Amigos (V2.59), por parejas
+function amiTitulo(L){return`${amiEq(L,0)} ${L.marc[0]} – ${L.marc[1]} ${amiEq(L,1)}`}
 function amiEstado(L){
  if(L.estado!=='fin')return'sin terminar (en curso o se cerró antes del final)';
- const g=L.ganador===0||L.ganador===1?L.nombres[L.ganador]:'';
+ const g=L.ganador===0||L.ganador===1?amiEq(L,L.ganador):'';
  if(!g)return'terminada';
- return`ganó ${g}${L.motivo==='abandono'?' porque '+L.nombres[1-L.ganador]+' salió':L.motivo==='cuatro'?' por cuatro iguales':''}`;
+ return`${L.n===4?'ganaron':'ganó'} ${g}${L.motivo==='abandono'?(L.n===4?' porque salió un jugador de '+amiEq(L,1-L.ganador):' porque '+L.nombres[1-L.ganador]+' salió'):L.motivo==='cuatro'?' por cuatro iguales':''}`;
 }
 function amiNotas(L){return[L.parcial?'registro parcial (empezó a mitad de la partida)':'',L.incompleto&&!L.parcial?'con jugadas faltantes':''].filter(Boolean)}
 function amiCuando(L){const d=new Date(L.inicio);return isFinite(d)?`${hxDM(d)} · ${hxHM(d)}`:''}

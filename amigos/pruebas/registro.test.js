@@ -265,3 +265,23 @@ test('un registro guardado con otra forma se ignora', () => {
   assert.equal(Registro.crear({ almacen }).leer(), null);
   almacen.setItem(Registro.CLAVE, 'no es json'); assert.equal(Registro.crear({ almacen }).leer(), null);
 });
+test('V2.59: registro de una partida de 4 jugadores (marcador por pareja, solo la mano propia)', () => {
+  const Reglas = require('../reglas.js'), Registro = require('../registro.js');
+  const mem = {}; const almacen = { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  const R = Registro.crear({ almacen, reloj: () => 1700000000000 });
+  const E = Reglas.nueva({ rnd: Reglas.semilla(21), jugadores: 4, dealer: 0 }), elige = Reglas.semilla(4);
+  const ctx = { yo: 1, codigo: 'ABC', n: 4, nombres: ['Ana', 'Beto', 'Carla', 'Dani'] };
+  let L = R.anotar(E.eventosIniciales, JSON.parse(JSON.stringify(E)), ctx);
+  const propia = E.hands[1].map(c => c.rank + c.suit).join(' ');
+  while (E.estado === 'jugando') {
+    const p = E.turn, c = E.hands[p][0], n = Reglas.opciones(E, p, c.id).length;
+    const r = Reglas.jugar(E, p, c.id, n > 1 ? 0 : undefined, elige);
+    L = R.anotar(r.eventos, JSON.parse(JSON.stringify(E)), ctx);
+  }
+  assert.equal(L.n, 4); assert.equal(L.estado, 'fin'); assert.equal(L.incompleto, false);
+  assert.deepEqual(L.marc, E.score);
+  assert.match(L.recs[0].text, /Parejas: Ana y Carla contra Beto y Dani/);
+  const mano = L.recs.find(x => x.kind === 'mano'); assert.match(mano.text, /MANO DE BETO/);
+  assert.equal(mano.text.split('MANO DE BETO: ')[1], propia); // solo la mano propia, nunca la de los demás
+  assert.match(L.recs.at(-1).text, /GANADORES: (Ana y Carla|Beto y Dani)/);
+});

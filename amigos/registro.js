@@ -26,6 +26,10 @@
     function borrar() { try { almacen.removeItem(CLAVE); } catch (e) { } }
 
     function nombresDe(ctx) { // sin repetir: si los dos jugadores se llaman igual, se distinguen por su lugar
+      if (ctx.n === 4) { // V2.59: partida de 4 (asientos 0 y 2 contra 1 y 3)
+        const v = [0, 1, 2, 3].map(i => String((ctx.nombres || [])[i] || '').trim() || 'Jugador ' + (i + 1));
+        return v.map((x, i) => (v.filter(y => y === x).length > 1 ? x + ' (' + (i + 1) + ')' : x));
+      }
       let a = String((ctx.nombres || [])[0] || '').trim() || 'Jugador 1', b = String((ctx.nombres || [])[1] || '').trim() || 'Jugador 2';
       if (a === b) { a += ' (1)'; b += ' (2)'; }
       return [a, b];
@@ -37,8 +41,10 @@
         inicio: ahora, ult: ahora, fin: null, estado: 'jugando', ganador: null, motivo: '', parcial: !!parcial, incompleto: !!parcial,
         marc: [0, 0], cic: 1, sec: 1, turno: 0, mesa: [], lev: [0, 0], pend: [], recs: []
       };
+      if (ctx.n === 4) L.n = 4;
       const reglas = `Reglas: «38 que no juegan»: ${L.opts.rule38 ? 'activada' : 'desactivada'} · «4 de falta»: ${L.opts.falta4 ? 'activada' : 'desactivada'}`;
-      const quien = `Jugadores: ${nombres[0]} y ${nombres[1]}\nRegistro de ${nombres[ctx.yo]}: sus cartas y las que juega el otro jugador.`;
+      const quien = ctx.n === 4 ? `Parejas: ${nombres[0]} y ${nombres[2]} contra ${nombres[1]} y ${nombres[3]}\nRegistro de ${nombres[ctx.yo]}: sus cartas y las que juegan los demás.`
+        : `Jugadores: ${nombres[0]} y ${nombres[1]}\nRegistro de ${nombres[ctx.yo]}: sus cartas y las que juega el otro jugador.`;
       L.recs.push({ kind: 'header', text: `${parcial ? 'REGISTRO PARCIAL' : 'NUEVO JUEGO'} · AMIGOS\n${quien}\n${reglas}${L.codigo ? '\nSala: ' + L.codigo : ''}\nFecha y hora de inicio: ${fechaTxt(ahora)}` });
       return L;
     }
@@ -57,6 +63,9 @@
       const nom = p => L.nombres[p] || ('Jugador ' + (p + 1));
       const linea = () => `TANDA ${L.cic} · SECCIÓN ${L.sec}`;
       const sumaMarc = (p, n) => { if (p === 0 || p === 1) L.marc[p] += n | 0; };
+      // V2.59: con 4, marcador y cartas levantadas van por pareja; los avisos traen «equipo»
+      const cuatro = L.n === 4, eq = e => (e.equipo === 0 || e.equipo === 1 ? e.equipo : (cuatro ? e.jugador % 2 : e.jugador));
+      const nomEq = t => (cuatro ? `${nom(t)} y ${nom(t + 2)}` : nom(t)), quienDe = e => (e.equipo === 0 || e.equipo === 1 ? nomEq(e.equipo) : nom(e.jugador));
       const mov = (texto, extra) => L.recs.push(Object.assign({ kind: 'move', cycle: L.cic, section: L.sec, text: texto }, extra || {}));
       const conMarcador = (antes, texto) => `${texto}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}`;
       let hueco = false; // un conteo que no cuadra con lo levantado: faltan jugadas
@@ -65,14 +74,14 @@
         switch (e.tipo) {
           case 'rebaraja': {
             const l = [];
-            [0, 1].forEach(p => { if (e.ronda && e.ronda[p]) l.push('ronda de ' + nom(p)); });
+            (e.ronda || []).forEach((x, p) => { if (x) l.push('ronda de ' + nom(p)); });
             if (e.cuatro) l.push('cuatro iguales en una mano');
-            if (e.coincidencias) l.push('coincidencias entre los dos jugadores');
+            if (e.coincidencias) l.push(cuatro ? 'coincidencias entre dos jugadores rivales' : 'coincidencias entre los dos jugadores');
             if (l.length) L.pend.push('BARAJADO: se encontró ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0]) + ' (bandera en 0) y se barajó de nuevo.');
             break;
           }
           case 'cincuenta': { // V2.58: regla 50-50
-            L.pend.push('50-50: la sección 1 traía 3 coincidencias entre los dos jugadores; ' + (e.si ? (e.cambio ? 'el sorteo dijo sí y se cambió una carta.' : 'el sorteo dijo sí, pero no había un cambio posible.') : 'el sorteo dijo no y no se cambió nada.'));
+            L.pend.push('50-50: la sección 1 traía 3 coincidencias entre ' + (cuatro ? 'dos jugadores rivales' : 'los dos jugadores') + '; ' + (e.si ? (e.cambio ? 'el sorteo dijo sí y se cambió una carta.' : 'el sorteo dijo sí, pero no había un cambio posible.') : 'el sorteo dijo no y no se cambió nada.'));
             break;
           }
           case 'reparto': {
@@ -91,53 +100,55 @@
           }
           case 'jugada': {
             const antes = L.marc.slice(), c = e.carta, tomadas = e.captura || [], pts = e.puntos | 0;
-            L.turno++; sumaMarc(e.jugador, pts);
+            L.turno++; sumaMarc(eq(e), pts);
             if (tomadas.length) { const ids = tomadas.map(x => x.id); L.mesa = L.mesa.filter(x => ids.indexOf(x.id) < 0); } else L.mesa.push({ id: c.id, t: carta(c) });
-            if (L.lev && tomadas.length) L.lev[e.jugador] += tomadas.length + 1;
+            if (L.lev && tomadas.length) L.lev[eq(e)] += tomadas.length + 1;
             const limpiaPts = e.limpia ? Math.max(0, pts - (e.caida ? 2 : 0)) : 0;
             const mesa = L.mesa.length ? `Cartas que quedan en la mesa: ${L.mesa.map(x => x.t).join(', ')}.` : 'La mesa queda vacía.';
-            const total = (L.lev && tomadas.length) ? `\nTotal levantado: ${L.lev[e.jugador]}.` : '';
+            const total = (L.lev && tomadas.length) ? `\nTotal levantado${cuatro ? ' por ' + nomEq(eq(e)) : ''}: ${L.lev[eq(e)]}.` : '';
             mov(`TANDA ${L.cic} · SECCIÓN ${L.sec} · TURNO ${L.turno}\nJUGADOR: ${nom(e.jugador)}\nCARTA JUGADA: ${carta(c)}\nCARTAS CAPTURADAS: ${tomadas.length ? tomadas.map(carta).join(', ') : 'ninguna'}\nCANTIDAD LEVANTADA: ${tomadas.length ? tomadas.length + 1 : 0}\nCAÍDA: ${e.caida ? 'SÍ (+2)' : 'NO'} · LIMPIA: ${e.limpia ? (limpiaPts ? 'SÍ (+2)' : 'SÍ (sin puntos: 38 que no juegan)') : 'NO'}\nPUNTOS DE LA JUGADA: ${pts}\nMARCADOR ANTES: ${marc(antes)} · MARCADOR DESPUÉS: ${marc(L.marc)}\n${mesa}${total}`,
               { p: e.jugador, c: c.id, t: tomadas.map(x => x.id), ca: !!e.caida, li: !!e.limpia, pt: pts, sc: L.marc.slice() });
             break;
           }
           case 'ronda': {
-            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
+            const antes = L.marc.slice(); sumaMarc(eq(e), e.puntos);
             mov(conMarcador(antes, `${linea()}\n${nom(e.jugador)} CONFIRMA RONDA de ${e.valor}: +${e.puntos | 0} puntos`));
             break;
           }
           case 'bonoRonda': {
-            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
-            mov(conMarcador(antes, `${linea()}\nCAÍDA SOBRE LA RONDA de ${nom(1 - e.jugador)}: ${nom(e.jugador)} gana el bono de +${e.puntos | 0} puntos`));
+            const antes = L.marc.slice(); sumaMarc(eq(e), e.puntos);
+            mov(conMarcador(antes, cuatro ? `${linea()}\nCAÍDA SOBRE LA RONDA de ${nom(e.dueno)}: ${nom(e.jugador)} gana el bono de +${e.puntos | 0} puntos para ${nomEq(e.equipo)}`
+              : `${linea()}\nCAÍDA SOBRE LA RONDA de ${nom(1 - e.jugador)}: ${nom(e.jugador)} gana el bono de +${e.puntos | 0} puntos`));
             break;
           }
           case 'falta4': {
-            const antes = L.marc.slice(); sumaMarc(e.jugador, e.puntos);
+            const antes = L.marc.slice(); sumaMarc(eq(e), e.puntos);
+            if (cuatro) { mov(conMarcador(antes, `TANDA ${L.cic} · SECCIÓN 1\n4 DE FALTA\n${nomEq(e.equipo)} cobran ${e.puntos | 0} puntos porque ${nomEq(1 - e.equipo)} (reparte ${nom(e.repartidor)}) no levantaron ninguna carta en la primera mano.`)); break; }
             mov(conMarcador(antes, `TANDA ${L.cic} · SECCIÓN 1\n4 DE FALTA\n${nom(e.jugador)} cobra ${e.puntos | 0} puntos porque ${nom(e.repartidor)} no levantó ninguna carta en la primera mano.`));
             break;
           }
           case 'llega38':
-            mov(`${linea()}\n38 QUE NO JUEGAN\n${nom(e.jugador)} llegó a 38: ahora solo una caída le da la victoria.`);
+            mov(`${linea()}\n38 QUE NO JUEGAN\n${quienDe(e)} ${cuatro ? 'llegaron' : 'llegó'} a 38: ahora solo una caída le da la victoria.`);
             break;
           case 'bloqueo38': {
             const src = FUENTE38[e.por] || 'los puntos';
-            mov(`${linea()}\n38 QUE NO JUEGAN\n${nom(e.jugador)} tiene 38: ${src} no ${/^los /.test(src) ? 'suman' : 'suma'} ${e.puntos | 0} puntos. Necesita una caída para ganar.`);
+            mov(`${linea()}\n38 QUE NO JUEGAN\n${quienDe(e)} ${cuatro ? 'tienen' : 'tiene'} 38: ${src} no ${/^los /.test(src) ? 'suman' : 'suma'} ${e.puntos | 0} puntos. Necesita una caída para ganar.`);
             break;
           }
           case 'conteo': {
             const antes = L.marc.slice(), pts = [e.puntos[0] | 0, e.puntos[1] | 0];
-            eventos.slice(i + 1).forEach(x => { if (x && x.tipo === 'bloqueo38' && x.por === 'conteo' && (x.jugador === 0 || x.jugador === 1)) pts[x.jugador] = 0; }); // con 38 el conteo no suma
+            eventos.slice(i + 1).forEach(x => { if (x && x.tipo === 'bloqueo38' && x.por === 'conteo') { const t = eq(x); if (t === 0 || t === 1) pts[t] = 0; } }); // con 38 el conteo no suma
             sumaMarc(0, pts[0]); sumaMarc(1, pts[1]);
             if (L.lev && (L.lev[0] !== e.capturadas[0] || L.lev[1] !== e.capturadas[1])) hueco = true;
-            L.recs.push({ kind: 'cycle', cycle: L.cic, section: 4, text: conMarcador(antes, `TANDA ${L.cic} · CIERRE DE LA TANDA\nCartas capturadas: ${nom(0)} ${e.capturadas[0]} · ${nom(1)} ${e.capturadas[1]}\nConteo: ${nom(0)} ${pts[0]} puntos · ${nom(1)} ${pts[1]} puntos`) });
+            L.recs.push({ kind: 'cycle', cycle: L.cic, section: 4, text: conMarcador(antes, `TANDA ${L.cic} · CIERRE DE LA TANDA\nCartas capturadas: ${nomEq(0)} ${e.capturadas[0]} · ${nomEq(1)} ${e.capturadas[1]}\nConteo: ${nomEq(0)} ${pts[0]} puntos · ${nomEq(1)} ${pts[1]} puntos`) });
             break;
           }
           case 'fin': {
             if (Array.isArray(e.puntos)) L.marc = [e.puntos[0] | 0, e.puntos[1] | 0];
             const g = e.ganador === 0 || e.ganador === 1 ? e.ganador : null;
-            const motivo = e.motivo === 'abandono' ? (g === null ? 'la partida se interrumpió' : `porque ${nom(1 - g)} salió de la partida`) : (MOTIVO[e.motivo] || '');
+            const motivo = e.motivo === 'abandono' ? (g === null ? 'la partida se interrumpió' : (cuatro ? `porque un jugador de ${nomEq(1 - g)} salió de la partida` : `porque ${nom(1 - g)} salió de la partida`)) : (MOTIVO[e.motivo] || '');
             L.estado = 'fin'; L.ganador = g; L.motivo = e.motivo || ''; L.fin = ahora;
-            L.recs.push({ kind: 'result', text: `GANADOR: ${g === null ? '—' : nom(g)}\nMARCADOR FINAL: ${L.marc[0]} – ${L.marc[1]}${motivo ? '\nMOTIVO: ' + motivo : ''}\nFecha y hora de finalización: ${fechaTxt(ahora)}` });
+            L.recs.push({ kind: 'result', text: `${cuatro ? 'GANADORES' : 'GANADOR'}: ${g === null ? '—' : nomEq(g)}\nMARCADOR FINAL: ${L.marc[0]} – ${L.marc[1]}${motivo ? '\nMOTIVO: ' + motivo : ''}\nFecha y hora de finalización: ${fechaTxt(ahora)}` });
             break;
           }
           default: break; // rondaConfirmada y ciclo no añaden nada que no esté ya en las demás líneas
@@ -159,7 +170,7 @@
     // snap es el estado ya actualizado; solo se leen de él lo público y snap.hands[yo]. Con snap = null (el que sale de la partida) no se compara nada.
     function anotar(eventos, snap, ctx) {
       eventos = Array.isArray(eventos) ? eventos : [];
-      if (!ctx || (ctx.yo !== 0 && ctx.yo !== 1)) return null;
+      if (!ctx || !Number.isInteger(ctx.yo) || ctx.yo < 0 || ctx.yo >= (ctx.n === 4 ? 4 : 2)) return null;
       const ahora = reloj();
       let L = leer();
       const inicia = eventos.some(e => e && e.tipo === 'reparto' && e.ciclo === 1 && e.seccion === 1);
