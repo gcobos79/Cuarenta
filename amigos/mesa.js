@@ -48,7 +48,7 @@
   const limpia = t => (t || '').replace(/[«»]/g, '').trim().replace(/\s+/g, ' ').slice(0, 20); // V2.51: el nombre nunca lleva « ni »
   // V2.59 — 2 o 4 jugadores. Con 4 (dos parejas) el asiento s es del equipo s % 2; marcador, cartas levantadas y partidas ganadas van por equipo.
   // En pantalla, igual que con 2: abajo tú y arriba UNA fila: la del jugador que tiene el turno o, cuando te toca a ti, la del que juega después de ti.
-  // Cada jugador tiene su número (asiento + 1 = orden de entrada a la sala = orden de juego).
+  // Cada jugador tiene su número (asiento + 1 = orden de juego; al entrar, el orden de entrada, que el anfitrión puede cambiar en la sala de espera).
   const nJug = () => { const D = V || E; return D ? (D.n || 2) : (modo === 'red' && S ? S.maximo : (modo === 'local' ? nLocal : 2)); };
   const cuatro = () => nJug() === 4;
   const equipoDe = s => (cuatro() ? s % 2 : s);
@@ -167,17 +167,80 @@
     while (f.scrollHeight > f.clientHeight + 1 && h > 40) { h *= .95; m.style.setProperty('--ch', h.toFixed(1) + 'px'); }
   }
   window.addEventListener('resize', () => { if (window.Mesa) Mesa.dibujar(); });
+  // V2.59 — parejas en la sala de espera de 4: antes de COMENZAR, el anfitrión toca dos nombres (o arrastra uno sobre otro) y se cambian de lugar.
+  // Las parejas son los asientos 1 y 3 contra 2 y 4 (equipo = asiento % 2), así que cambiar de lugar es cambiar de pareja. Las reglas no cambian.
+  let lbElegido = -1, lbArrastre = null;
+  const puedeOrdenar = () => modo === 'red' && !!S && S.anfitrion && S.maximo === 4 && !E;
+  function intercambiar(a, b) {
+    lbElegido = -1;
+    if (!puedeOrdenar() || a === b || a < 0 || b < 0) { dibujar(); return; }
+    serie(async () => {
+      if (!puedeOrdenar()) return;
+      const ja = S.jugadores.find(j => j.asiento === a), jb = S.jugadores.find(j => j.asiento === b);
+      if (!ja && !jb) { dibujar(); return; }
+      if (ja) ja.asiento = b; if (jb) jb.asiento = a;
+      S.jugadores.sort((x, y) => x.asiento - y.asiento);
+      { const yoJ = S.jugadores.find(j => j.id === S.id); if (yoJ) S.asiento = yoJ.asiento; }
+      dibujar();
+      try { await publicar([]); } catch (e) { toast('No se pudo actualizar la sala. Revisa tu conexión.', 3500); }
+    });
+  }
+  function tocarAsiento(i) {
+    if (lbElegido < 0) { if (!S.jugadores.some(j => j.asiento === i)) return; lbElegido = i; dibujar(); return; } // primero se elige un nombre
+    if (lbElegido === i) { lbElegido = -1; dibujar(); return; }
+    intercambiar(lbElegido, i);
+  }
+  function prepararOrden() {
+    const ul = $('#lbJugadores');
+    const asientoEn = (x, y, sin) => { for (const el of document.elementsFromPoint(x, y)) { const li = el.closest && el.closest('#lbJugadores li[data-asiento]'); if (li && li !== sin) return +li.dataset.asiento; } return -1; }; // sin: el nombre que se arrastra
+    ul.addEventListener('pointerdown', ev => {
+      const li = ev.target.closest('li[data-asiento]');
+      if (!li || !puedeOrdenar() || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+      lbArrastre = { li, i: +li.dataset.asiento, x: ev.clientX, y: ev.clientY, mueve: false, id: ev.pointerId };
+      try { li.setPointerCapture(ev.pointerId); } catch (e) { }
+    });
+    ul.addEventListener('pointermove', ev => {
+      const a = lbArrastre; if (!a || ev.pointerId !== a.id) return;
+      const dx = ev.clientX - a.x, dy = ev.clientY - a.y;
+      if (!a.mueve && Math.hypot(dx, dy) < 8) return;
+      if (!a.mueve) { if (!S.jugadores.some(j => j.asiento === a.i)) return; a.mueve = true; a.li.classList.add('arrastrando'); }
+      ev.preventDefault();
+      a.li.style.transform = `translate(${dx}px,${dy}px)`;
+      const d = asientoEn(ev.clientX, ev.clientY, a.li);
+      ul.querySelectorAll('li[data-asiento]').forEach(x => x.classList.toggle('destino', +x.dataset.asiento === d && d !== a.i));
+    });
+    const soltar = (ev, cancelado) => {
+      const a = lbArrastre; if (!a || ev.pointerId !== a.id) return;
+      lbArrastre = null;
+      if (!a.mueve) { if (!cancelado) tocarAsiento(a.i); else dibujar(); return; }
+      const d = cancelado ? -1 : asientoEn(ev.clientX, ev.clientY, a.li);
+      if (d >= 0 && d !== a.i) intercambiar(a.i, d); else { lbElegido = -1; dibujar(); }
+    };
+    ul.addEventListener('pointerup', ev => soltar(ev, false));
+    ul.addEventListener('pointercancel', ev => soltar(ev, true));
+  }
+  prepararOrden();
   function dibujarLobby() {
     $('#lbCodigo').textContent = S.codigo;
     $('#lobby .lb-ayuda').textContent = S.maximo === 4 ? 'Dile a tus 3 amigos que entren a Amigos y escriban este código.' : 'Dile a tu amigo que entre a Amigos y escriba este código.';
-    $('#lbJugadores').innerHTML = Array.from({ length: S.maximo }, (_, i) => {
+    if (lbArrastre) return; // no se redibuja la lista mientras el anfitrión arrastra un nombre
+    const mueve = puedeOrdenar(), anf = S.anfitrion ? S.id : S.idAnfitrion;
+    const fila = i => {
       const j = S.jugadores.find(x => x.asiento === i);
-      const par = S.maximo === 4 ? `<small class="pareja">Pareja ${i % 2 + 1}</small>` : ''; // con 4: jugadores 1 y 3 contra 2 y 4
       const num = S.maximo === 4 ? `<b class="num">${i + 1}</b>` : ''; // número de jugador = orden de juego
-      if (!j) return `<li class="vacio">${num}${par}Esperando a un amigo…</li>`;
+      const dat = S.maximo === 4 ? ` data-asiento="${i}"` : '';
+      const cls = [j ? '' : 'vacio', mueve ? 'movible' : '', mueve && lbElegido === i ? 'elegido' : ''].filter(Boolean).join(' ');
+      const c = cls ? ` class="${cls}"` : '';
+      if (!j) return `<li${c}${dat}>${num}Esperando a un amigo…</li>`;
       const on = !S.conectados.length || S.conectados.includes(j.id);
-      return `<li>${num}${par}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${i === 0 ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
-    }).join('');
+      const esAnf = anf ? j.id === anf : i === 0;
+      return `<li${c}${dat}>${num}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${esAnf ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
+    };
+    // V2.59 — con 4: dos grupos, PAREJA 1 (jugadores 1 y 3) y PAREJA 2 (2 y 4). El número es el orden de juego, que alterna parejas.
+    $('#lbJugadores').innerHTML = S.maximo === 4
+      ? [0, 1].map(p => `<li class="grupo-tit">PAREJA ${p + 1}</li>${fila(p)}${fila(p + 2)}`).join('')
+      : Array.from({ length: S.maximo }, (_, i) => fila(i)).join('');
+    const ay = $('#lbOrdenAyuda'); if (ay) ay.hidden = !mueve;
     const o = S.opciones || {}; $('#lbOpciones').textContent = `${S.maximo === 4 ? '4 jugadores, por parejas · ' : ''}Reglas: ${o.rule38 ? '38 que no juegan' : 'sin 38'} · ${o.falta4 ? '4 de falta' : 'sin 4 de falta'}`;
   }
 
@@ -394,7 +457,7 @@
   function quitarEscuchas() { if (!S) return; ['escSala', 'escAcc', 'pres'].forEach(k => { if (S[k]) { try { S[k].parar(); } catch (e) { } S[k] = null; } }); }
   function entrarSala(sala, yoJ) {
     S = { codigo: sala.codigo, id: yoJ.id, nombre: yoJ.nombre, anfitrion: yoJ.anfitrion, asiento: Math.max(0, (sala.jugadores.find(j => j.id === yoJ.id) || { asiento: 0 }).asiento), jugadores: sala.jugadores, maximo: sala.maximo, opciones: sala.opciones || {},
-      fase: sala.fase, version: sala.version, vistoEv: (sala.estado && sala.estado.evSeq) || 0, ultima: sala.ultima_accion || 0, conectados: [], enviando: false, rivalEn: null };
+      fase: sala.fase, idAnfitrion: sala.anfitrion, version: sala.version, vistoEv: (sala.estado && sala.estado.evSeq) || 0, ultima: sala.ultima_accion || 0, conectados: [], enviando: false, rivalEn: null };
     modo = 'red'; E = sala.estado ? sala.estado : null; V = E ? clonar(E) : null; panelFin = !!(E && E.estado === 'fin'); ultimaCartaId = null; preguntada = ''; ocupado = false; turnoMioAntes = false;
     guardarSesion();
     S.escSala = Red.escucharSala(sala.codigo, aplicarSala); S.escSala.ver(sala);
@@ -455,7 +518,7 @@
     } else if (E && E.estado === 'fin' && seat >= 0) {
       if (a.tipo === 'revancha') { const j = S.jugadores.find(x => x.id === a.jugador); if (j) j.listo = true; }
       else if (a.tipo === 'salir') { const j = S.jugadores.find(x => x.id === a.jugador); if (j) j.salio = true; }
-    } else if (!E && a.tipo === 'salir' && seat > 0) { S.jugadores = S.jugadores.filter(x => x.id !== a.jugador); } // salió del lobby
+    } else if (!E && a.tipo === 'salir' && seat >= 0 && a.jugador !== S.id) { S.jugadores = S.jugadores.filter(x => x.id !== a.jugador); } // salió del lobby
     try { await publicar(eventos); } catch (e) { toast('No se pudo guardar la jugada. Revisa tu conexión.', 4000); console.error(e); }
     if (eventos.length) encolarEv(eventos, clonar(E));
     else if (E && E.estado === 'fin' && S.jugadores.some(j => j.salio)) await volverAlLobby();
@@ -473,7 +536,7 @@
     if (!S) return;
     if (!sala) { if (!(E && E.estado === 'fin')) { toast('La sala se cerró.'); salirSala(false); } return; }
     if (S.anfitrion) return;
-    S.jugadores = sala.jugadores; S.maximo = sala.maximo; S.opciones = sala.opciones || {}; S.fase = sala.fase;
+    S.jugadores = sala.jugadores; S.maximo = sala.maximo; S.opciones = sala.opciones || {}; S.fase = sala.fase; if (sala.anfitrion) S.idAnfitrion = sala.anfitrion;
     if (!sala.jugadores.some(j => j.id === S.id)) { toast('Ya no estás en esta sala.'); salirSala(false); return; }
     { const yoJ = sala.jugadores.find(j => j.id === S.id); if (yoJ) S.asiento = yoJ.asiento; }
     if (!sala.estado && sala.fase === 'espera' && E) { E = null; V = null; panelFin = false; ultimaCartaId = null; preguntada = ''; ocupado = false; toast('Un jugador salió de la sala. Esperando a otro con el mismo código.', 4500); dibujar(); return; } // con 4: la sala vuelve a esperar
