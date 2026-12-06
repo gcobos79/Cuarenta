@@ -7,7 +7,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.60', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  const VERSION = 'V2.61', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
   let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
@@ -167,7 +167,7 @@
     while (f.scrollHeight > f.clientHeight + 1 && h > 40) { h *= .95; m.style.setProperty('--ch', h.toFixed(1) + 'px'); }
   }
   window.addEventListener('resize', () => { if (window.Mesa) Mesa.dibujar(); });
-  // V2.59 — parejas en la sala de espera de 4: antes de COMENZAR, el anfitrión toca dos nombres (o arrastra uno sobre otro) y se cambian de lugar.
+  // V2.61 — parejas en la sala de espera de 4: antes de COMENZAR, el anfitrión toca dos nombres (o arrastra uno sobre otro) y se cambian de lugar.
   // Las parejas son los asientos 1 y 3 contra 2 y 4 (equipo = asiento % 2), así que cambiar de lugar es cambiar de pareja. Las reglas no cambian.
   let lbElegido = -1, lbArrastre = null;
   const puedeOrdenar = () => modo === 'red' && !!S && S.anfitrion && S.maximo === 4 && !E;
@@ -236,7 +236,7 @@
       const esAnf = anf ? j.id === anf : i === 0;
       return `<li${c}${dat}>${num}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${esAnf ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
     };
-    // V2.59 — con 4: dos grupos, PAREJA 1 (jugadores 1 y 3) y PAREJA 2 (2 y 4). El número es el orden de juego, que alterna parejas.
+    // V2.61 — con 4: dos grupos, PAREJA 1 (jugadores 1 y 3) y PAREJA 2 (2 y 4). El número es el orden de juego, que alterna parejas.
     $('#lbJugadores').innerHTML = S.maximo === 4
       ? [0, 1].map(p => `<li class="grupo-tit">PAREJA ${p + 1}</li>${fila(p)}${fila(p + 2)}`).join('')
       : Array.from({ length: S.maximo }, (_, i) => fila(i)).join('');
