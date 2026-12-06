@@ -1,0 +1,21 @@
+{
+ "nota": "Frases de Solo que dicen «tanda» (antes «ciclo», V1.03.168): comentarios de Don al cerrar la tanda (DON_BANK.ciclo, con personalidad) y el aviso neutro «Nueva tanda» (natSectionText). Frases fijas, sin nombres. Se graban una sola vez con la voz de Don Barajón; cada archivo se llama <huella>.mp3 y va en audio/.",
+ "nuevas": [
+  "Esta tanda me salió provechosa. Así da gusto cerrar cuentas.",
+  "Buena tanda para mí: más puntos y más cartas de mi lado. Seguimos.",
+  "Cuentas claras y a mi favor. Esta tanda valió la pena.",
+  "Cierro la tanda con una sonrisa que no puedo disimular.",
+  "Tanda ganada. Si fuera un examen, me pondría diez y una estrellita.",
+  "Esta tanda no me favoreció. Tú lo aprovechaste mejor; ya buscaré la revancha.",
+  "Mala tanda para mí. Culpo a la baraja, por supuesto.",
+  "No fue mi tanda. Pido que lo borren de los registros oficiales.",
+  "Tanda para el olvido. Me llevo la lección y mi mal humor.",
+  "Se me escapó esta tanda. Las cartas conspiraron, pero lo anoto como aprendizaje.",
+  "Perdí esta tanda y mi orgullo se fue de paseo. Ya volverá.",
+  "Tanda pareja: ni tú ni yo sacamos ventaja. Esto sigue abierto.",
+  "Empate de cuentas en esta tanda. Ninguno se puede quejar… pero yo lo haré igual.",
+  "Tanda igualada. Aquí nadie gana, pero todos sudamos.",
+  "Nueva tanda. Repartes tú y juega primero Don Barajón.",
+  "Nueva tanda. Reparte Don Barajón y juegas primero tú."
+ ]
+}
