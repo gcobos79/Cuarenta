@@ -49,3 +49,14 @@ test('frases por evento: lo mío en segunda persona y lo del amigo en tercera; c
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'fin', ganador: 0, motivo: 'abandono' }, 0), ['Tu amigo salió de la partida. Ganaste.']);
   assert.deepEqual(Voz.frasesDeEvento({ tipo: 'fin', ganador: 1, motivo: '40' }, 0), ['Tu amigo ganó la partida.']);
 });
+test('4 jugadores (V2.59): lo mío, lo de mi compañero y lo de los rivales; lo de la pareja como «tu equipo»', () => {
+  // escucha el asiento 1 (equipo 1: asientos 1 y 3)
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'jugada', jugador: 1, equipo: 1, caida: true, limpia: false, puntos: 2 }, 1), ['Caída tuya.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'jugada', jugador: 3, equipo: 1, caida: true, limpia: true, puntos: 4 }, 1), ['Caída y limpia de tu compañero.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'jugada', jugador: 2, equipo: 0, caida: false, limpia: true, puntos: 2 }, 1), ['Limpia de los rivales.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'conteo', puntos: [10, 0] }, 1), ['Conteo de cartas: los rivales suman 10 puntos.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'falta4', equipo: 1, repartidor: 2, puntos: 4 }, 3), ['4 de falta: tu equipo suma 4 puntos.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'reparto', ciclo: 1, seccion: 1, repartidor: 3, comienza: 0 }, 1), ['Comienza el juego. Reparte tu compañero.']);
+  assert.deepEqual(Voz.frasesDeEvento4({ tipo: 'fin', ganador: 1, motivo: '40' }, 1), ['Tu equipo ganó la partida.']);
+  const c = Voz.catalogo4(); assert.equal(new Set(c).size, c.length);
+});

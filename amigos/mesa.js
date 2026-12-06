@@ -7,12 +7,13 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.58', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
-  let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2'], ocupado = false, preguntada = '', ultimaCartaId = null;
+  const VERSION = 'V2.59', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
   let turnoMioAntes = false, pendEv = 0;
   let claveAdmin = '', histDias = 1;
+  let nLocal = 2; // jugadores de la prueba local (2 o 4)
   let pruebaLocal = false; // gancho de las pruebas automáticas: muestra la prueba local aunque no se sea administrador
   const verLocal = () => esAdmin || pruebaLocal; // la «prueba en esta pantalla» la ve el administrador
   let esAdmin = false, panelFin = false, victoriasLocal = [0, 0]; // administrador (ve la prueba local); aviso de fin ya visto; partidas ganadas de la prueba local
@@ -45,16 +46,23 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const limpia = t => (t || '').replace(/[«»]/g, '').trim().replace(/\s+/g, ' ').slice(0, 20); // V2.51: el nombre nunca lleva « ni »
-  const yo = () => (modo === 'red' ? S.asiento : 0);          // quién escucha y mira (en la prueba local, el de abajo)
-  const abajo = () => yo(), arriba = () => 1 - abajo();
-  const jugadorEn = dom => (dom === 0 ? abajo() : arriba());
+  // V2.59 — 2 o 4 jugadores. Con 4 (dos parejas) el asiento s es del equipo s % 2; marcador, cartas levantadas y partidas ganadas van por equipo.
+  // En pantalla: abajo tú, arriba tu compañero, y los dos rivales en la franja de en medio (a la izquierda el que juega antes que tú; a la derecha, el que juega después).
+  const nJug = () => { const D = V || E; return D ? (D.n || 2) : (modo === 'red' && S ? S.maximo : (modo === 'local' ? nLocal : 2)); };
+  const cuatro = () => nJug() === 4;
+  const equipoDe = s => (cuatro() ? s % 2 : s);
+  const yo = () => (modo === 'red' ? S.asiento : (cuatro() ? ((V || E) ? (V || E).turn : 0) : 0)); // quién escucha y mira (prueba local: el de abajo; con 4, el que tiene el turno)
+  const abajo = () => yo(), arriba = () => (cuatro() ? (abajo() + 2) % 4 : 1 - abajo());
+  const izquierda = () => (abajo() + 3) % 4, derecha = () => (abajo() + 1) % 4; // solo con 4
+  const jugadorEn = dom => (dom === 0 ? abajo() : dom === 1 ? arriba() : dom === 2 ? izquierda() : derecha());
   const nom = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).nombre || 'Esperando…') : nombres[p]);
+  const nomEq = t => (cuatro() ? `${nom(t)} y ${nom(t + 2)}` : nom(t)); // nombre del equipo (con 2 jugadores, el del jugador)
   const MAY = t => String(t).toLocaleUpperCase();
   const pad2 = n => String(Math.max(0, Math.round(Number(n) || 0))).padStart(2, '0');
   // Reloj de arena (turno del rival): la arena cae unos 3 segundos y luego da la vuelta (ver estilos.css)
   const RELOJ = '<span class="reloj" role="img" aria-label="En espera"><svg viewBox="0 0 24 32" aria-hidden="true"><path class="arena arriba" d="M6.6 4.6H17.4C17.1 9.6 13.8 11.7 12 14.6 10.2 11.7 6.9 9.6 6.6 4.6Z"/><path class="arena abajo" d="M6.6 27.4H17.4C16.4 23.6 13.5 22.1 12 20 10.5 22.1 7.6 23.6 6.6 27.4Z"/><line class="hilo" x1="12" y1="14.6" x2="12" y2="26.5"/><path class="vidrio" d="M5 3.5H19C19 11 14 13 12 16 14 19 19 21 19 28.5H5C5 21 10 19 12 16 10 13 5 11 5 3.5Z"/><rect class="tapa" x="3" y="1" width="18" height="2.5" rx="1"/><rect class="tapa" x="3" y="28.5" width="18" height="2.5" rx="1"/></svg></span>';
-  const ganadas = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).victorias || 0) : victoriasLocal[p]);
-  const marcadorPartidas = () => `${nom(0)} ${ganadas(0)} — ${nom(1)} ${ganadas(1)}`;
+  const ganadas = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).victorias || 0) : victoriasLocal[p]); // p: equipo (sus dos jugadores llevan la misma cuenta)
+  const marcadorPartidas = () => `${nomEq(0)} ${ganadas(0)} — ${nomEq(1)} ${ganadas(1)}`;
   const esFigura = c => c.rank === 'J' || c.rank === 'Q' || c.rank === 'K';
   const cartaHTML = (c, extra) => `<div class="card ${c.color}${esFigura(c) ? ' figcard' : ''}${extra || ''} foto" data-id="${c.id}" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${esFigura(c) ? `<svg class="fig" viewBox="0 0 200 280" aria-hidden="true"><use href="#fig${c.rank}"/></svg>` : `<b class="pip">${c.suit}</b>`}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
   window.CartaHTML = c => cartaHTML(c);
@@ -88,8 +96,10 @@
   }
   function dibujar() {
     const red = modo === 'red', D = V, jugando = !!D && D.estado === 'jugando';
-    $('#n0').textContent = nom(0) + (red && S.asiento === 0 ? ' (tú)' : ''); $('#n1').textContent = nom(1) + (red && S.asiento === 1 ? ' (tú)' : '');
-    $('#e0').textContent = nom(jugadorEn(0)); $('#e1').textContent = nom(jugadorEn(1));
+    const n4 = cuatro(), miEq = red ? equipoDe(S.asiento) : -1;
+    $('#n0').textContent = nomEq(0) + (miEq === 0 ? ' (tú)' : ''); $('#n1').textContent = nomEq(1) + (miEq === 1 ? ' (tú)' : '');
+    $('#e0').textContent = nom(jugadorEn(0)); $('#e1').textContent = nom(jugadorEn(1)) + (n4 ? ' · compañero' : '');
+    document.body.classList.toggle('cuatro', n4); $('#rivales').hidden = !n4 || !D;
     const finVisible = !!D && D.estado === 'fin' && panelFin;
     document.body.classList.toggle('sin-mesa', !D || finVisible); // en el menú, el lobby y el panel de revancha no hay cartas: el tapete usa todo el espacio
     $('#config').hidden = !!modo; $('#lobby').hidden = !(red && !D); $('#estado').hidden = !D; $('#revancha').hidden = !finVisible; $('#mesa').hidden = finVisible;
@@ -101,7 +111,8 @@
     if (!D) {
       $('#p0').textContent = '00'; $('#p1').textContent = '00'; $('#c0').textContent = '00'; $('#c1').textContent = '00'; $('#mano0').innerHTML = ''; $('#mano1').innerHTML = ''; $('#mesa').innerHTML = '';
       ['sc0', 'sc1'].forEach(i => $('#' + i).classList.remove('activo')); ['.fila.yo', '.fila.opp'].forEach(s => $(s).classList.remove('su-turno', 'sin-turno'));
-      avisoFijo = !modo ? '' : (red ? (S.anfitrion ? 'Cuando entre tu amigo, pulsa COMENZAR.' : 'Esperando a que el anfitrión comience la partida.') : '');
+      $('#rvIzq').innerHTML = ''; $('#rvDer').innerHTML = '';
+      avisoFijo = !modo ? '' : (red ? (S.anfitrion ? (S.maximo === 4 ? 'Cuando entren tus 3 amigos, pulsa COMENZAR.' : 'Cuando entre tu amigo, pulsa COMENZAR.') : 'Esperando a que el anfitrión comience la partida.') : '');
       $('#aviso').textContent = avisoFijo; turnoMioAntes = false;
     } else {
       if (avisoFijo && $('#aviso').textContent === avisoFijo) { $('#aviso').textContent = ''; avisoFijo = ''; } // el mensaje del lobby no se queda durante la partida
@@ -117,15 +128,20 @@
         $(dom === 0 ? '.fila.yo' : '.fila.opp').classList.toggle('su-turno', jugando && D.turn === p);
         $(dom === 0 ? '.fila.yo' : '.fila.opp').classList.toggle('sin-turno', jugando && D.turn !== p);
       });
-      [0, 1].forEach(p => $('#sc' + p).classList.toggle('activo', jugando && D.turn === p));
+      [0, 1].forEach(t => $('#sc' + t).classList.toggle('activo', jugando && equipoDe(D.turn) === t));
+      if (n4) [[2, '#rvIzq'], [3, '#rvDer']].forEach(([dom, sel]) => { // los dos rivales: nombre y cartas boca abajo (con «ver», de frente en la prueba local)
+        const p = jugadorEn(dom), turno = jugando && D.turn === p, cara = !red && ver;
+        $(sel).className = 'rival' + (turno ? ' su-turno' : '') + (jugando && !turno ? ' sin-turno' : '');
+        $(sel).innerHTML = `<span class="rv-nom">${dom === 2 ? '◀ ' : ''}${esc(nom(p))}${dom === 3 ? ' ▶' : ''}</span><div class="mano rv-mano" id="mano${dom}">${D.hands[p].map(c => cara ? cartaHTML(c) : dorsoHTML).join('')}</div>`;
+      });
       $('#mesa').innerHTML = D.table.map(c => cartaHTML(c, c.id === ultimaCartaId ? ' ultima' : '')).join('');
       // una sola línea arriba del tapete: ciclo, sección y a quién le toca (lo propio en dorado)
       const mio = jugando && (red ? D.turn === S.asiento : false);
-      const quien = jugando ? ` · <b class="quien${mio ? ' mio' : ''}">${mio ? '¡TU TURNO!' : (red ? RELOJ : 'TURNO DE ' + esc(MAY(nom(D.turn))))}</b>` : '';
-      $('#estado').innerHTML = `Tanda ${D.cycle} · Sección ${D.section}/4${quien}`;
+      const quien = jugando ? ` · <b class="quien${mio ? ' mio' : ''}">${mio ? '¡TU TURNO!' : (red ? (n4 ? RELOJ + ' ' + esc(MAY(nom(D.turn))) : RELOJ) : 'TURNO DE ' + esc(MAY(nom(D.turn))))}</b>` : '';
+      $('#estado').innerHTML = `Tanda ${D.cycle} · Sección ${D.section}/${n4 ? 2 : 4}${quien}`;
       if (red && jugando) {
-        const riv = S.jugadores.find(j => j.asiento === arriba());
-        if (riv && S.conectados.length && !S.conectados.includes(riv.id)) $('#aviso').textContent = `${riv.nombre} no está conectado. Cuando vuelva, la partida sigue donde se quedó.`;
+        const riv = S.jugadores.find(j => j.id !== S.id && S.conectados.length && !S.conectados.includes(j.id));
+        if (riv) $('#aviso').textContent = `${riv.nombre} no está conectado. Cuando vuelva, la partida sigue donde se quedó.`;
         else if ($('#aviso').textContent.endsWith('la partida sigue donde se quedó.')) $('#aviso').textContent = '';
       }
     }
@@ -153,20 +169,26 @@
   window.addEventListener('resize', () => { if (window.Mesa) Mesa.dibujar(); });
   function dibujarLobby() {
     $('#lbCodigo').textContent = S.codigo;
+    $('#lobby .lb-ayuda').textContent = S.maximo === 4 ? 'Dile a tus 3 amigos que entren a Amigos y escriban este código.' : 'Dile a tu amigo que entre a Amigos y escriba este código.';
     $('#lbJugadores').innerHTML = Array.from({ length: S.maximo }, (_, i) => {
       const j = S.jugadores.find(x => x.asiento === i);
-      if (!j) return `<li class="vacio">Esperando a un amigo…</li>`;
+      const par = S.maximo === 4 ? `<small class="pareja">Pareja ${i % 2 + 1}</small>` : ''; // con 4: asientos 1.º y 3.º contra 2.º y 4.º
+      if (!j) return `<li class="vacio">${par}Esperando a un amigo…</li>`;
       const on = !S.conectados.length || S.conectados.includes(j.id);
-      return `<li><span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${i === 0 ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
+      return `<li>${par}<span class="punto ${on ? 'on' : 'off'}" aria-hidden="true"></span>${esc(j.nombre)}${i === 0 ? ' · anfitrión' : ''}${j.id === S.id ? ' · tú' : ''}${on ? '' : ' · desconectado'}</li>`;
     }).join('');
-    const o = S.opciones || {}; $('#lbOpciones').textContent = `Reglas: ${o.rule38 ? '38 que no juegan' : 'sin 38'} · ${o.falta4 ? '4 de falta' : 'sin 4 de falta'}`;
+    const o = S.opciones || {}; $('#lbOpciones').textContent = `${S.maximo === 4 ? '4 jugadores, por parejas · ' : ''}Reglas: ${o.rule38 ? '38 que no juegan' : 'sin 38'} · ${o.falta4 ? '4 de falta' : 'sin 4 de falta'}`;
   }
 
   function dibujarRevancha() {
     const red = modo === 'red', gan = V.ganador;
-    $('#rvMarcador').innerHTML = [0, 1].map(p => `<li class="${gan === p ? 'gana' : ''}"><span>${esc(nom(p))}${red && p === S.asiento ? ' · tú' : ''}${gan === p ? ' · ganó' : ''}</span><b>${ganadas(p)}</b></li>`).join('');
+    $('#rvMarcador').innerHTML = [0, 1].map(p => `<li class="${gan === p ? 'gana' : ''}"><span>${esc(nomEq(p))}${red && equipoDe(S.asiento) === p ? ' · tú' : ''}${gan === p ? ' · ganó' : ''}</span><b>${ganadas(p)}</b></li>`).join('');
     let estado = '¿Otra partida?', mio = false, otro = false;
-    if (red) {
+    if (red && S.maximo === 4) { // con 4: se espera a que los cuatro quieran jugar otra vez
+      const yoJ = S.jugadores.find(j => j.id === S.id) || {}, faltan = S.jugadores.filter(j => j.id !== S.id && !j.listo);
+      mio = !!yoJ.listo; otro = !faltan.length;
+      estado = mio ? (faltan.length ? `Esperando a ${faltan.map(j => j.nombre).join(', ')}…` : 'Empezando…') : (S.jugadores.some(j => j.id !== S.id && j.listo) ? 'Tus amigos quieren jugar otra vez. ¿Y tú?' : '¿Otra partida en la misma sala?');
+    } else if (red) {
       const yoJ = S.jugadores.find(j => j.id === S.id) || {}, riv = S.jugadores.find(j => j.id !== S.id) || {};
       mio = !!yoJ.listo; otro = !!riv.listo;
       estado = mio && !otro ? `Esperando a que ${riv.nombre || 'tu amigo'} también quiera jugar otra vez…` : (!mio && otro ? `${riv.nombre || 'Tu amigo'} quiere jugar otra vez. ¿Y tú?` : '¿Otra partida en la misma sala?');
@@ -187,17 +209,18 @@
     if (!S || !S.anfitrion || !E || E.estado !== 'fin') return;
     if (S.jugadores.length < S.maximo || !S.jugadores.every(j => j.listo && !j.salio)) return;
     S.jugadores.forEach(j => { j.listo = false; });
-    const ini = E.dealerInicial === 0 || E.dealerInicial === 1 ? 1 - E.dealerInicial : undefined; // reparte el otro
-    E = nueva(Object.assign({}, S.opciones, { dealer: ini })); V = null; preguntada = ''; ultimaCartaId = null; panelFin = false;
+    const n = E.n || 2, ini = Number.isInteger(E.dealerInicial) ? (E.dealerInicial + 1) % n : undefined; // reparte el siguiente
+    E = nueva(Object.assign({}, S.opciones, { dealer: ini, jugadores: n })); V = null; preguntada = ''; ultimaCartaId = null; panelFin = false;
     const ev = E.eventosIniciales || []; delete E.eventosIniciales;
     await publicar(ev); encolarEv(ev, clonar(E));
   }
   async function volverAlLobby() { // el amigo se fue: la sala vuelve a esperar a alguien (el marcador de partidas se reinicia)
     if (!S || !S.anfitrion) return;
-    S.jugadores = S.jugadores.filter(j => !j.salio && j.id === S.id).map(j => Object.assign({ id: j.id, nombre: j.nombre, asiento: 0, victorias: 0 }, j.adm ? { adm: true } : {}));
+    if (S.maximo === 4) S.jugadores = S.jugadores.filter(j => !j.salio).map(j => Object.assign({ id: j.id, nombre: j.nombre, asiento: j.asiento, victorias: 0 }, j.adm ? { adm: true } : {})); // con 4: los que quedan siguen en su asiento
+    else S.jugadores = S.jugadores.filter(j => !j.salio && j.id === S.id).map(j => Object.assign({ id: j.id, nombre: j.nombre, asiento: 0, victorias: 0 }, j.adm ? { adm: true } : {}));
     E = null; V = null; panelFin = false; ultimaCartaId = null; preguntada = ''; ocupado = false;
     try { await Red.guardar(S.codigo, { jugadores: S.jugadores, estado: null, fase: 'espera', ultima_accion: S.ultima }); } catch (e) { toast('No se pudo actualizar la sala.'); }
-    toast('Tu amigo salió de la sala. Puedes esperar a otro con el mismo código.', 4500); dibujar();
+    toast(S.maximo === 4 ? 'Un jugador salió de la sala. Pueden esperar a otro con el mismo código.' : 'Tu amigo salió de la sala. Puedes esperar a otro con el mismo código.', 4500); dibujar();
   }
 
   // ---- historial de partidas (solo el administrador) ----
@@ -236,11 +259,12 @@
   const grandeJugada = e => { // «¡CAÍDA!» / «¡LIMPIA!» con los puntos que sumó
     if (e.puntos <= 0) return '';
     const que = e.puntos >= 4 ? '¡CAÍDA Y LIMPIA!' : (e.caida ? '¡CAÍDA!' : '¡LIMPIA!');
-    return `${MAY(nom(e.jugador))}\n${que}\n+${e.puntos} PUNTOS`;
+    return `${MAY(nom(e.jugador))}\n${que}\n+${e.puntos} PUNTOS`; // con 4 también se nombra a quien jugó
   };
   async function animar(jug) { // sobre lo que se ve ahora (V): sale de la mano, viaja a la mesa y se levantan las cartas
-    const dom = jugadorEn(0) === jug.jugador ? 0 : 1;
-    try { await Efectos.animarJugada({ carta: jug.carta, captura: jug.captura, mano: $('#mano' + dom), pila: $('#sc' + jug.jugador), mesa: $('#mesa'), vivo: () => !!modo, ajustar: ajustarMesa }); }
+    const dom = [0, 1, 2, 3].find(d => jugadorEn(d) === jug.jugador), mano = $('#mano' + dom);
+    if (!mano) return;
+    try { await Efectos.animarJugada({ carta: jug.carta, captura: jug.captura, mano, pila: $('#sc' + equipoDe(jug.jugador)), mesa: $('#mesa'), vivo: () => !!modo, ajustar: ajustarMesa }); }
     catch (e) { console.error(e); document.querySelectorAll('.card.flight').forEach(x => x.remove()); }
   }
   async function procesar(eventos, snap, rapido) {
@@ -250,23 +274,23 @@
     V = clonar(snap || E); if (V.estado === 'jugando') panelFin = false;
     ultimaCartaId = jug ? ((V.table.find(c => c.id === jug.carta.id) || {}).id || null) : null;
     dibujar();
-    Voz.hablarEventos(eventos, yo()); // la voz dice lo que pasó
+    Voz.hablarEventos(eventos, yo(), nJug()); // la voz dice lo que pasó
     for (const e of eventos) {
       if (e.tipo === 'jugada') { const g = grandeJugada(e); if (g && !rapido) Efectos.grande(g, 1700); }
       else if (e.tipo === 'ronda') { if (!rapido) await Efectos.grande(`RONDA DE ${e.valor}\n${MAY(nom(e.jugador))}\n+2 PUNTOS`, 2200); }
-      else if (e.tipo === 'bonoRonda') { if (!rapido) await Efectos.grande(`CAÍDA SOBRE LA RONDA\n${MAY(nom(e.jugador))}\n+4 PUNTOS`, 3200); }
-      else if (e.tipo === 'falta4') { if (!rapido) await Efectos.grande(`4 DE FALTA\n${MAY(nom(e.jugador))} COBRA 4 PUNTOS\nPORQUE ${MAY(nom(e.repartidor))} NO LEVANTÓ NINGUNA CARTA`, 4200); }
-      else if (e.tipo === 'llega38') { if (!rapido) await Efectos.grande(`${MAY(nom(e.jugador))} LLEGÓ A 38\nAHORA SOLO GANA CON UNA CAÍDA`, 3200); }
-      else if (e.tipo === 'bloqueo38') { if (!rapido) await Efectos.grande(`${MAY(nom(e.jugador))} TIENE 38\nNO SUMA ${e.puntos} POR ${MAY(({ limpia: 'la limpia', ronda: 'la ronda', bono: 'el bono de la ronda', conteo: 'el conteo', falta: 'los 4 de falta' })[e.por])}`, 3400); }
+      else if (e.tipo === 'bonoRonda') { if (!rapido) await Efectos.grande(`CAÍDA SOBRE LA RONDA\n${MAY(nom(e.jugador))}\n+4 PUNTOS${e.equipo !== undefined ? ' PARA ' + MAY(nomEq(e.equipo)) : ''}`, 3200); }
+      else if (e.tipo === 'falta4') { if (!rapido) await Efectos.grande(e.equipo !== undefined ? `4 DE FALTA\n${MAY(nomEq(e.equipo))} COBRAN 4 PUNTOS\nPORQUE ${MAY(nomEq(1 - e.equipo))} NO LEVANTARON NINGUNA CARTA` : `4 DE FALTA\n${MAY(nom(e.jugador))} COBRA 4 PUNTOS\nPORQUE ${MAY(nom(e.repartidor))} NO LEVANTÓ NINGUNA CARTA`, 4200); }
+      else if (e.tipo === 'llega38') { if (!rapido) await Efectos.grande(e.equipo !== undefined ? `${MAY(nomEq(e.equipo))} LLEGARON A 38\nAHORA SOLO GANAN CON UNA CAÍDA` : `${MAY(nom(e.jugador))} LLEGÓ A 38\nAHORA SOLO GANA CON UNA CAÍDA`, 3200); }
+      else if (e.tipo === 'bloqueo38') { if (!rapido) await Efectos.grande(`${MAY(e.equipo !== undefined ? nomEq(e.equipo) : nom(e.jugador))} ${e.equipo !== undefined ? 'TIENEN' : 'TIENE'} 38\nNO SUMA ${e.puntos} POR ${MAY(({ limpia: 'la limpia', ronda: 'la ronda', bono: 'el bono de la ronda', conteo: 'el conteo', falta: 'los 4 de falta' })[e.por])}`, 3400); }
       else if (e.tipo === 'conteo') {
         const [a, b] = e.capturadas, [pa, pb] = e.puntos;
-        const res = pa || pb ? `${MAY(nom(pa ? 0 : 1))} GANA ${pa || pb} PUNTOS` : 'NADIE SUMA PUNTOS';
-        if (!rapido) await Efectos.grande(`FIN DE LA TANDA\n${MAY(nom(0))}: ${a} CARTAS · ${MAY(nom(1))}: ${b} CARTAS\n${res}`, 4800);
+        const res = pa || pb ? `${MAY(nomEq(pa ? 0 : 1))} ${cuatro() ? 'GANAN' : 'GANA'} ${pa || pb} PUNTOS` : 'NADIE SUMA PUNTOS';
+        if (!rapido) await Efectos.grande(`FIN DE LA TANDA\n${MAY(nomEq(0))}: ${a} CARTAS · ${MAY(nomEq(1))}: ${b} CARTAS\n${res}`, 4800);
       } else if (e.tipo === 'fin') {
-        const mot = { cuatro: 'por cuatro cartas iguales', caida38: 'con una caída estando en 38', '40': 'al llegar a 40 puntos', abandono: 'porque el otro jugador salió de la partida' }[e.motivo] || '';
+        const mot = { cuatro: 'por cuatro cartas iguales' + (cuatro() && Number.isInteger(e.jugador) ? ' de ' + nom(e.jugador) : ''), caida38: 'con una caída estando en 38', '40': 'al llegar a 40 puntos', abandono: cuatro() ? 'porque un jugador del otro equipo salió de la partida' : 'porque el otro jugador salió de la partida' }[e.motivo] || '';
         if (modo === 'local') victoriasLocal[e.ganador]++;
         dibujar();
-        await ventana('¡GANA ' + MAY(nom(e.ganador)) + '!', `<p>${mot ? 'Gana ' + mot + '.\n' : ''}Marcador de esta partida: ${esc(nom(0))} ${e.puntos[0]} — ${esc(nom(1))} ${e.puntos[1]}\nPartidas ganadas: ${esc(marcadorPartidas())}</p>`, [{ txt: 'CONTINUAR', val: 1, id: 'continuarFin' }]);
+        await ventana((cuatro() ? '¡GANAN ' : '¡GANA ') + MAY(nomEq(e.ganador)) + '!', `<p>${mot ? (cuatro() ? 'Ganan ' : 'Gana ') + mot + '.\n' : ''}Marcador de esta partida: ${esc(nomEq(0))} ${e.puntos[0]} — ${esc(nomEq(1))} ${e.puntos[1]}\nPartidas ganadas: ${esc(marcadorPartidas())}</p>`, [{ txt: 'CONTINUAR', val: 1, id: 'continuarFin' }]);
         ultimaCartaId = null; preguntada = '';
         if (modo === 'red' && S.anfitrion && S.jugadores.some(j => j.salio)) { await volverAlLobby(); } // el amigo ya se fue: la sala vuelve a esperar a alguien
         else panelFin = true; // la sala sigue abierta: se puede jugar otra vez
@@ -277,7 +301,7 @@
   // V2.55: registro de la última partida en línea, solo en este dispositivo (ver registro.js). Nunca puede frenar ni cambiar el juego: cualquier fallo se ignora.
   const REG = (typeof Registro !== 'undefined') ? Registro.crear({ almacen: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   function anotarRegistro(eventos, snap) {
-    if (!REG || modo !== 'red' || !S) return;
+    if (!REG || modo !== 'red' || !S || S.maximo === 4) return; // el registro de la última partida es solo de la partida de 2
     try { REG.anotar(eventos, snap, { yo: S.asiento, codigo: S.codigo, nombres: [nom(0), nom(1)] }); } catch (e) { console.error(e); }
   }
   function encolarEv(eventos, snap) { anotarRegistro(eventos, snap); pendEv++; return serieEv(async () => { try { await procesar(eventos, snap, pendEv > 1); } finally { pendEv--; if (pendEv === 0) preguntarRonda(); } }); }
@@ -333,28 +357,29 @@
     if (!E || E.estado !== 'jugando' || ocupado) return;
     const red = modo === 'red';
     ocupado = true;
-    const r = await ventana(red && !S.anfitrion ? 'SALIR DE LA PARTIDA' : 'TERMINAR PARTIDA', `<p>${red ? (S.anfitrion ? '¿Realmente deseas terminar la partida? Tu amigo verá que saliste.' : '¿Realmente deseas salir? La partida termina y gana tu amigo.') : '¿Realmente deseas terminar la partida? Se perderá el avance de esta partida.'}</p>`,
+    const r = await ventana(red && !S.anfitrion ? 'SALIR DE LA PARTIDA' : 'TERMINAR PARTIDA', `<p>${red ? (S.maximo === 4 ? (S.anfitrion ? '¿Realmente deseas terminar la partida? Tus amigos verán que saliste y gana la otra pareja.' : '¿Realmente deseas salir? La partida termina y gana la otra pareja.') : (S.anfitrion ? '¿Realmente deseas terminar la partida? Tu amigo verá que saliste.' : '¿Realmente deseas salir? La partida termina y gana tu amigo.')) : '¿Realmente deseas terminar la partida? Se perderá el avance de esta partida.'}</p>`,
       [{ txt: 'SEGUIR JUGANDO', val: 0, id: 'seguir' }, { txt: red && !S.anfitrion ? 'SALIR' : 'TERMINAR PARTIDA', val: 1, clase: 'fin', id: 'terminarSi' }]);
     ocupado = false;
     if (r === 1) {
       if (!red) { Voz.callar(); E = null; V = null; modo = null; ultimaCartaId = null; preguntada = ''; irASolo(); return; }
       else if (S.anfitrion) { await serie(async () => { const ev = abandono(S.asiento); anotarRegistro(ev, null); await publicar(ev); }); const cod = S.codigo; quitarEscuchas(); borrarSesion(); Voz.callar(); await new Promise(r => setTimeout(r, 2500)); try { await Red.cerrarSala(cod); } catch (e) { } irASolo(); return; } // el amigo alcanza a ver que ganó
-      else { anotarRegistro([{ tipo: 'fin', ganador: 1 - S.asiento, motivo: 'abandono', puntos: E.score.slice() }], null); try { await Red.enviarAccion(S.codigo, S.id, 'salir', {}); } catch (e) { } quitarEscuchas(); borrarSesion(); Voz.callar(); irASolo(); return; }
+      else { anotarRegistro([{ tipo: 'fin', ganador: 1 - equipoDe(S.asiento), motivo: 'abandono', puntos: E.score.slice() }], null); try { await Red.enviarAccion(S.codigo, S.id, 'salir', {}); } catch (e) { } quitarEscuchas(); borrarSesion(); Voz.callar(); irASolo(); return; }
     }
     dibujar();
   }
-  function abandono(seat) { // el jugador «seat» sale: gana el otro
-    E.estado = 'fin'; E.ganador = 1 - seat; E.motivo = 'abandono';
+  function abandono(seat) { // el jugador «seat» sale: gana el otro (con 4, la otra pareja)
+    E.estado = 'fin'; E.ganador = 1 - ((E.n || 2) === 4 ? seat % 2 : seat); E.motivo = 'abandono';
     return [{ tipo: 'fin', ganador: E.ganador, motivo: 'abandono', puntos: E.score.slice() }];
   }
 
   // ---- prueba local ----
   function comenzarLocal() {
     if (!verLocal()) return;
-    const nuevosNombres = [limpia($('#nom0').value) || 'Jugador 1', limpia($('#nom1').value) || 'Jugador 2'];
-    if (modo !== 'local' || nuevosNombres.join() !== nombres.join()) victoriasLocal = [0, 0]; // otra pareja: el marcador de partidas empieza de cero
-    nombres = nuevosNombres; panelFin = false;
-    modo = 'local'; E = nueva({ rule38: $('#o38').checked, falta4: $('#o4f').checked }); V = null;
+    const n = $('#o4j').checked ? 4 : 2;
+    const nuevosNombres = [0, 1, 2, 3].map(i => limpia($('#nom' + i).value) || 'Jugador ' + (i + 1));
+    if (modo !== 'local' || nuevosNombres.join() !== nombres.join() || n !== nLocal) victoriasLocal = [0, 0]; // otros jugadores: el marcador de partidas empieza de cero
+    nombres = nuevosNombres; panelFin = false; nLocal = n;
+    modo = 'local'; E = nueva({ rule38: $('#o38').checked, falta4: $('#o4f').checked, jugadores: n }); V = null;
     ultimaCartaId = null; preguntada = ''; ocupado = false; $('#aviso').textContent = '';
     const iniciales = E.eventosIniciales || []; delete E.eventosIniciales;
     encolarEv(iniciales, clonar(E));
@@ -379,8 +404,9 @@
   }
   function avisarRival() { // la voz avisa si tu amigo se desconecta o vuelve durante la partida
     if (!S || !E || E.estado !== 'jugando') { if (S) S.rivalEn = null; return; }
-    const riv = S.jugadores.find(j => j.asiento === 1 - S.asiento); if (!riv || !S.conectados.length) return;
-    const en = S.conectados.includes(riv.id);
+    if (!S.conectados.length) return;
+    const otros = S.jugadores.filter(j => j.id !== S.id); if (!otros.length) return;
+    const en = otros.every(j => S.conectados.includes(j.id)); // con 4: todos los demás conectados
     if (S.rivalEn !== null && en !== S.rivalEn) Voz.hablar(en ? 'Tu amigo volvió.' : 'Tu amigo se desconectó.');
     S.rivalEn = en;
   }
@@ -394,8 +420,8 @@
 
   async function publicar(eventos, extra) { // el anfitrión guarda lo nuevo en la sala (sin partida todavía: solo la lista de jugadores)
     const fin = (eventos || []).find(e => e.tipo === 'fin');
-    if (fin && (fin.ganador === 0 || fin.ganador === 1)) { const g = S.jugadores.find(j => j.asiento === fin.ganador); if (g) g.victorias = (g.victorias || 0) + 1; }
-    if (fin) { try { Historial.guardar({ modo: 'amigos', nivel: 'Amistoso', jugador1: nom(0), jugador2: nom(1), puntaje1: fin.puntos[0], puntaje2: fin.puntos[1], ganador: fin.ganador === 0 || fin.ganador === 1 ? nom(fin.ganador) : '', admin: S.jugadores.some(j => j.adm) }); } catch (e) { console.error(e); } } // el anfitrión guarda la partida terminada en el historial
+    if (fin && (fin.ganador === 0 || fin.ganador === 1)) S.jugadores.filter(j => equipoDe(j.asiento) === fin.ganador).forEach(g => { g.victorias = (g.victorias || 0) + 1; }); // con 4, los dos de la pareja
+    if (fin) { try { Historial.guardar({ modo: 'amigos', nivel: cuatro() ? 'Amistoso · parejas' : 'Amistoso', jugador1: nomEq(0), jugador2: nomEq(1), puntaje1: fin.puntos[0], puntaje2: fin.puntos[1], ganador: fin.ganador === 0 || fin.ganador === 1 ? nomEq(fin.ganador) : '', admin: S.jugadores.some(j => j.adm) }); } catch (e) { console.error(e); } } // el anfitrión guarda la partida terminada en el historial
     const cambios = { jugadores: S.jugadores, ultima_accion: S.ultima };
     if (E) {
       S.version++;
@@ -416,8 +442,10 @@
     const seat = (S.jugadores.find(j => j.id === a.jugador) || { asiento: -1 }).asiento;
     if (a.tipo === 'unirse') {
       if (!E && S.jugadores.length < S.maximo && !S.jugadores.some(j => j.id === a.jugador)) {
-        S.jugadores = S.jugadores.concat([{ id: a.jugador, nombre: limpia(a.datos && a.datos.nombre) || 'Amigo', asiento: S.jugadores.length }].map((j, i, v) => (i === v.length - 1 && a.datos && a.datos.adm === true) ? Object.assign(j, { adm: true }) : j));
-        dibujar(); toast(`${S.jugadores[S.jugadores.length - 1].nombre} entró a la sala`, 2500);
+        let libre = 0; while (S.jugadores.some(j => j.asiento === libre)) libre++; // primer asiento libre (con 4 alguien pudo salir de la sala de espera)
+        S.jugadores = S.jugadores.concat([{ id: a.jugador, nombre: limpia(a.datos && a.datos.nombre) || 'Amigo', asiento: libre }].map((j, i, v) => (i === v.length - 1 && a.datos && a.datos.adm === true) ? Object.assign(j, { adm: true }) : j));
+        S.jugadores.sort((x, y) => x.asiento - y.asiento);
+        dibujar(); toast(`${S.jugadores.find(j => j.id === a.jugador).nombre} entró a la sala`, 2500);
       }
     } else if (E && E.estado === 'jugando' && seat >= 0) {
       if (a.tipo === 'jugar') { const r = jugar(E, seat, a.datos.carta, a.datos.indice); if (r.ok) eventos = r.eventos; }
@@ -435,7 +463,7 @@
   async function comenzarRed() { // el anfitrión reparte
     if (!S || !S.anfitrion || E || S.jugadores.length < S.maximo) return;
     await serie(async () => {
-      E = nueva(S.opciones); V = null; preguntada = ''; ultimaCartaId = null;
+      E = nueva(Object.assign({}, S.opciones, { jugadores: S.maximo })); V = null; preguntada = ''; ultimaCartaId = null;
       const ev = E.eventosIniciales || []; delete E.eventosIniciales;
       await publicar(ev); encolarEv(ev, clonar(E));
     });
@@ -445,6 +473,9 @@
     if (!sala) { if (!(E && E.estado === 'fin')) { toast('La sala se cerró.'); salirSala(false); } return; }
     if (S.anfitrion) return;
     S.jugadores = sala.jugadores; S.maximo = sala.maximo; S.opciones = sala.opciones || {}; S.fase = sala.fase;
+    if (!sala.jugadores.some(j => j.id === S.id)) { toast('Ya no estás en esta sala.'); salirSala(false); return; }
+    { const yoJ = sala.jugadores.find(j => j.id === S.id); if (yoJ) S.asiento = yoJ.asiento; }
+    if (!sala.estado && sala.fase === 'espera' && E) { E = null; V = null; panelFin = false; ultimaCartaId = null; preguntada = ''; ocupado = false; toast('Un jugador salió de la sala. Esperando a otro con el mismo código.', 4500); dibujar(); return; } // con 4: la sala vuelve a esperar
     if (sala.estado && sala.version >= S.version) {
       const evs = sala.estado.ev || [], seq = sala.estado.evSeq || 0;
       E = sala.estado; S.version = sala.version; S.enviando = false;
@@ -457,7 +488,8 @@
     const nombre = nombreEscrito(), id = Red.nuevoId();
     $('#btnCrear').disabled = true;
     try {
-      const sala = await Red.crearSala({ id, nombre, maximo: 2, adm: esDueno, opciones: { rule38: $('#o38').checked, falta4: $('#o4f').checked } });
+      const maximo = $('#j4').checked ? 4 : 2;
+      const sala = await Red.crearSala({ id, nombre, maximo, adm: esDueno, opciones: { rule38: $('#o38').checked, falta4: $('#o4f').checked } });
       entrarSala(sala, { id, nombre, anfitrion: true });
     } catch (e) { toast('No se pudo crear la sala. Inténtalo otra vez.', 4000); }
     $('#btnCrear').disabled = false;
@@ -614,6 +646,10 @@
     jugarCarta(jugadorEn(Number(c.parentElement.id.slice(4))), c.dataset.id);
   });
   $('#oVer').addEventListener('change', dibujar);
+  { const o4 = $('#o4j'), mostrar = () => document.querySelectorAll('.solo4').forEach(x => { x.hidden = !o4.checked; }); o4.addEventListener('change', mostrar); mostrar(); }
+  // V2.59: el anfitrión elige 2 o 4 jugadores (se recuerda la última elección en este dispositivo)
+  { const j2 = $('#j2'), j4 = $('#j4'); try { if (localStorage.getItem('amigosJugadores') === '4') j4.checked = true; } catch (e) { }
+    [j2, j4].forEach(x => x.addEventListener('change', () => { try { localStorage.setItem('amigosJugadores', j4.checked ? '4' : '2'); } catch (e) { } })); }
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.opcion')) { e.preventDefault(); e.target.click(); } });
   $('#version').textContent = VERSION;
   // la versión se ve manteniendo pulsado un marcador (1 segundo)

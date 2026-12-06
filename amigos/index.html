@@ -79,12 +79,13 @@
  </header>
  <main class="board">
   <section class="fila opp"><span class="etq" id="e1"></span><div class="mano" id="mano1"></div></section>
+  <section class="rivales" id="rivales" hidden aria-label="Rivales"><div class="rival" id="rvIzq"></div><div class="rival" id="rvDer"></div></section>
   <section class="felt">
    <div class="estado" id="estado" hidden></div>
    <div class="mesa" id="mesa"></div>
    <div class="config" id="config">
     <h2>AMIGOS</h2>
-    <p class="como">Cada jugador usa <b>su propio celular</b>. Uno es el <b>anfitrión</b> y el otro es el <b>invitado</b>. <b>Solo el anfitrión crea la sala.</b></p>
+    <p class="como">Cada jugador usa <b>su propio celular</b>. Uno es el <b>anfitrión</b> y los demás son <b>invitados</b>. <b>Solo el anfitrión crea la sala.</b></p>
     <div id="nombreCampo"><label class="nom" for="miNombre">Tu nombre (el que verá tu amigo)</label><input type="text" id="miNombre" maxlength="20" placeholder="Tu nombre" autocomplete="off"></div>
     <div class="pestanas" role="tablist" aria-label="¿Qué eres en esta partida?">
      <button type="button" role="tab" class="pestana activa" id="tabAnf" aria-selected="true" aria-controls="panelAnf">📱 ANFITRIÓN</button>
@@ -92,7 +93,8 @@
     </div>
     <section class="rol" id="panelAnf" role="tabpanel" aria-labelledby="tabAnf">
      <p class="quien-es">Crea la sala</p>
-     <p>Tú creas la sala y repartes. Elige las reglas, pulsa <b>CREAR SALA</b> y verás un código de 3 caracteres. Díselo a tu amigo y, cuando él entre, pulsa <b>COMENZAR</b>.</p>
+     <p>Tú creas la sala y repartes. Elige cuántos juegan y las reglas, pulsa <b>CREAR SALA</b> y verás un código de 3 caracteres. Díselo a tus amigos y, cuando entren, pulsa <b>COMENZAR</b>.</p>
+     <div class="opc jugadores" role="radiogroup" aria-label="Jugadores"><span>Jugadores</span><span class="jug-opc"><label><input type="radio" name="nJug" id="j2" value="2" checked> 2</label><label><input type="radio" name="nJug" id="j4" value="4"> 4 (parejas)</label></span></div>
      <label class="opc"><span>38 que no juegan</span><input type="checkbox" id="o38"></label>
      <label class="opc"><span>4 de falta</span><input type="checkbox" id="o4f"></label>
      <button class="btn" id="btnCrear" type="button">CREAR SALA</button>
@@ -107,6 +109,9 @@
      <summary>Prueba en esta pantalla</summary>
      <label class="nom" for="nom0">Jugador 1</label><input type="text" id="nom0" maxlength="20" value="Jugador 1" autocomplete="off">
      <label class="nom" for="nom1">Jugador 2</label><input type="text" id="nom1" maxlength="20" value="Jugador 2" autocomplete="off">
+     <label class="opc"><span>4 jugadores (parejas)</span><input type="checkbox" id="o4j"></label>
+     <label class="nom solo4" for="nom2">Jugador 3 (compañero del 1)</label><input class="solo4" type="text" id="nom2" maxlength="20" value="Jugador 3" autocomplete="off">
+     <label class="nom solo4" for="nom3">Jugador 4 (compañero del 2)</label><input class="solo4" type="text" id="nom3" maxlength="20" value="Jugador 4" autocomplete="off">
      <label class="opc"><span>Ver las cartas de los dos</span><input type="checkbox" id="oVer" checked></label>
      <p>Pulsa el botón de abajo para empezar la prueba.</p>
     </details>

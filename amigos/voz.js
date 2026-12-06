@@ -70,6 +70,53 @@
     }
   }
 
+  // V2.59 — PARTIDA DE 4 (dos parejas). «yo» es el asiento de quien escucha; su equipo es yo % 2. Lo que hace él se dice en segunda persona
+  // (las mismas frases de Solo); lo de su compañero, «de tu compañero»; lo del otro equipo, «de los rivales». Lo que es de toda la pareja
+  // (38, conteo, 4 de falta, bono, quién gana) se dice «tu equipo» o «los rivales». Son frases nuevas: suenan con la voz del aparato hasta grabarlas.
+  const COMPA = { caidaLimpia: 'Caída y limpia de tu compañero.', caida: 'Caída de tu compañero.', limpia: 'Limpia de tu compañero.', ronda: 'Tu compañero reclama ronda: tu equipo suma dos puntos.' };
+  const RIVAL = { caidaLimpia: 'Caída y limpia de los rivales.', caida: 'Caída de los rivales.', limpia: 'Limpia de los rivales.', ronda: 'Los rivales reclaman ronda: suman dos puntos.' };
+  const EQUIPO = {
+    bono: 'Caída sobre ronda: tu equipo suma 4 puntos extra.', falta4: '4 de falta: tu equipo suma 4 puntos.', en38: 'Tu equipo está en 38 puntos.',
+    gana: 'Tu equipo ganó la partida.', cuatro: 'Cuatro cartas iguales: tu equipo gana la partida.',
+    bloqueo: { limpia: 'Con 38, la limpia no suma para tu equipo.', ronda: 'Con 38, la ronda no suma para tu equipo.', bono: 'Con 38, el bono de la ronda no suma para tu equipo.', conteo: 'Con 38, el conteo de cartas no suma para tu equipo.', falta: 'Con 38, los 4 de falta no suman para tu equipo.' },
+    conteo: n => `Conteo de cartas: tu equipo suma ${n} puntos.`
+  };
+  const RIVALES = {
+    bono: 'Caída sobre ronda: los rivales suman 4 puntos extra.', falta4: '4 de falta: los rivales suman 4 puntos.', en38: 'Los rivales están en 38 puntos.',
+    gana: 'Los rivales ganaron la partida.', cuatro: 'Cuatro cartas iguales: los rivales ganan la partida.',
+    bloqueo: { limpia: 'Con 38, la limpia no suma para los rivales.', ronda: 'Con 38, la ronda no suma para los rivales.', bono: 'Con 38, el bono de la ronda no suma para los rivales.', conteo: 'Con 38, el conteo de cartas no suma para los rivales.', falta: 'Con 38, los 4 de falta no suman para los rivales.' },
+    conteo: n => `Conteo de cartas: los rivales suman ${n} puntos.`
+  };
+  const OTRAS4 = ['Un jugador salió de la partida. Ganó tu equipo.', 'Un jugador salió de la partida. Ganaron los rivales.'];
+  function catalogo4() {
+    const a = [];
+    [COMPA, RIVAL].forEach(x => a.push(x.caidaLimpia, x.caida, x.limpia, x.ronda));
+    [EQUIPO, RIVALES].forEach(x => { a.push(x.bono, x.falta4, x.en38, x.gana, x.cuatro); Object.keys(POR).forEach(k => a.push(x.bloqueo[k])); PARES.forEach(n => a.push(x.conteo(n))); });
+    INICIO.forEach(pre => ['Repartes tú.', 'Reparte tu compañero.', 'Reparte un rival.'].forEach(f => a.push(`${pre}. ${f}`)));
+    return a.concat(OTRAS4);
+  }
+  function frasesDeEvento4(e, yo) {
+    const mio = yo % 2, S = s => (s === yo ? MIAS : (s % 2 === mio ? COMPA : RIVAL)), T = t => (t === mio ? EQUIPO : RIVALES);
+    switch (e.tipo) {
+      case 'jugada': if (e.puntos >= 4) return [S(e.jugador).caidaLimpia]; if (e.puntos > 0) return [e.caida ? S(e.jugador).caida : S(e.jugador).limpia]; return [];
+      case 'ronda': return [e.jugador === yo ? MIAS.ronda : S(e.jugador).ronda];
+      case 'bonoRonda': return [T(e.equipo).bono];
+      case 'falta4': return [T(e.equipo).falta4];
+      case 'llega38': return [T(e.equipo).en38];
+      case 'bloqueo38': return [T(e.equipo).bloqueo[e.por]];
+      case 'conteo': { const r = []; [0, 1].forEach(t => { if (e.puntos[t] > 0) r.push(T(t).conteo(e.puntos[t])); }); return r.length ? r : [MIAS.nadie]; }
+      case 'reparto': {
+        const pre = e.ciclo === 1 && e.seccion === 1 ? INICIO[0] : (e.seccion === 1 ? INICIO[1] : INICIO[2]);
+        return [`${pre}. ${e.repartidor === yo ? 'Repartes tú.' : (e.repartidor % 2 === mio ? 'Reparte tu compañero.' : 'Reparte un rival.')}`];
+      }
+      case 'fin': {
+        if (e.motivo === 'abandono') return [e.ganador === mio ? OTRAS4[0] : OTRAS4[1]];
+        return [e.motivo === 'cuatro' ? T(e.ganador).cuatro : T(e.ganador).gana];
+      }
+      default: return [];
+    }
+  }
+
   // ---- reproducción (solo en el navegador) ----
   const ids = new Set(((root.DON_AUDIO && root.DON_AUDIO.ids) || '').split(',').filter(Boolean));
   const CLAVE = 'amigosVoz';
@@ -127,7 +174,7 @@
   }
   function callar() { ficha++; try { if (el && !el.paused) el.pause(); } catch (e) { } try { if ('speechSynthesis' in root) root.speechSynthesis.cancel(); } catch (e) { } }
   function alternar() { activa = !activa; try { localStorage.setItem(CLAVE, String(activa)); } catch (e) { } if (!activa) callar(); return activa; }
-  const api = { elegirVoz, frasesDeEvento, catalogoNuevo, catalogoReutilizado, huella, grabada, hablar, callar, alternar, activa: () => activa, INICIO_AMIGO, OTRAS, MIAS, AMIGO };
-  api.hablarEventos = (eventos, yo) => eventos.forEach(e => frasesDeEvento(e, yo).forEach(f => api.hablar(f)));
+  const api = { elegirVoz, frasesDeEvento, frasesDeEvento4, catalogo4, catalogoNuevo, catalogoReutilizado, huella, grabada, hablar, callar, alternar, activa: () => activa, INICIO_AMIGO, OTRAS, MIAS, AMIGO };
+  api.hablarEventos = (eventos, yo, n) => eventos.forEach(e => (n === 4 ? frasesDeEvento4(e, yo) : frasesDeEvento(e, yo)).forEach(f => api.hablar(f))); // n = 4: partida de dos parejas
   return api;
 });
