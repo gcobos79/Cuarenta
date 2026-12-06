@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.169</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V1.03.170</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1025,6 +1025,10 @@ button:focus-visible{outline:2px solid #f0d9a9;outline-offset:2px}
 /* V1.03.47 — estrellas junto a COMENZAR */
 .stars-meter{margin-right:auto;align-self:center;display:inline-flex;align-items:center;font-size:22px;line-height:1;letter-spacing:2px;color:#ffd54a;text-shadow:0 1px 0 #000a;white-space:nowrap}
 .stars-meter .off{color:#ffd54a40}
+/* V1.03.170: estrella en juego (revancha): brillo suave de 1,5 s cada 9 s; con «reducir movimiento», quieta con un halo */
+.stars-meter .en-juego{display:inline-block;animation:enJuegoBrillo 9s ease-in-out infinite}
+@keyframes enJuegoBrillo{0%,84%,100%{transform:scale(1);text-shadow:0 1px 0 #000a;color:#ffd54a}90%{transform:scale(1.22);text-shadow:0 0 6px #fff3b0,0 0 14px #ffd54a,0 0 22px #ffb300;color:#ffe066}}
+@media (prefers-reduced-motion:reduce){.stars-meter .en-juego{animation:none;text-shadow:0 0 6px #ffd54acc,0 1px 0 #000a}}
 .stars-meter[data-m="4"]{font-size:17px;letter-spacing:1px}.stars-meter[data-m="5"]{font-size:14px;letter-spacing:1px} /* V1.03.70: con 4 o 5 estrellas caben en el mismo espacio */
 /* V1.03.47 — tabletas (iPad) en horizontal: la mesa se ajusta a la altura de la pantalla y no hace falta desplazarse */
 @media (any-pointer:coarse) and (orientation:landscape) and (min-width:700px){
@@ -1702,7 +1706,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V1.03.169'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
+const GAME_VERSION='V1.03.170'; // se muestra en Configuración; debe coincidir con el título de la página; se sube el último número (.02, .03…) en cada cambio publicado
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -2568,7 +2572,7 @@ function showEventMessage(message,duration=5500){
 // V1.03.44: un solo botón: COMENZAR antes de la partida, TERMINAR PARTIDA mientras se juega
 // V1.03.47: estrellas del nivel (solo el marcador) a la izquierda del botón; 3 vacías si aún no hay
 function renderStarsMeter(){try{const el=document.getElementById('starsMeter');if(!el)return;// V1.03.112: Leyenda también muestra sus estrellas
- const lv=Math.max(1,Math.min(4,Number((S.started&&S.aiLevel)||document.getElementById('aiLevel').value||1)));const rr=leerRachas()[lv],M=metaEstrellas(rr.p),r=Math.max(0,Math.min(M,rr.r|0));const k=lv+'-'+r+'-'+M;if(el.dataset.k===k)return;el.dataset.k=k;el.dataset.m=String(M);el.innerHTML='★'.repeat(r)+'<span class="off">'+'★'.repeat(M-r)+'</span>';const tx=`${r} de ${M} estrellas en ${NIVEL_NOMBRE[lv]}`;el.setAttribute('aria-label',tx);el.title=tx}catch(e){}}
+ const lv=Math.max(1,Math.min(4,Number((S.started&&S.aiLevel)||document.getElementById('aiLevel').value||1)));const rr=leerRachas()[lv],M=metaEstrellas(rr.p),r=Math.max(0,Math.min(M,rr.r|0));let ej=false;try{ej=r>=1&&estrellaEnJuego()===lv}catch(e){}const k=lv+'-'+r+'-'+M+(ej?'-j':'');if(el.dataset.k===k)return;el.dataset.k=k;el.dataset.m=String(M);el.innerHTML=(ej?'★'.repeat(r-1)+'<span class="en-juego">★</span>':'★'.repeat(r))+'<span class="off">'+'★'.repeat(M-r)+'</span>';const tx=`${r} de ${M} estrellas en ${NIVEL_NOMBRE[lv]}${ej?` (la ${r}.ª está en juego)`:''}`; /* V1.03.170: la estrella en juego brilla */el.setAttribute('aria-label',tx);el.title=tx}catch(e){}}
 // V1.03.50: botón AMIGOS (destino). Solo lo ve el supervisor por ahora y se bloquea durante una partida
 function syncModeBtn(){const b=document.getElementById('modeBtn');if(!b)return;b.hidden=false;b.disabled=!!S.started} // V1.03.51: el botón AMIGOS lo ve todo el mundo (antes solo el supervisor)
 function syncMainBtn(){renderStarsMeter();try{renderAsMesa()}catch(e){}try{colocarFlechas()}catch(e){}syncModeBtn();const b=document.getElementById('beginGame');if(!b)return;const v=document.getElementById('victory'),jugando=!!S.started&&(!v||v.classList.contains('hidden'));let cerrado=false;try{cerrado=!jugando&&nivelCerradoVista(Number(document.getElementById('aiLevel').value)||1)}catch(e){}const txt=jugando?'TERMINAR PARTIDA':(cerrado?'🔒 Bloqueado':'COMENZAR');if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('is-end',jugando);b.classList.toggle('bloqueado',cerrado);document.body.classList.toggle('nivel-cerrado',cerrado)} /* V1.03.99: nivel cerrado = solo se mira */
@@ -2805,8 +2809,9 @@ async function start(){
  if(S.started||repartiendo)return;
  // V1.02 (alternativa C): repartir al comenzar; si el reparto termina la partida (cuatro iguales), no continuar.
  if(!S.hands[0].length&&!S.hands[1].length){repartiendo=true;let ok;try{ok=await prepareReadyHand()}finally{repartiendo=false}if(ok===false)return}
+ if(!S.revancha)resolverEnJuego(true); // V1.03.170
  activateGame();
- if(S.revancha)toast('🔁 REVANCHA: si la ganas, recuperas tu estrella y sumas otra.',5000); // V1.03.161
+ if(S.revancha)toast('🔁 REVANCHA: tu estrella está en juego. Si ganas, sumas otra; si pierdes, se va.',5000); // V1.03.170
  if(S.rondaClaimed[1])say('Partida iniciada. Don Barajón tenía ronda y sumó 2 puntos.');
  else if(S.turn===0&&S.rounda[0])say('Partida iniciada. Tienes ronda: puedes reclamar 2 puntos antes de jugar.');
  if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession&&S.started)aiTurn()},900);}
@@ -3579,19 +3584,27 @@ function leerRevanchas(){try{const x=JSON.parse(localStorage.getItem(REVANCHA_KE
 function revanchasQuedan(nivel){const tope=revanchaTope(leerRachas()[nivel].p),n=Number(leerRevanchas()[nivel]);return Number.isFinite(n)?Math.max(0,Math.min(tope,Math.floor(n))):tope} // sin dato: todas (también al publicar esta versión)
 function guardarRevanchas(nivel,n){const x=leerRevanchas();x[nivel]=Math.max(0,n|0);try{localStorage.setItem(REVANCHA_KEY,JSON.stringify(x))}catch(e){}}
 function revanchaRecarga(nivel){if(!revanchaNivel(nivel))return;const r=leerRachas()[nivel];if(r.r===0)guardarRevanchas(nivel,revanchaTope(r.p))}
-function revanchaFin(nivel,gana){ // resultado de una revancha: ganada = devuelve la estrella perdida y suma otra; perdida o dejada = no quita otra
- nivel=Number(nivel);const x=leerRachas(),antes=x[nivel].r,meta=metaEstrellas(x[nivel].p);let completada=false;
- if(gana){x[nivel].r+=2;if(x[nivel].r>=meta){x[nivel].r=0;x[nivel].p++;completada=true}guardarRachas(x)}
- revanchaRecarga(nivel);
- return{nivel,antes,ahora:completada?meta:x[nivel].r,meta,completada,premios:x[nivel].p,gana:!!gana,revancha:true,premio:nombrePremio(nivel,completada?x[nivel].p-1:x[nivel].p)};
+/* V1.03.170 — ESTRELLA EN JUEGO. Al perder con oferta de revancha, la estrella no se quita todavía: queda «en juego» (localStorage donBarajonEstrellaEnJuegoV1)
+   y en la mesa brilla suave cada 9 s. Revancha ganada: +1 como siempre; perdida o dejada: se quita esa estrella. Si no acepta (CONTINUAR, CERRAR, otra partida,
+   recargar la página sin revancha a medias), la estrella se quita en ese momento. Las cuentas finales son las mismas que en V1.03.161. */
+const EN_JUEGO_KEY='donBarajonEstrellaEnJuegoV1';
+function estrellaEnJuego(){try{const x=JSON.parse(localStorage.getItem(EN_JUEGO_KEY)||'null');return x&&revanchaNivel(x.nivel)?Number(x.nivel):0}catch(e){return 0}}
+function marcarEnJuego(nivel){try{if(nivel)localStorage.setItem(EN_JUEGO_KEY,JSON.stringify({nivel:Number(nivel)}));else localStorage.removeItem(EN_JUEGO_KEY)}catch(e){}}
+function resolverEnJuego(avisar){const nv=estrellaEnJuego();if(!nv)return null;marcarEnJuego(0);let ri=null;try{ri=registrarRacha(false,nv)}catch(e){}
+ if(avisar&&ri&&ri.antes>0)toast(`Pierdes la estrella que estaba en juego: quedas con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[nv]}.`,4000);try{syncMainBtn()}catch(e){}return ri}
+function revanchaFin(nivel,gana){ // resultado de una revancha: ganada = +1 (la estrella en juego se queda); perdida o dejada = se quita la estrella en juego
+ nivel=Number(nivel);const pend=estrellaEnJuego()===nivel;marcarEnJuego(0);
+ if(!pend&&!gana){const x=leerRachas()[nivel];return{nivel,antes:x.r,ahora:x.r,meta:metaEstrellas(x.p),completada:false,premios:x.p,gana:false,revancha:true,premio:nombrePremio(nivel,x.p)}}
+ const ri=registrarRacha(!!gana,nivel);try{syncMainBtn()}catch(e){}return{...ri,revancha:true};
 }
-function textoOfertaRevancha(o){ // se muestra debajo de «Perdiste una estrella…»
- const x=leerRachas()[o.nivel],M=metaEstrellas(x.p),g=x.r+2,pr=nombrePremio(o.nivel,x.p);
- return `🔁 Don Barajón te ofrece la revancha${o.quedan>1?` (tienes ${o.quedan})`:''}. Si la ganas, recuperas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, sigues con ${x.r} de ${M}. Si ahora no quieres, la guardas para otra derrota.`;
+function textoOfertaRevancha(o){ // se muestra debajo de «Tu estrella queda en juego…»
+ const x=leerRachas()[o.nivel],M=metaEstrellas(x.p),g=x.r+1,pr=nombrePremio(o.nivel,x.p);
+ return `🔁 Don Barajón te ofrece la revancha${o.quedan>1?` (tienes ${o.quedan})`:''}. Si la ganas, conservas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, quedas con ${x.r-1} de ${M}. Si no la juegas ahora, también pierdes esa estrella, pero la revancha queda guardada para otra derrota.`;
 }
 function textoRacha(info){
  const n=NIVEL_NOMBRE[info.nivel],as=info.premio||nombrePremio(info.nivel,0),M=info.meta||3;
- if(info.revancha){if(info.gana){const b=textoRacha({...info,revancha:false});return{html:'¡Ganaste la revancha! Recuperaste tu estrella y sumaste otra. '+b.html,lost:false}}return{html:`Perdiste la revancha, pero no pierdes otra estrella: sigues con ${info.ahora} de ${M} en ${n}.`,lost:true}} // V1.03.161
+ if(info.enJuego)return{html:`Tu ${info.ahora}.ª estrella queda en juego: sigues con ${info.ahora} de ${M} en ${n}.`,lost:true}; // V1.03.170
+ if(info.revancha){if(info.gana){const b=textoRacha({...info,revancha:false});return{html:'¡Ganaste la revancha! Conservas tu estrella y sumas otra. '+b.html,lost:false}}return{html:info.antes>info.ahora?`Perdiste la revancha y la estrella que estaba en juego: quedas con ${info.ahora} de ${M} en ${n}.`:`Perdiste la revancha: sigues con ${info.ahora} de ${M} en ${n}.`,lost:true}} // V1.03.170
  if(info.gana){
   const est=`<span class="stars">${'★'.repeat(info.ahora)}${'☆'.repeat(M-info.ahora)}</span>`;
   if(info.completada)return{html:`¡Ya tienes ${info.nivel===4?'la carta':'el'} ${as}! ${info.premios>3?`Es la ${info.premios-2}.ª vez que ${info.nivel===4?'la':'lo'} ganas.`:`Completaste las ${M} estrellas en ${n}.`}<span class="stars">${'★'.repeat(M)}</span>`,lost:false};
@@ -3890,7 +3903,8 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
   const archived=archiveCurrentMatch(p,analysis);currentMatchArchiveId=archived?.id||null;currentResultRecorded=true;saveMatchWins();
   const nvR=Number(S.aiLevel||preferredAiLevel);revanchaOferta=null; // V1.03.161: la oferta se decide con las estrellas y revanchas de antes de perder
   if(p===1&&!S.revancha&&revanchaNivel(nvR)){try{const rb=leerRachas()[nvR].r,q=revanchasQuedan(nvR);if(rb>=1&&q>=1)revanchaOferta={nivel:nvR,quedan:q}}catch(e){}}
-  try{lastRachaInfo=S.revancha&&revanchaNivel(nvR)?revanchaFin(nvR,p===0):registrarRacha(p===0,nvR)}catch(e){lastRachaInfo=null} // V1.03.112: Leyenda también da y quita estrellas // V1.03.40: racha de victorias del nivel
+  try{if(revanchaOferta){marcarEnJuego(nvR);const x=leerRachas()[nvR];lastRachaInfo={nivel:nvR,antes:x.r,ahora:x.r,meta:metaEstrellas(x.p),completada:false,premios:x.p,gana:false,enJuego:true,premio:nombrePremio(nvR,x.p)}} /* V1.03.170: con oferta la estrella queda en juego */
+   else lastRachaInfo=S.revancha&&revanchaNivel(nvR)?revanchaFin(nvR,p===0):registrarRacha(p===0,nvR)}catch(e){lastRachaInfo=null} // V1.03.112: Leyenda también da y quita estrellas // V1.03.40: racha de victorias del nivel
   try{queueResult(buildResultRecord(p))}catch(e){} // V1.03: el resultado se envía al marcador general (formulario de Google)
  }
  lockSetup(false);$('#beginGame').disabled=true;$('#endGame').disabled=true;
@@ -4371,10 +4385,10 @@ document.addEventListener('click',e=>{const t=e.target,b=t&&t.closest?t.closest(
 $('#viewCurrentLog').onclick=()=>{viewingArchivedMatch=null;setPanelView(null);setAuditMode(true)};
 $('#viewBack').onclick=()=>{if($('#settings').classList.contains('audit-mode')){setAuditMode(false);setPanelView(null);setSettingsTab('hist')}else setPanelView(null)};
 
-$('#again').onclick=()=>{finCerrado=false;prepareNewGame()};
+$('#again').onclick=()=>{resolverEnJuego(true);finCerrado=false;prepareNewGame()}; // V1.03.170: no aceptó la revancha: se quita la estrella en juego
 // V1.03.45: CERRAR (y la X) de la pantalla final: se cierra sin empezar otra partida; la mesa queda con el marcador final y COMENZAR prepara una partida nueva
 let finCerrado=false;
-function cerrarFinPartida(){$('#victory').classList.add('hidden');{const f=document.getElementById('fireworks');if(f)f.remove()}finCerrado=false;prepareNewGame();syncMainBtn()} // V1.03.47: la mesa queda en espera, lista para COMENZAR, con las estrellas del nivel al día
+function cerrarFinPartida(){resolverEnJuego(true);$('#victory').classList.add('hidden');{const f=document.getElementById('fireworks');if(f)f.remove()}finCerrado=false;prepareNewGame();syncMainBtn()} // V1.03.47: la mesa queda en espera, lista para COMENZAR, con las estrellas del nivel al día
 $('#victoryClose').onclick=cerrarFinPartida;$('#victoryX').onclick=cerrarFinPartida;
 // V1.03.20: cuando gana el jugador, Don propone subir de nivel (o revancha en Experto); el botón cambia el nivel y comienza la nueva partida
 function showLevelUp(p,rinfo){ // V1.03.131: pantalla final con botones uniformes (CONTINUAR · JUGAR EN: [nivel] · CERRAR)
@@ -4480,7 +4494,7 @@ setInterval(checkNewVersion,300000);
 $('#modeBtn').onclick=()=>{if(S.started)return;location.href='amigos/?v='+Date.now()}; // V1.03.50: lleva al modo Amigos (página aparte)
 $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.contains('hidden'))return;return $('#endGame').onclick()}if(nivelCerradoVista(Number($('#aiLevel').value)||1)){volverNivelAbierto();return} /* V1.03.99/110: el botón gris devuelve al último nivel abierto */if(finCerrado){finCerrado=false;prepareNewGame()} /* V1.03.45: después de CERRAR la pantalla final */goFullscreen();return start.apply(this,arguments)}; // V1.03.02: pantalla completa (solo celulares/tabletas Android; el iPhone no la permite)
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
-$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel);const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, no pierdes estrellas y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida, pero no pierdes otra estrella.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(!sinJugar)toast(`Dejaste la revancha: sigues con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.161 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
+$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel);const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, pierdes la estrella que está en juego y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida: pierdes la estrella que está en juego.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(ri.antes>ri.ahora)toast(`Pierdes la estrella que estaba en juego: quedas con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.170 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
 $('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las partidas guardadas? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
 function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
@@ -5178,6 +5192,7 @@ function snapRead(){
  }catch(e){snapClear();return null}
 }
 function snapRestore(x){
+ if(!(x&&x.S&&x.S.revancha))resolverEnJuego(true); // V1.03.170
  prepareNewGame();
  S=x.S;S.busy=false;S.pending=null;S.paused=false;S.started=true;
  resumedMoves=x.moves;resumedPlayerMoves=x.pm|0;currentGameStartedAt=x.started||new Date().toISOString();
@@ -5197,14 +5212,15 @@ setInterval(snapSave,1500);
 window.addEventListener('pagehide',snapSave);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')snapSave()});
 async function offerResume(){
- const x=snapRead();if(!x||S.started||repartiendo)return;
+ const x=snapRead();if(!(x&&x.S&&x.S.revancha))resolverEnJuego(true); // V1.03.170: al abrir sin revancha a medias, la estrella en juego se quita
+ if(!x||S.started||repartiendo)return;
  const lv=NIVEL_NOMBRE[Number(x.S.aiLevel)];
  try{await checkOwner()}catch(e){} // V1.03.71: se confirma si juega el administrador antes de ofrecer la cancelación sin penalizar
  if(S.started||repartiendo)return; // V1.03.162: ya se está barajando para una partida nueva
  const adm=!!ownerUnlocked,rev=!!x.S.revancha&&revanchaNivel(x.S.aiLevel); // V1.03.161: dejar una revancha no quita otra estrella
- const r=await gamePanel({title:rev?'REVANCHA PENDIENTE':'PARTIDA PENDIENTE',text:adm?`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${rev?(x.pm>0?' Si la dejas, cuenta como revancha perdida, pero no pierdes otra estrella.':' Si la dejas, la revancha vuelve a quedar guardada.'):x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
+ const r=await gamePanel({title:rev?'REVANCHA PENDIENTE':'PARTIDA PENDIENTE',text:adm?`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla? Como administrador puedes cancelarla sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:`Dejaste ${rev?'una revancha':'una partida'} a medias en ${lv} (marcador ${x.S.score[0]}–${x.S.score[1]}). ¿Quieres continuarla?${rev?(x.pm>0?' Si la dejas, cuenta como revancha perdida: pierdes la estrella que está en juego.':' Si la dejas, pierdes la estrella que está en juego y la revancha vuelve a quedar guardada.'):x.pm>0?` Si la dejas, cuenta como derrota: pierdes una estrella en ${lv} (si tienes).`:''}`,left:{label:adm?'CANCELAR SIN PENALIZAR':'DEJARLA',value:false},right:{label:'CONTINUAR',value:true},dismiss:true});
  if(r===false){
-  if(rev){const nv=Number(x.S.aiLevel);if(adm||!(x.pm>0))guardarRevanchas(nv,revanchasQuedan(nv)+1);revanchaFin(nv,false)}
+  if(rev){const nv=Number(x.S.aiLevel);if(adm||!(x.pm>0))guardarRevanchas(nv,revanchasQuedan(nv)+1);if(adm)marcarEnJuego(0);else{const ri=revanchaFin(nv,false);if(ri.antes>ri.ahora)toast(`Pierdes la estrella que estaba en juego en ${NIVEL_NOMBRE[nv]}.`,3500)}} /* V1.03.170: el administrador cancela sin penalizar */
   else if(x.pm>0&&!adm){const ri=registrarRacha(false,Number(x.S.aiLevel));if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}
   snapClear();
  }else snapRestore(x);
