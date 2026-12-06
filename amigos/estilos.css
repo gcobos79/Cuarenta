@@ -352,3 +352,11 @@ body.cuatro .fila.yo .etq{order:2;margin-top:2px}
 .config .opc.jugadores input{width:18px;height:18px;accent-color:#c9a45c}
 .config .solo4[hidden]{display:none}
 body.cuatro .estado .reloj{width:14px;height:19px;margin:-4px 4px -3px 0}
+/* V2.59 — parejas en la sala de espera de 4: títulos de grupo y cambio de lugar (solo el anfitrión, antes de COMENZAR) */
+.lb-jugadores li.grupo-tit{display:block;border:0;background:none;padding:6px 2px 0;margin:6px 0 0;font:700 10px "DM Sans",sans-serif;letter-spacing:.16em;color:#f0d9a9}
+.lb-jugadores li.grupo-tit:first-child{margin-top:0;padding-top:0}
+.lb-jugadores li.movible{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
+.lb-jugadores li.elegido{border-color:#f5d27a;background:#3a2f12cc;box-shadow:0 0 0 2px #f5d27a66}
+.lb-jugadores li.destino{border-color:#f5d27a;border-style:solid;background:#2c3a1acc}
+.lb-jugadores li.arrastrando{position:relative;z-index:5;cursor:grabbing;background:#14305a;box-shadow:0 8px 22px #000a;transition:none}
+.lb-orden{margin:0 0 6px;font-size:12px;line-height:1.4;color:#f0d9a9}
