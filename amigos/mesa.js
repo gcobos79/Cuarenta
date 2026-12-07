@@ -1,5 +1,5 @@
 /* CUARENTA · Amigos — mesa y salas (V2.04).
-   Dos modos: «prueba local» (dos personas en la misma pantalla) y «en línea» (cada amigo desde su celular).
+   Se juega en línea: cada amigo desde su celular (V2.62: se quitó la «prueba local» en una sola pantalla).
    En línea, el celular anfitrión reparte, valida las jugadas con reglas.js y guarda el estado de la sala; los demás envían sus jugadas
    como acciones y dibujan lo que reciben.
    E es el estado real (el más reciente); V es lo que se ve en pantalla: va un paso atrás mientras se anima cada jugada. */
@@ -7,16 +7,13 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.61', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
-  let E = null, V = null, modo = null /* null | 'local' | 'red' */, nombres = ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'], ocupado = false, preguntada = '', ultimaCartaId = null;
+  const VERSION = 'V2.62', CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
+  let E = null, V = null, modo = null /* null | 'red' */, nombres = ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
   let turnoMioAntes = false, pendEv = 0;
   let claveAdmin = '', histDias = 1;
-  let nLocal = 2; // jugadores de la prueba local (2 o 4)
-  let pruebaLocal = false; // gancho de las pruebas automáticas: muestra la prueba local aunque no se sea administrador
-  const verLocal = () => esAdmin || pruebaLocal; // la «prueba en esta pantalla» la ve el administrador
-  let esAdmin = false, panelFin = false, victoriasLocal = [0, 0]; // administrador (ve la prueba local); aviso de fin ya visto; partidas ganadas de la prueba local
+  let esAdmin = false, panelFin = false; // administrador (ve el historial); aviso de fin ya visto
   // V2.56 (Solo V1.03.160): esDueno = la clave es correcta (sus salas se siguen marcando «adm»); esAdmin = privilegios a la vista, apagados con
   // VER COMO JUGADOR NORMAL (interruptor de Preferencias en Solo; se guarda en este dispositivo y se lee al cargar)
   let esDueno = false;
@@ -49,10 +46,10 @@
   // V2.59 — 2 o 4 jugadores. Con 4 (dos parejas) el asiento s es del equipo s % 2; marcador, cartas levantadas y partidas ganadas van por equipo.
   // En pantalla, igual que con 2: abajo tú y arriba UNA fila: la del jugador que tiene el turno o, cuando te toca a ti, la del que juega después de ti.
   // Cada jugador tiene su número (asiento + 1 = orden de juego; al entrar, el orden de entrada, que el anfitrión puede cambiar en la sala de espera).
-  const nJug = () => { const D = V || E; return D ? (D.n || 2) : (modo === 'red' && S ? S.maximo : (modo === 'local' ? nLocal : 2)); };
+  const nJug = () => { const D = V || E; return D ? (D.n || 2) : (modo === 'red' && S ? S.maximo : 2); };
   const cuatro = () => nJug() === 4;
   const equipoDe = s => (cuatro() ? s % 2 : s);
-  const yo = () => (modo === 'red' ? S.asiento : (cuatro() ? ((V || E) ? (V || E).turn : 0) : 0)); // quién escucha y mira (prueba local: el de abajo; con 4, el que tiene el turno)
+  const yo = () => (modo === 'red' ? S.asiento : 0); // quién escucha y mira
   const abajo = () => yo();
   const arriba = () => { if (!cuatro()) return 1 - abajo(); const D = V || E, t = D ? D.turn : -1; return t >= 0 && t !== abajo() ? t : (abajo() + 1) % 4; };
   const jugadorEn = dom => (dom === 0 ? abajo() : arriba());
@@ -63,7 +60,7 @@
   const pad2 = n => String(Math.max(0, Math.round(Number(n) || 0))).padStart(2, '0');
   // Reloj de arena (turno del rival): la arena cae unos 3 segundos y luego da la vuelta (ver estilos.css)
   const RELOJ = '<span class="reloj" role="img" aria-label="En espera"><svg viewBox="0 0 24 32" aria-hidden="true"><path class="arena arriba" d="M6.6 4.6H17.4C17.1 9.6 13.8 11.7 12 14.6 10.2 11.7 6.9 9.6 6.6 4.6Z"/><path class="arena abajo" d="M6.6 27.4H17.4C16.4 23.6 13.5 22.1 12 20 10.5 22.1 7.6 23.6 6.6 27.4Z"/><line class="hilo" x1="12" y1="14.6" x2="12" y2="26.5"/><path class="vidrio" d="M5 3.5H19C19 11 14 13 12 16 14 19 19 21 19 28.5H5C5 21 10 19 12 16 10 13 5 11 5 3.5Z"/><rect class="tapa" x="3" y="1" width="18" height="2.5" rx="1"/><rect class="tapa" x="3" y="28.5" width="18" height="2.5" rx="1"/></svg></span>';
-  const ganadas = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).victorias || 0) : victoriasLocal[p]); // p: equipo (sus dos jugadores llevan la misma cuenta)
+  const ganadas = p => (modo === 'red' ? ((S.jugadores.find(j => j.asiento === p) || {}).victorias || 0) : 0); // p: equipo (sus dos jugadores llevan la misma cuenta)
   const marcadorPartidas = () => `${nomEq(0)} ${ganadas(0)} — ${nomEq(1)} ${ganadas(1)}`;
   const esFigura = c => c.rank === 'J' || c.rank === 'Q' || c.rank === 'K';
   const cartaHTML = (c, extra) => `<div class="card ${c.color}${esFigura(c) ? ' figcard' : ''}${extra || ''} foto" data-id="${c.id}" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${esFigura(c) ? `<svg class="fig" viewBox="0 0 200 280" aria-hidden="true"><use href="#fig${c.rank}"/></svg>` : `<b class="pip">${c.suit}</b>`}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
@@ -91,9 +88,13 @@
 
   // ---- dibujo (siempre desde V, lo que se ve) ----
   function textoBoton() {
-    if (!modo) return { t: 'PRUEBA LOCAL', dis: false, fin: false, espera: true };
-    if (modo === 'local') return E && E.estado === 'jugando' ? { t: 'TERMINAR PARTIDA', fin: true } : { t: 'SALIR' };
-    if (!E) return S.anfitrion ? { t: 'COMENZAR', dis: S.jugadores.length < S.maximo, espera: S.jugadores.length >= S.maximo } : { t: 'ESPERANDO AL ANFITRIÓN', dis: true };
+    if (!modo) return { t: 'COMENZAR', dis: true }; // en el menú el botón no se muestra
+    if (!E) {
+      if (!S.anfitrion) return { t: 'ESPERANDO AL ANFITRIÓN', dis: true };
+      // V2.62: cuando están todos los jugadores y la presencia confirma que todos están conectados (en verde), COMENZAR parpadea
+      const lleno = S.jugadores.length >= S.maximo, todosVerde = lleno && S.conectados.length > 0 && S.jugadores.every(j => S.conectados.includes(j.id));
+      return { t: 'COMENZAR', dis: !lleno, parpadea: todosVerde };
+    }
     return E.estado === 'jugando' ? { t: S.anfitrion ? 'TERMINAR PARTIDA' : 'SALIR DE LA PARTIDA', fin: true } : { t: 'SALIR' };
   }
   function dibujar() {
@@ -110,7 +111,6 @@
     document.body.classList.toggle('sin-mesa', !D || finVisible); // en el menú, el lobby y el panel de revancha no hay cartas: el tapete usa todo el espacio
     $('#config').hidden = !!modo; $('#lobby').hidden = !(red && !D); $('#estado').hidden = !D; $('#revancha').hidden = !finVisible; $('#mesa').hidden = finVisible;
     $('#btnHistorial').hidden = !esAdmin || !!modo; // el historial lo ve solo el administrador, desde el menú
-    $('details.local').hidden = !verLocal(); // la prueba en esta pantalla solo la ve el administrador
     ['g0', 'g1'].forEach((id, p) => { const e = $('#' + id); e.hidden = !modo; e.textContent = modo ? 'GANADAS ' + ganadas(p) : ''; });
     if (finVisible) dibujarRevancha();
     if (red && !D) dibujarLobby();
@@ -123,11 +123,10 @@
       if (avisoFijo && $('#aviso').textContent === avisoFijo) { $('#aviso').textContent = ''; avisoFijo = ''; } // el mensaje del lobby no se queda durante la partida
       $('#p0').textContent = pad2(D.score[0]); $('#p1').textContent = pad2(D.score[1]);
       $('#c0').textContent = pad2(D.captured[0].length); $('#c1').textContent = pad2(D.captured[1].length); // cartas levantadas de cada jugador (ya no hay «Levantadas» en la mesa)
-      const ver = $('#oVer').checked;
       [0, 1].forEach(dom => {
         const p = jugadorEn(dom);
         const activa = jugando && D.turn === p && !ocupado && (red ? (p === S.asiento && !S.enviando) : true);
-        const cara = red ? p === S.asiento : (ver || D.turn === p);
+        const cara = red && p === S.asiento;
         $('#mano' + dom).classList.toggle('activa', activa);
         $('#mano' + dom).innerHTML = D.hands[p].map(c => cara ? cartaHTML(c, activa ? ' jugable' : '') : dorsoHTML).join('');
         $(dom === 0 ? '.fila.yo' : '.fila.opp').classList.toggle('su-turno', jugando && D.turn === p);
@@ -146,8 +145,8 @@
       }
     }
     const b = textoBoton(), pr = $('#principal');
-    pr.hidden = !modo && !verLocal(); // sin partida, el botón PRUEBA LOCAL solo lo ve el administrador
-    pr.textContent = b.t; pr.disabled = !!b.dis; pr.classList.toggle('fin', !!b.fin); pr.classList.toggle('espera', !!b.espera);
+    pr.hidden = !modo; // en el menú (sin sala) el botón principal no se muestra (V2.62: ya no existe la prueba local)
+    pr.textContent = b.t; pr.disabled = !!b.dis; pr.classList.toggle('fin', !!b.fin); pr.classList.toggle('espera', !!b.espera); pr.classList.toggle('parpadea', !!b.parpadea);
     const solo = $('#irSolo'), bloquea = jugando || red; solo.setAttribute('aria-disabled', String(bloquea)); solo.tabIndex = bloquea ? -1 : 0; solo.hidden = bloquea; /* dentro de una sala o jugando no se muestra SALIR: en la sala se usa SALIR DE LA SALA */
     $('#btnVoz').classList.toggle('off', !Voz.activa()); $('#btnVoz').setAttribute('aria-pressed', String(Voz.activa()));
     $('#btnSonido').classList.toggle('off', !Efectos.sonido()); $('#btnSonido').setAttribute('aria-pressed', String(Efectos.sonido()));
@@ -260,7 +259,6 @@
     $('#rvEstado').textContent = estado; $('#rvOtra').disabled = mio; $('#rvOtra').textContent = mio ? 'LISTO' : 'JUGAR OTRA VEZ';
   }
   async function marcarListo() { // quiero jugar otra vez
-    if (modo === 'local') { comenzarLocal(); return; }
     if (!S || !V || V.estado !== 'fin') return;
     if (S.anfitrion) {
       await serie(async () => { const j = S.jugadores.find(x => x.id === S.id); if (j) j.listo = true; try { await Red.guardar(S.codigo, { jugadores: S.jugadores }); } catch (e) { toast('No se pudo avisar. Revisa tu conexión.'); } dibujar(); await intentarRevancha(); });
@@ -352,7 +350,6 @@
         if (!rapido) await Efectos.grande(`FIN DE LA TANDA\n${MAY(nomEq(0))}: ${a} CARTAS · ${MAY(nomEq(1))}: ${b} CARTAS\n${res}`, 4800);
       } else if (e.tipo === 'fin') {
         const mot = { cuatro: 'por cuatro cartas iguales' + (cuatro() && Number.isInteger(e.jugador) ? ' de ' + nom(e.jugador) : ''), caida38: 'con una caída estando en 38', '40': 'al llegar a 40 puntos', abandono: cuatro() ? 'porque un jugador del otro equipo salió de la partida' : 'porque el otro jugador salió de la partida' }[e.motivo] || '';
-        if (modo === 'local') victoriasLocal[e.ganador]++;
         dibujar();
         await ventana((cuatro() ? '¡GANAN ' : '¡GANA ') + MAY(nomEq(e.ganador)) + '!', `<p>${mot ? (cuatro() ? 'Ganan ' : 'Gana ') + mot + '.\n' : ''}Marcador de esta partida: ${esc(nomEq(0))} ${e.puntos[0]} — ${esc(nomEq(1))} ${e.puntos[1]}\nPartidas ganadas: ${esc(marcadorPartidas())}</p>`, [{ txt: 'CONTINUAR', val: 1, id: 'continuarFin' }]);
         ultimaCartaId = null; preguntada = '';
@@ -418,15 +415,14 @@
 
   function irASolo() { try { if (!window.__sinSalto) location.href = '../?desde=amigos&v=' + Date.now(); } catch (e) { } } // TERMINAR PARTIDA devuelve al juego Solo
   async function terminar() {
-    if (!E || E.estado !== 'jugando' || ocupado) return;
-    const red = modo === 'red';
+    if (!E || E.estado !== 'jugando' || ocupado || modo !== 'red') return;
+    const red = true;
     ocupado = true;
     const r = await ventana(red && !S.anfitrion ? 'SALIR DE LA PARTIDA' : 'TERMINAR PARTIDA', `<p>${red ? (S.maximo === 4 ? (S.anfitrion ? '¿Realmente deseas terminar la partida? Tus amigos verán que saliste y gana la otra pareja.' : '¿Realmente deseas salir? La partida termina y gana la otra pareja.') : (S.anfitrion ? '¿Realmente deseas terminar la partida? Tu amigo verá que saliste.' : '¿Realmente deseas salir? La partida termina y gana tu amigo.')) : '¿Realmente deseas terminar la partida? Se perderá el avance de esta partida.'}</p>`,
       [{ txt: 'SEGUIR JUGANDO', val: 0, id: 'seguir' }, { txt: red && !S.anfitrion ? 'SALIR' : 'TERMINAR PARTIDA', val: 1, clase: 'fin', id: 'terminarSi' }]);
     ocupado = false;
     if (r === 1) {
-      if (!red) { Voz.callar(); E = null; V = null; modo = null; ultimaCartaId = null; preguntada = ''; irASolo(); return; }
-      else if (S.anfitrion) { await serie(async () => { const ev = abandono(S.asiento); anotarRegistro(ev, null); await publicar(ev); }); const cod = S.codigo; quitarEscuchas(); borrarSesion(); Voz.callar(); await new Promise(r => setTimeout(r, 2500)); try { await Red.cerrarSala(cod); } catch (e) { } irASolo(); return; } // el amigo alcanza a ver que ganó
+      if (S.anfitrion) { await serie(async () => { const ev = abandono(S.asiento); anotarRegistro(ev, null); await publicar(ev); }); const cod = S.codigo; quitarEscuchas(); borrarSesion(); Voz.callar(); await new Promise(r => setTimeout(r, 2500)); try { await Red.cerrarSala(cod); } catch (e) { } irASolo(); return; } // el amigo alcanza a ver que ganó
       else { anotarRegistro([{ tipo: 'fin', ganador: 1 - equipoDe(S.asiento), motivo: 'abandono', puntos: E.score.slice() }], null); try { await Red.enviarAccion(S.codigo, S.id, 'salir', {}); } catch (e) { } quitarEscuchas(); borrarSesion(); Voz.callar(); irASolo(); return; }
     }
     dibujar();
@@ -434,19 +430,6 @@
   function abandono(seat) { // el jugador «seat» sale: gana el otro (con 4, la otra pareja)
     E.estado = 'fin'; E.ganador = 1 - ((E.n || 2) === 4 ? seat % 2 : seat); E.motivo = 'abandono';
     return [{ tipo: 'fin', ganador: E.ganador, motivo: 'abandono', puntos: E.score.slice() }];
-  }
-
-  // ---- prueba local ----
-  function comenzarLocal() {
-    if (!verLocal()) return;
-    const n = $('#o4j').checked ? 4 : 2;
-    const nuevosNombres = [0, 1, 2, 3].map(i => limpia($('#nom' + i).value) || 'Jugador ' + (i + 1));
-    if (modo !== 'local' || nuevosNombres.join() !== nombres.join() || n !== nLocal) victoriasLocal = [0, 0]; // otros jugadores: el marcador de partidas empieza de cero
-    nombres = nuevosNombres; panelFin = false; nLocal = n;
-    modo = 'local'; E = nueva({ rule38: $('#o38').checked, falta4: $('#o4f').checked, jugadores: n }); V = null;
-    ultimaCartaId = null; preguntada = ''; ocupado = false; $('#aviso').textContent = '';
-    const iniciales = E.eventosIniciales || []; delete E.eventosIniciales;
-    encolarEv(iniciales, clonar(E));
   }
 
   // ---- en línea ----
@@ -591,16 +574,15 @@
   // ---- eventos de la pantalla ----
   $('#principal').onclick = () => {
     Efectos.desbloquear();
-    if (!modo) comenzarLocal();
-    else if (modo === 'local') { if (E && E.estado === 'jugando') terminar(); else { E = null; V = null; modo = null; panelFin = false; dibujar(); } }
-    else if (!E) comenzarRed();
+    if (!modo) return;
+    if (!E) comenzarRed();
     else if (E.estado === 'jugando') terminar();
     else salirSala(true);
   };
   $('#btnCrear').onclick = crearSalaUI; $('#btnUnirme').onclick = unirmeUI;
   $('#btnHistorial').onclick = abrirHistorial;
   $('#rvOtra').onclick = marcarListo;
-  $('#rvSalir').onclick = () => { if (modo === 'local') { E = null; V = null; modo = null; panelFin = false; dibujar(); } else salirSala(true); };
+  $('#rvSalir').onclick = () => salirSala(true);
   $('#miNombre').addEventListener('input', revisarAdmin);
   $('#lbSalir').onclick = () => salirSala(true);
   $('#lbCopiar').onclick = async () => { try { await navigator.clipboard.writeText(S.codigo); toast('Código copiado: ' + S.codigo, 2000); } catch (e) { toast('Código: ' + S.codigo, 3000); } };
@@ -709,8 +691,6 @@
     const c = e.target.closest('.mano .card.jugable'); if (!c) return;
     jugarCarta(jugadorEn(Number(c.parentElement.id.slice(4))), c.dataset.id);
   });
-  $('#oVer').addEventListener('change', dibujar);
-  { const o4 = $('#o4j'), mostrar = () => document.querySelectorAll('.solo4').forEach(x => { x.hidden = !o4.checked; }); o4.addEventListener('change', mostrar); mostrar(); }
   // V2.59: el anfitrión elige 2 o 4 jugadores (se recuerda la última elección en este dispositivo)
   { const j2 = $('#j2'), j4 = $('#j4'); try { if (localStorage.getItem('amigosJugadores') === '4') j4.checked = true; } catch (e) { }
     [j2, j4].forEach(x => x.addEventListener('change', () => { try { localStorage.setItem('amigosJugadores', j4.checked ? '4' : '2'); } catch (e) { } })); }
@@ -742,7 +722,7 @@
   $('#tabAnf').onclick = () => elegirPestana(false); $('#tabInv').onclick = () => elegirPestana(true);
   $('.pestanas').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); elegirPestana(e.key === 'ArrowRight', true); } });
   try { elegirPestana(localStorage.getItem('amigosPestana') === 'invitado'); } catch (e) { }
-  window.Mesa = { nombreEscrito, forzarAdmin(v, clave) { esAdmin = esDueno = !!v; if (clave) claveAdmin = clave; dibujar(); }, verPruebaLocal(v) { pruebaLocal = !!v; dibujar(); }, get esAdmin() { return esAdmin; }, get E() { return E; }, get V() { return V; }, get S() { return S; }, get modo() { return modo; }, get ocupado() { return ocupado; }, jugarCarta, dibujar, preguntarRonda };
+  window.Mesa = { nombreEscrito, forzarAdmin(v, clave) { esAdmin = esDueno = !!v; if (clave) claveAdmin = clave; dibujar(); }, get esAdmin() { return esAdmin; }, get E() { return E; }, get V() { return V; }, get S() { return S; }, get modo() { return modo; }, get ocupado() { return ocupado; }, jugarCarta, dibujar, preguntarRonda };
   dibujar();
   revisarAdmin();
   reanudar();

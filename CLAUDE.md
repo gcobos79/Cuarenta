@@ -48,11 +48,11 @@
 
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
-  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Frases de Don sin repetir en la tanda (V1.03.169) · Nivel 3 (Experto).
+  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Abandono en el histórico (V1.03.174, `archivarAbandono()`) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Frases de Don sin repetir en la tanda (V1.03.169) · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
   Comentarios de jugadores · Invitación a compartir.
 - **HISTÓRICOS y registro:** pestañas (V1.03.155, `hx*`) · Historial por tarjetas (V1.03.141, `resumenPartida()`) · Partidas guardadas a mano (V1.03.153; cargar borra, V1.03.165) ·
-  Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Brillo de COPIAR (V1.03.158) · Reparto de la tanda (V1.03.166, `repartoDelCiclo()`) · Luz de cometa en el mensaje del día (V1.03.166).
+  Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Copiar toda la partida manteniendo presionado (V1.03.174, `textoRegistroCompleto()`) · Brillo de COPIAR (V1.03.158) · Reparto de la tanda (V1.03.166, `repartoDelCiclo()`) · Luz de cometa en el mensaje del día (V1.03.166).
 - **Perfil, en modo sombra (Don no lo usa):** Perfil de juego (V1.03.139) · Detector de patrones (V1.03.140, `motor/detector.js`) · Evaluación del perfil (V1.03.143).

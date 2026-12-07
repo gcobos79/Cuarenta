@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#100f0d">
-<title>CUARENTA · Amigos V2.61</title>
+<title>CUARENTA · Amigos V2.62</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head><body>
@@ -104,16 +104,6 @@
      <label class="nom" for="codigoSala">Código de la sala</label>
      <div class="unirse"><input type="text" id="codigoSala" maxlength="3" placeholder="ABC" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="btnUnirme" type="button">UNIRME</button></div>
     </section>
-    <details class="local">
-     <summary>Prueba en esta pantalla</summary>
-     <label class="nom" for="nom0">Jugador 1</label><input type="text" id="nom0" maxlength="20" value="Jugador 1" autocomplete="off">
-     <label class="nom" for="nom1">Jugador 2</label><input type="text" id="nom1" maxlength="20" value="Jugador 2" autocomplete="off">
-     <label class="opc"><span>4 jugadores</span><input type="checkbox" id="o4j"></label>
-     <label class="nom solo4" for="nom2">Jugador 3 (compañero del 1)</label><input class="solo4" type="text" id="nom2" maxlength="20" value="Jugador 3" autocomplete="off">
-     <label class="nom solo4" for="nom3">Jugador 4 (compañero del 2)</label><input class="solo4" type="text" id="nom3" maxlength="20" value="Jugador 4" autocomplete="off">
-     <label class="opc"><span>Ver las cartas de los dos</span><input type="checkbox" id="oVer" checked></label>
-     <p>Pulsa el botón de abajo para empezar la prueba.</p>
-    </details>
     <button class="btn" id="btnHistorial" type="button" hidden>HISTORIAL DE PARTIDAS</button>
    </div>
    <div class="lobby revancha" id="revancha" hidden>
@@ -138,7 +128,7 @@
    <div class="ajustes"><button class="tg" id="btnVoz" type="button" aria-pressed="true" title="Voz de Don Barajón" aria-label="Voz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 13h5"/><path class="tacha" d="M3 3l18 18"/></svg></button><button class="tg" id="btnSonido" type="button" aria-pressed="true" title="Sonido de las cartas" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="tacha" d="M3 3l18 18"/></svg></button></div>
    <span class="salto" aria-hidden="true"></span>
    <a class="btn" id="irSolo" href="../?desde=amigos" title="Salir de Amigos y volver al juego Solo">SALIR</a>
-   <button class="btn espera" id="principal" type="button">PRUEBA LOCAL</button>
+   <button class="btn" id="principal" type="button" hidden>COMENZAR</button>
   </footer>
  </main>
 </div>
