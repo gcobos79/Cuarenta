@@ -1,4 +1,42 @@
-CUARENTA · AMIGOS — V2.36
+CUARENTA · AMIGOS — V2.61
+
+Opción de jugadores sin «parejas» (V2.60 / Solo V1.03.172): al crear la sala dice solo «Jugadores: 2 · 4» (antes «4 (parejas)», que podía leerse como 4 parejas = 8 personas). La sala de espera sigue mostrando «Pareja 1 / Pareja 2» junto a cada nombre. No cambia ninguna regla.
+
+Partida de 4 jugadores por parejas (V2.59): al crear la sala, el anfitrión elige JUGADORES: 2 o 4 (se recuerda la última elección). La partida de 2 sigue exactamente igual (comprobado con 3.000 partidas al azar: mismo estado y mismos avisos que antes). Con 4: los asientos 1.º y 3.º (anfitrión y tercer invitado) son la Pareja 1 y los asientos 2.º y 4.º la Pareja 2; la sala de espera muestra a qué pareja va cada uno y se llena en el primer asiento libre. Parejas en la sala de espera (V2.61 / Solo V1.03.173): la sala de espera de 4 muestra dos grupos, PAREJA 1 (jugadores 1 y 3) y PAREJA 2 (jugadores 2 y 4); antes de COMENZAR, solo el anfitrión puede cambiar a alguien de pareja: toca un nombre y luego otro (o lo arrastra encima) y los dos cambian de lugar, también con un lugar vacío. Los demás lo ven al instante. El número de cada jugador es su orden de juego, que siempre alterna parejas. Reglas de Don Barajón, sin variantes de otras fuentes: la tanda tiene 2 secciones (5 cartas por jugador en cada una); empieza el jugador a la derecha del repartidor y se juega hacia la derecha; caída (solo sobre la carta del rival anterior, nunca del compañero) y limpia 2, caída y limpia 4, ronda 2 (en tu turno, antes de jugar la primera carta de la sección), bono de +4 a la pareja rival por caída sobre la ronda, cuatro iguales gana, conteo por pareja (solo suma la que levantó más; 20–20: 6 para la que no repartió). «4 de falta»: cobra la pareja rival si ni el repartidor ni su compañero levantaron en la sección 1. «38 que no juegan» cuenta por pareja. Al cerrar la tanda reparte el jugador siguiente; en la revancha, también el siguiente. Barajado justo y 50-50 adaptados a 4 manos (barajaJusta4 y regla5050_4 en reglas.js): una bandera de ronda por jugador, coincidencias entre manos rivales vecinas, y la 50-50 mira cada par de rivales vecinos de la sección 1. Pantalla igual que la de 2: abajo tus cartas («Tú · Jugador 2») y arriba una sola fila, la del jugador que tiene el turno o, en tu turno, la del que juega después de ti («Jugador 3 · Carla · rival»). Cada jugador tiene su número 1 a 4 (orden de entrada a la sala = orden de juego; la sala de espera va numerada). En tu turno: «¡TU TURNO!» y el sonido; en los demás celulares: reloj de arena y «ESPERANDO LA JUGADA DE: CARLA (3)». Los marcadores son de cada pareja. Voz: «de tu compañero», «de los rivales», «tu equipo» (frases nuevas: suenan con la voz del aparato hasta grabarlas; lista en Voz.catalogo4()). Si alguien sale en plena partida gana la otra pareja y los demás vuelven a la sala de espera en sus asientos. El registro de la última partida (Solo, HISTÓRICOS) también guarda las partidas de 4, por parejas y solo con la mano propia. JUEGOS ACTUALES del administrador muestra las dos parejas con la migración supabase/012_actuales_parejas.sql.
+
+Regla 50-50 (V2.58 / Solo V1.03.169): solo en la sección 1 de cada tanda, ya pasado el barajado justo y antes de repartir, si las dos manos comparten exactamente 3 valores (cada valor cuenta una vez) se sortea sí/no al 50 %. Con sí, una de esas cartas (al azar, de cualquiera de las dos manos) se cambia por una carta al azar del resto del mazo para que queden 2 valores en común, sin crear rondas, cuatro iguales ni coincidencias de 4. El registro de la última partida anota el sorteo, sin cartas (evento «cincuenta», E.cincuenta). Código: regla5050() en reglas.js.
+
+Tanda (V2.57 / Solo V1.03.168): el «ciclo» (las 4 secciones) se llama TANDA en la línea de arriba («Tanda 1 · Sección 1/4»), en FIN DE LA TANDA, en el registro de la última partida, en la lista de juegos actuales y en la voz («Nueva tanda. Reparte…»). Las dos frases nuevas de la voz ya están grabadas (voz/generar_amigos.py). Los nombres internos (ciclo, cycle) no cambian.
+
+Última partida de Amigos en el histórico (V2.55 / Solo V1.03.156): cada celular guarda, solo en sí mismo, la ÚLTIMA partida en línea que jugó (la nueva reemplaza a la anterior; nada se envía a Supabase). El registro anota cada jugada (carta, capturas, caída, limpia, puntos, marcador y cartas que quedan en la mesa), las rondas y el bono de la ronda, «38 que no juegan», «4 de falta», el conteo de cada ciclo, las barajas descartadas («bandera en 0») y el resultado, también cuando alguien sale de la partida. Cada jugador guarda SU mano de cada sección; las cartas del otro jugador solo aparecen cuando las juega (nunca se guardan sus cartas ocultas ni la baraja). En Solo se ve en HISTÓRICOS → REGISTRO → «ÚLTIMA PARTIDA DE AMIGOS» (VER REGISTRO y COPIAR), solo con « » al inicio y al final del nombre o con la clave de dueño. Si un celular no recibe todos los avisos (por ejemplo, perdió la conexión), el registro lo dice con una fila AVISO y se corrige con el marcador y la mesa que se veían; si empieza a registrar a mitad de partida queda como «registro parcial». La prueba en una sola pantalla no se guarda. No cambia ninguna regla ni la forma de jugar.
+
+Barajado anotado, solo lo que provocó la nueva barajada (V2.54 / Solo V1.03.154): en el registro de barajas descartadas solo se anotan los eventos cuya bandera estaba en 0 (los que provocaron la nueva barajada). En Solo la línea del histórico ahora dice: «BARAJADO: se encontró ronda de James (bandera en 0) y se barajó de nuevo.» No cambia ninguna regla de juego ni la frecuencia de los eventos.
+
+Barajado por ciclo y anotación (V2.53 / Solo V1.03.152): las banderas de la regla «una sí, una no» (ronda de cada jugador, coincidencias y cuatro iguales en una mano) vuelven a 0 al empezar CADA ciclo, no solo en cada partida. Cada baraja descartada se anota (qué evento se encontró: ronda de quién, cuatro iguales, coincidencias; sin cartas): en Amigos queda en E.barajados y como evento «rebaraja» (Amigos no guarda historial de jugadas, solo resultados); en Solo aparece en el histórico dentro del ciclo («BARAJADO: se encontró … y se barajó de nuevo»). Medido en 30.000 partidas: ronda 1 cada 85 → 1 cada 152 manos; partidas con alguna ronda 30 % → 18 %; coincidencias 4,25 % → 1,9 %; cuatro iguales 0,02 % → 0,003 %.
+
+Cuatro iguales en una mano, «una sí, una no» (V2.52 / Solo V1.03.151): nueva bandera (una sola, de cualquiera de los dos jugadores) con la misma regla que la ronda y las coincidencias. Con la bandera en 0, si alguna repartida trae cuatro iguales en una mano se baraja de nuevo (pasa a 1); con la bandera en 1 se deja pasar (vuelve a 0). Empieza en 0 en cada partida y en la revancha.
+
+Nombre sin flechitas (V2.51 / Solo V1.03.136): el nombre nunca lleva « ni » al grabarse o mostrarse, aunque falte una de las dos marcas. La clave de administrador se sigue escribiendo entre « » en el campo de Solo.
+
+Barajado justo «una sí, una no» (V2.50 / Solo V1.03.130): sustituye a la baraja justa anterior. Antes de repartir, cada vez que se baraja, se revisan las 4 repartidas. Una bandera por jugador para la ronda y una sola para las coincidencias de 4 o 5 cartas de igual valor entre las dos manos: con la bandera en 0 el evento obliga a barajar de nuevo (la bandera pasa a 1); con la bandera en 1 se deja pasar (vuelve a 0). Cuatro iguales en una mano no tiene regla. Las banderas empiezan en 0 en cada partida y en la revancha.
+
+Ronda durante la espera (V2.49 / Solo V1.03.129): aunque acabe de salir una ronda, dentro de las 20 repartidas de espera otra ronda todavía puede salir con una probabilidad mínima (2 %). Pasada la espera, sigue la regla normal.
+
+Ronda ≈ 1 cada 66 repartidas (V2.48 / Solo V1.03.128): además de la espera de 20 repartidas, una ronda permitida solo se acepta el 21 % de las veces.
+
+4 iguales al rival más raras (V2.47 / Solo V1.03.127): además de la espera de 100 repartidas, una repartida con 4 cartas del mismo valor que el rival solo se acepta el 65 % de las veces; así sale ≈ 1 cada 100 repartidas también en partidas cortas.
+
+Incertidumbre 1 de 100 (V2.46 / Solo V1.03.126): el sorteo de la regla de incertidumbre pasa a ser del 1 al 100; solo si sale 100 la baraja va sin las reglas de la baraja justa.
+
+Regla de incertidumbre (V2.45 / Solo V1.03.125): en cada barajado se sortea un número del 1 al 50; si sale 50, la baraja se entrega sin aplicar las reglas de la baraja justa (así nadie puede dar por seguro que no habrá ronda). Lo que salga igual se anota para las esperas siguientes.
+
+Coincidencias entre manos (V2.44 / Solo V1.03.124): la baraja justa también compara las dos manos de cada repartida. Si coinciden 4 cartas del mismo valor que el rival, no puede volver a pasar hasta 100 repartidas después; si coinciden 3, hasta 16 después. Las 5 coincidencias salen libres.
+
+Baraja justa (V2.43 / Solo V1.03.123): antes de usar cada baraja se revisan sus 4 repartidas. Después de una ronda no puede haber otra hasta 20 repartidas después, y después de cuatro cartas iguales no otras hasta 50; si la baraja no cumple, se vuelve a barajar. El conteo empieza de cero en cada partida.
+
+Salir sin repetir el video (V2.42): SALIR y TERMINAR PARTIDA vuelven a Solo con la marca ?desde=amigos; Solo (V1.03.98) la detecta, se salta el video de introducción y abre su ventana principal.
+
+Reparto seguido (V2.41): las cartas se reparten de 5 en 5: primero las 5 cartas seguidas de quien comienza y luego las 5 de quien reparte (antes se daba una carta a cada jugador por turno). No cambia ninguna regla ni los puntos.
 
 Sin círculo 40 (V2.36): se quitó por completo el círculo 40 del encabezado (y amigos/logo40.svg). Los marcadores ocupan todo el ancho desde el inicio. La versión se ve manteniendo pulsado un marcador durante 1 segundo.
 
@@ -10,9 +48,13 @@ Botones de Solo (V1.03.81): COMENZAR lleva la misma luz de cometa que da vueltas
 
 Cartas como imágenes (V2.35 / Solo V1.03.79): las 40 caras de las cartas son imágenes fijas WebP (cartas/ en Solo y amigos/cartas/ en Amigos), hechas a partir del diseño que ya se usaba, con las esquinas transparentes. Así el aspecto no depende del tamaño ni de la letra del teléfono. El texto y los símbolos siguen en el HTML pero ocultos. Los reversos no cambian. En Solo, el texto de ciclo/sección y turno va en dos líneas y los comentarios de Don aparecen cuando empieza su voz y se quitan al terminar; el botón de configuración se ve todo el tiempo.
 
-Administrador en Solo (V1.03.80): durante la partida el botón de configuración solo lo ve el administrador (antes y después de jugar lo ven todos). Además, dos dedos deslizados hacia arriba (unos 80 píxeles) abren Configuración en HISTÓRICOS, antes o durante la partida; el juego sigue detrás. Con un dedo no pasa nada y no interfiere con arrastrar ni mantener pulsada una carta.
+Configuración en Solo (V1.03.84): el botón del engranaje se ve siempre, también durante la partida. Dos dedos deslizados hacia arriba (unos 80 píxeles) abren Configuración en HISTÓRICOS para el administrador, antes o durante la partida; el juego sigue detrás. Con un dedo no pasa nada y no interfiere con arrastrar ni mantener pulsada una carta.
 
 Cambiar el nivel deslizando (Solo, V1.03.81): antes de pulsar COMENZAR, deslizar el dedo sobre el tapete cambia el nivel de Don Barajón (hacia la derecha el anterior, hacia la izquierda el siguiente; mínimo 45 px y menos de 0,9 s). Aparece un rótulo con el nivel unos 1,4 s y, si no hay más niveles en esa dirección, tiembla. La primera vez (solo en pantallas táctiles) sale un aviso. No funciona durante la partida ni con ventanas abiertas.
+
+Botones y código de la sala (Amigos V2.39): CREAR SALA, UNIRME y el botón principal de abajo (cuando está activo) llevan una luz de cometa dorada que da una vuelta al contorno cada 6 s (el botón principal ya no late; con «reducir movimiento» no hay luz). El campo «Código de la sala» muestra en gris cómo se escribe: cursor parpadeante, A, AB, ABC (un paso por segundo), ABC unos 4 s, se borra y se repite; se detiene al tocar el campo o escribir, y con «reducir movimiento» queda «ABC» fijo.
+
+Voces de Amigos (V2.40): se agregaron a audio/ las 34 grabaciones de las frases fijas de Amigos («Caída de tu amigo.», «Tu amigo reclama ronda…», etc.; lista en amigos/voz/catalogo-amigos.json), con la misma voz de Don Barajón, y se registraron en audio/index.js. Cada archivo se llama como la huella de su frase.
 
 Qué es: el modo para jugar con amigos. Es una página aparte del juego Solo (carpeta amigos/); un cambio en una no afecta a la otra.
 
@@ -25,7 +67,7 @@ Cómo se juega en línea (1 contra 1) — el menú de inicio tiene dos pestañas
 6. Revancha (V2.06): al terminar una partida se pulsa CONTINUAR y se queda en la misma sala. Cada marcador muestra «GANADAS n» y el panel lista las partidas ganadas de cada uno
    (p. ej. Ana 1 — Beto 0). Cuando los DOS pulsan JUGAR OTRA VEZ empieza otra partida (reparte el otro). SALIR DE LA SALA: si sale el amigo, el anfitrión queda en la misma sala
    esperando a otro y las partidas ganadas vuelven a 0; si sale el anfitrión, la sala se cierra.
-La «prueba en esta pantalla» (dos personas con el mismo dispositivo) solo la ve el administrador (nombre «clave» de Solo).
+La «prueba en esta pantalla» (dos personas con el mismo dispositivo) se quitó en V2.62: Amigos se juega solo en línea. En la sala de espera, COMENZAR parpadea cuando están todos los jugadores y todos conectados (en verde).
 
 Números de los marcadores en letra normal, no condensada (V2.25).
 
@@ -60,12 +102,13 @@ Archivos
 - voz/      : catálogo de las frases nuevas y el script para grabarlas.
 - red.js    : conexión con Supabase (salas, jugadas, tiempo real, presencia). Usa la llave PÚBLICA del proyecto cuarenta-amigos.
 - mesa.js   : la pantalla (mesa, menú, lobby) y el flujo del anfitrión y de los invitados.
+- registro.js : guarda en este dispositivo la última partida en línea (jugadas, rondas, conteos, barajas descartadas y resultado) para verla en el histórico de Solo.
 - estilos.css e index.html : el aspecto (mismo que Solo, con tapete azul).
 - vendor/   : la librería de Supabase (supabase-js 2.118.0, licencia MIT), guardada dentro del sitio.
 - historial.js : guarda las partidas terminadas y, para el administrador, lista y quita del listado.
-- supabase/001_salas.sql, 002_revancha.sql y 003_partidas.sql, 004_historial_admin.sql y 005_actuales_45_min.sql y 006_nivel.sql : las tablas y permisos de la base de datos (002 añade la acción «revancha»).
+- supabase/001_salas.sql, 002_revancha.sql y 003_partidas.sql, 004_historial_admin.sql y 005_actuales_45_min.sql y 006_nivel.sql : las tablas y permisos de la base de datos (002 añade la acción «revancha»). Después: 007 a 009 (el registro completo que se añadió y se retiró) y 010_historial_modo_admin_creada.sql (el listado del histórico de Solo trae también modo, admin y la hora del servidor; es aditivo y se deshace con la definición de 009).
 - pruebas/reglas.test.js : pruebas de las reglas:  node --test amigos/pruebas/reglas.test.js
+- pruebas/registro.test.js : pruebas del registro de la última partida (partidas completas con el motor, privacidad, avisos faltantes):  node --test amigos/pruebas/registro.test.js
 
 Seguridad (modelo de confianza entre amigos): no hay cuentas; quien tenga el código puede entrar. Las cartas de los dos viajan dentro del estado de la sala,
 así que alguien con conocimientos técnicos podría verlas. Para endurecerlo, el reparto pasaría a un servidor.
-Pendiente: parejas (2 contra 2) y grabar las frases nuevas de la voz.

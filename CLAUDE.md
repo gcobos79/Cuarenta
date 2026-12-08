@@ -1,0 +1,58 @@
+# Cuarenta · Don Barajón — instrucciones para Claude
+
+- **Este repositorio es el juego real** (se publica en https://gcobos79.github.io/Cuarenta/). Trabaja siempre aquí.
+  No hay otras copias del juego: el artefacto viejo de claude.ai se borró. Si aparece una copia, no la edites;
+  avisa y compara su `GAME_VERSION` con la de `index.html`.
+  El repositorio CUARENTA-DON-BARAJON es otro: sus reglas (V1.01, Pull Requests) no se aplican aquí.
+- **Si este chat no tiene el repo conectado, dilo en la primera respuesta.**
+- **Solo** = `index.html` (un solo archivo). **Amigos** = `amigos/` (página aparte, con su `LEEME.txt` y pruebas en `amigos/pruebas`).
+- **`FUNCIONES.md` tiene el detalle de cada función** (qué hace, nombres en el código, cómo se probó). Antes de tocar una parte,
+  lee su sección (índice al final). Cuando se apruebe un cambio, actualiza su sección y, si hace falta, su línea del índice.
+
+## Cómo trabajamos
+- Todo el texto para el jugador va en español. Las respuestas también: cortas y directas (a una pregunta puntual, unas 50 palabras), sin rodeos.
+- El dueño junta pedidos y opiniones. **Solo se implementa cuando dice «ejecuta»** y **solo se publica en `main` cuando dice «súbelo»** («ejecuta y súbelo» = las dos cosas).
+- Cada cambio publicado sube el último número de `GAME_VERSION` en `index.html` (V1.03.85 → V1.03.86…). Antes de subir, trae `main` y comprueba que nadie haya usado ya ese número.
+- Para publicar: rama `feature/...` desde `origin/main`; la versión sube también en el `<title>`; `git push origin HEAD:main` (avance directo) y sube también la rama;
+  comprueba que GitHub Pages sirva la versión nueva y que los archivos publicados sean iguales a los del commit.
+- Nada cambia cómo juega un nivel si no se pidió. Un pedido de interfaz sin «versión PC» es para el celular.
+- Di con honestidad qué se probó (pruebas automáticas, revisión visual o manual) y aclara si no fue en un celular real o no se jugaron partidas completas.
+
+## Privacidad y seguridad
+- Don Barajón nunca ve las cartas ocultas del jugador. Nunca leas, registres, muestres ni filtres cartas ocultas del oponente para decidir ni para auditorías. Única excepción, pedida por el dueño: la ventana REPARTO DE LA TANDA (V1.03.166, solo « » o clave).
+- **Clave de dueño** = el nombre exacto entre « » (en el código solo está su huella, `OWNER_KEY_HASH`). Nunca uses ni pidas la clave real: en las pruebas
+  se simula reemplazando `crypto.subtle` para que solo «Prueba» coincida. El nombre que se guarda o se muestra nunca lleva « ni ».
+- El histórico es una herramienta del dueño: el jugador normal solo ve JUGADAS; con « » en el nombre se ve el histórico de ese dispositivo; con la clave, todo.
+  No se añaden avisos de privacidad ni casillas como «Ocultar al administrador».
+- Nada de secretos ni datos personales en el repositorio, y no se piden secretos.
+- Las pruebas van sin red: servidor local, y todo lo externo bloqueado o respondido por un servidor falso. **Nunca se envían datos de prueba al Supabase real.**
+  En el servidor real solo se hacen consultas de lectura, salvo una migración aprobada; los datos de un jugador se informan solo al dueño.
+
+## Reglas del juego
+- **Niveles:** Normal, Avanzado, Experto y Leyenda. Al empezar solo está abierto Normal. En cada nivel se ganan 3 cartas:
+  bronce con 3★, plata con 4★ y oro con 5★ (en Leyenda son cartas de Don Barajón). El As de Bronce de un nivel abre el
+  siguiente. Todos los niveles, Leyenda incluida, dan y quitan estrellas. Con la clave de dueño todo está abierto.
+  Terminar o dejar una partida cuenta como derrota solo si el jugador ya jugó al menos una carta (`jugadasJugador()`).
+- **Barajado justo «una sí, una no»** (`barajaJusta`, en `index.html` y `amigos/reglas.js`): antes de repartir se revisan las 4 repartidas; con su bandera
+  en 0, una ronda, unas coincidencias o cuatro iguales hacen barajar de nuevo. El dueño decidió mantenerlo. Detalle y mediciones en `FUNCIONES.md`.
+- **Nivel 3 (Experto) tiene fallas a propósito,** para que los jugadores le puedan ganar. No las «corrijas» ni propongas corregirlas; al evaluar una partida
+  se pueden señalar, pero sin ofrecer arreglarlas. Solo se cambian si el dueño lo pide expresamente, y antes se mide con el simulador. Ejemplos en `FUNCIONES.md`.
+- **Motor del Nivel 4:** `motor/nivel4.js` (explicado en `motor/LEEME.md`; historia y decisiones en `motor/CONTEXTO.md`).
+- **Antes de cambiar la dificultad** de un nivel, mídela con el simulador: `cd simulador && node torneo.js 4 3 1000 '{"muestrasFijas":24}'`.
+  `motor/reglas.js` es una copia de las reglas de `index.html`: si cambian las reglas, actualiza las dos.
+
+## Pruebas
+- Amigos: `node --test amigos/pruebas/*.test.js`.
+- Solo no tiene pruebas automáticas en el repo: se prueba con Playwright contra un servidor local (`python3 -m http.server`), iPhone 14 emulado, red bloqueada y la clave simulada.
+- `index.html` es muy largo: busca y lee solo las partes que hacen falta.
+
+## Índice de `FUNCIONES.md`
+- **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
+  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Abandono en el histórico (V1.03.174, `archivarAbandono()`) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Frases de Don sin repetir en la tanda (V1.03.169) · Nivel 3 (Experto).
+- **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`).
+- **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
+- **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
+  Comentarios de jugadores · Invitación a compartir.
+- **HISTÓRICOS y registro:** pestañas (V1.03.155, `hx*`) · Historial por tarjetas (V1.03.141, `resumenPartida()`) · Partidas guardadas a mano (V1.03.153; cargar borra, V1.03.165) ·
+  Última partida de Amigos (V1.03.156, `amigos/registro.js`) · Copiar toda la partida manteniendo presionado (V1.03.174, `textoRegistroCompleto()`) · Brillo de COPIAR (V1.03.158) · Reparto de la tanda (V1.03.166, `repartoDelCiclo()`) · Luz de cometa en el mensaje del día (V1.03.166).
+- **Perfil, en modo sombra (Don no lo usa):** Perfil de juego (V1.03.139) · Detector de patrones (V1.03.140, `motor/detector.js`) · Evaluación del perfil (V1.03.143).
