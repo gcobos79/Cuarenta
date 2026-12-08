@@ -1,53 +1,54 @@
 {
- "duracion": 41.47,
+ "duracion": 43.83,
  "frases": [
   {
    "t": 0.4,
    "texto": "¡Buenas, buenas! Qué gusto tenerle en mi mesa. Yo soy Don Barajón."
   },
   {
-   "t": 5.08,
+   "t": 5.38,
    "texto": "Esto es el Cuarenta: nació en Ecuador y se juega donde haya buenos amigos y una baraja."
   },
   {
-   "t": 10.95,
+   "t": 11.38,
    "texto": "Es sencillo: bota una carta y levanta las iguales…"
   },
   {
-   "t": 14.26,
+   "t": 15.34,
    "texto": "o las que sumen lo mismo."
   },
   {
-   "t": 16.75,
+   "t": 17.62,
    "texto": "Las caídas y las limpias dan puntos,"
   },
   {
-   "t": 19.24,
+   "t": 20.27,
    "texto": "y el primero que llega a cuarenta, gana."
   },
   {
-   "t": 21.61,
+   "t": 22.86,
    "texto": "Lo demás se lo voy enseñando sobre la marcha."
   },
   {
-   "t": 25.02,
+   "t": 26.02,
    "texto": "Cada partida que me gane le da estrellas."
   },
   {
-   "t": 27.8,
+   "t": 28.77,
    "texto": "Con ellas se lleva el As de Bronce, luego el de Plata…"
   },
   {
-   "t": 31.34,
+   "t": 32.67,
    "texto": "y el de Oro, si es que puede."
   },
   {
-   "t": 33.92,
+   "t": 35.45,
    "texto": "Y cuando quiera, invite a sus amigos: de dos o de cuatro."
   },
   {
-   "t": 38.28,
+   "t": 40.32,
    "texto": "¡Siéntese, que ya reparto!"
   }
- ]
+ ],
+ "voz_grabada": true
 }
