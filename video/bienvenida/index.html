@@ -66,29 +66,37 @@ function cargarVoces() {
 if (syn) { cargarVoces(); syn.onvoiceschanged = cargarVoces; }
 sel.onchange = () => { try { localStorage.setItem('bienvenidaVoz', sel.value); } catch (e) {} };
 
-function decir(texto, alTerminar) {
-  if (!syn) { alTerminar && alTerminar(); return; }
+const vivas = [];   // se guardan las frases: en iPhone, si se pierden, la voz no avisa cuando termina
+let inicioVoz = 0, limiteVoz = 0;
+function decir(texto) {
+  if (!syn) return;
   const u = new SpeechSynthesisUtterance(texto);
   const voz = syn.getVoices().find(x => x.voiceURI === sel.value);
   if (voz) { u.voice = voz; u.lang = voz.lang; } else u.lang = 'es-US';
   u.rate = VEL; u.pitch = TONO;
+  u.onend = u.onerror = () => { hablando = false; };
+  vivas.push(u); if (vivas.length > 20) vivas.shift();
   hablando = true;
-  u.onend = u.onerror = () => { hablando = false; alTerminar && alTerminar(); };
+  inicioVoz = performance.now();
+  limiteVoz = inicioVoz + (texto.length / 9 + 1.5) * 1000;   // nunca se espera más que esto
   syn.speak(u);
 }
-
-// Si la voz todavía habla cuando llega la siguiente frase, el video espera.
-function siguienteFrase(f) {
-  decir(f.texto, () => {
-    if (esperando) { const e = esperando; esperando = null; siguienteFrase(e); v.play(); }
-  });
+// La voz está libre si avisó que terminó, si ya no está hablando, o si pasó el tiempo máximo.
+function libre() {
+  const ahora = performance.now();
+  if (!hablando) return true;
+  if (ahora > limiteVoz) return true;
+  if (syn && !syn.speaking && !syn.pending && ahora - inicioVoz > 600) return true;
+  return false;
 }
+// Si la voz todavía habla cuando llega la siguiente frase, el video espera (con límite).
 function vigilar() {
   if (!corriendo) return;
-  while (sig < frases.length && v.currentTime >= frases[sig].t) {
+  if (esperando && libre()) { const f = esperando; esperando = null; decir(f.texto); v.play(); }
+  while (!esperando && sig < frases.length && v.currentTime >= frases[sig].t) {
     const f = frases[sig++];
-    if (hablando) { esperando = f; v.pause(); }
-    else siguienteFrase(f);
+    if (libre()) decir(f.texto);
+    else { esperando = f; v.pause(); }
   }
   requestAnimationFrame(vigilar);
 }
@@ -97,7 +105,7 @@ function empezar() {
   document.getElementById('inicio').classList.add('oculto');
   document.getElementById('fin').classList.add('oculto');
   document.getElementById('saltar').classList.remove('oculto');
-  if (syn) { syn.cancel(); syn.speak(new SpeechSynthesisUtterance(' ')); } // despierta la voz con el toque (iPhone)
+  if (syn) { syn.cancel(); const w = new SpeechSynthesisUtterance(' '); vivas.push(w); syn.speak(w); } // despierta la voz con el toque (iPhone)
   sig = 0; esperando = null; hablando = false; corriendo = true;
   v.currentTime = 0; v.play(); requestAnimationFrame(vigilar);
 }
@@ -113,8 +121,8 @@ document.getElementById('cambiar').onclick = () => {
   document.getElementById('fin').classList.add('oculto');
   document.getElementById('inicio').classList.remove('oculto');
 };
-document.getElementById('probar').onclick = () => { syn && syn.cancel(); decir('¡Buenas, buenas! Yo soy Don Barajón.'); };
-v.onended = () => { if (!hablando) terminar(); else setTimeout(terminar, 1500); };
+document.getElementById('probar').onclick = () => { if (!syn) return; syn.cancel(); decir('¡Buenas, buenas! Yo soy Don Barajón.'); };
+v.onended = () => { setTimeout(terminar, libre() ? 300 : 1800); };
 </script>
 </body>
 </html>
