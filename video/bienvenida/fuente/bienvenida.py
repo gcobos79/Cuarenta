@@ -300,7 +300,7 @@ def mezclar_voz(guion, dur, musica, salida, sr=44100):
     k = int(0.25 * sr)
     env = np.convolve(activo, np.ones(k) / k, mode='same')
     m *= (1 - 0.55 * np.clip(env * 3, 0, 1))[:, None]   # la música baja ~55 % con la voz
-    mix = voz * 1.0 + m * 0.225   # música a la cuarta parte (pedido del dueño: no debe tapar la voz)
+    mix = voz * 1.0 + m * 0.135   # música al 15 % del original (pedido del dueño: no debe tapar la voz)
     mix /= np.abs(mix).max() / 0.95   # volumen al máximo sin saturar
     mix = mix[: int(dur * sr)]
     with wave.open(salida, 'wb') as w:
