@@ -4972,9 +4972,9 @@ async function suggestChrome(intentos=0){
 setTimeout(()=>suggestChrome(),3200);
 const NAME_ASKED_KEY='donBarajonNameAsked';
 setTimeout(async()=>{try{
- if(localStorage.getItem(NAME_ASKED_KEY)!==null){pedirNombreUnaVez();return} // V1.03.163: ya jugaba antes
+ if(localStorage.getItem(NAME_ASKED_KEY)!==null){pedirNombreUnaVez();setTimeout(avisoVideo,4000);return} // V1.03.163: ya jugaba antes (V1.03.176: aviso del video)
  localStorage.setItem(NAME_ASKED_KEY,'1');
- if(localStorage.getItem(PLAYER_NAME_KEY)!==null||S.started){pedirNombreUnaVez();return}
+ if(localStorage.getItem(PLAYER_NAME_KEY)!==null||S.started){pedirNombreUnaVez();setTimeout(avisoVideo,4000);return}
  await ofrecerPresentacion(); // V1.03.176: jugador nuevo → primero la bienvenida de Don en video, después el nombre
  const typed=await gamePanel({title:'BIENVENIDO',text:'Ingresa tu nombre. Puedes cancelar e ingresarlo después desde Configuración.',input:true,placeholder:'Tu nombre',left:{label:'Ahora no',value:null},right:{label:'Guardar',value:'input'}});
  const name=(typed||'').trim().slice(0,20);
@@ -5295,9 +5295,21 @@ function verBienvenida(){return new Promise(res=>{try{
  v.onerror=()=>cerrar(); // sin conexión: no se queda la pantalla negra
  v.onclick=()=>{if(v.duration&&v.currentTime>v.duration-4)cerrar()}; // tocar «¡A JUGAR!» al final
 }catch(e){res()}})}
-async function ofrecerPresentacion(){
- try{if(localStorage.getItem(PRESENTACION_KEY)!==null)return;localStorage.setItem(PRESENTACION_KEY,'1')}catch(e){return}
+const VIDEO_AVISO_KEY='donBarajonVideoAvisoV1';
+async function ofrecerPresentacion(){ // jugador nuevo: el video directamente
+ try{if(localStorage.getItem(PRESENTACION_KEY)!==null)return;localStorage.setItem(PRESENTACION_KEY,'1');localStorage.setItem(VIDEO_AVISO_KEY,'1')}catch(e){return}
  await verBienvenida();
+}
+// Quien ya jugaba (también quien oyó la presentación de audio de V1.03.175): una sola vez se le ofrece el video, sin obligarlo.
+// Espera a que no haya otra ventana, partida, reparto ni partida pendiente por retomar.
+async function avisoVideo(n=0){
+ try{
+  if(localStorage.getItem(VIDEO_AVISO_KEY)!==null)return;
+  if(dailyBusy()||repartiendo||!!snapRead()){if(n<240)setTimeout(()=>avisoVideo(n+1),2500);return}
+  localStorage.setItem(VIDEO_AVISO_KEY,'1');localStorage.setItem(PRESENTACION_KEY,'1');
+  const r=await gamePanel({title:'DON BARAJÓN TIENE ALGO NUEVO',text:'Grabó un video de bienvenida de menos de un minuto. ¿Lo ves? Después lo tienes siempre en Configuración.',left:{label:'AHORA NO',value:false},right:{label:'VER',value:true}});
+  if(r)verBienvenida();
+ }catch(e){}
 }
 document.getElementById('presentacionBtn').onclick=()=>{try{document.getElementById('closeSettings').click()}catch(e){}verBienvenida()};
 
