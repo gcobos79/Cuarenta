@@ -7,10 +7,30 @@ import sys, os, json, subprocess, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dibujo import *
 
+VOZ = os.environ.get('VOZ_DON') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voz')   # grabaciones de Don (voz_don.py)
 VEL = 17.0          # letras por segundo de la voz (aprox., con velocidad 1.15)
 HUECO = 0.12        # pausa entre frases
 
-def est(txt): return len(txt) / VEL + 0.25
+def don_hash(s):  # igual que huella() de voz.js y donHash() de Solo
+    import re
+    b = re.sub(r'\s+', ' ', str(s).strip()).encode('utf-8')
+    a, c = 0x811c9dc5, 0x9747b28c
+    for x in b:
+        a = ((a ^ x) * 0x01000193) & 0xFFFFFFFF
+        c = ((c ^ x) * 0x01000193) & 0xFFFFFFFF
+    return '%08x%08x' % (a, c)
+
+def archivo_voz(hab): return os.path.join(VOZ, don_hash(hab) + '.mp3')
+
+def dur_audio(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+# Con la grabación de Don, la frase dura lo que dura el audio; sin ella, se estima.
+def est(txt, hab=None):
+    p = archivo_voz(hab or txt)
+    if os.path.exists(p): return dur_audio(p) + 0.1
+    return len(txt) / VEL + 0.25
 
 # (texto en pantalla, texto hablado o None = igual)
 ESCENAS = [
@@ -32,7 +52,7 @@ def tiempos(esc):
     nombre, lead, tail, lineas = esc
     t, out = lead, []
     for txt, hab in lineas:
-        d = est(txt)
+        d = est(txt, hab)
         out.append((t, t + d, txt, hab or txt))
         t += d + HUECO
     return out, t - HUECO + tail
@@ -261,6 +281,31 @@ def render(nombre, fin, fout):
     if p.wait() == 0: os.replace(tmp, OUT + nombre + '.mp4')
     return n / FPS
 
+def leer_audio(p, sr=44100):
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.int16).reshape(-1, 2).astype(np.float32) / 32768
+
+def mezclar_voz(guion, dur, musica, salida, sr=44100):
+    """Pone cada frase de Don en su segundo y baja la música mientras él habla."""
+    import numpy as np, wave
+    n = int(dur * sr) + sr
+    voz = np.zeros((n, 2), np.float32)
+    for f in guion:
+        a = leer_audio(archivo_voz(f['texto']))
+        i = int(f['t'] * sr); e = min(n, i + len(a)); voz[i:e] += a[: e - i]
+    m = leer_audio(musica)[:n]
+    m = np.pad(m, ((0, n - len(m)), (0, 0)))
+    activo = (np.abs(voz).max(1) > 0.01).astype(np.float32)
+    k = int(0.25 * sr)
+    env = np.convolve(activo, np.ones(k) / k, mode='same')
+    m *= (1 - 0.55 * np.clip(env * 3, 0, 1))[:, None]   # la música baja ~55 % con la voz
+    mix = voz * 1.0 + m * 0.9
+    mix /= max(1.0, np.abs(mix).max() / 0.95)
+    mix = mix[: int(dur * sr)]
+    with wave.open(salida, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); os.makedirs(LOOK, exist_ok=True)
     if sys.argv[1] == 'cuadros':
@@ -284,7 +329,17 @@ if __name__ == '__main__':
     with open(OUT + 'lista.txt', 'w') as fh:
         for e in ESCENAS: fh.write(f"file '{OUT}{e[0]}.mp4'\n")
     subprocess.run(['python3', os.path.join(aqui, 'musica.py'), str(off), OUT + 'musica.wav'], check=True)
+    con_voz = all(os.path.exists(archivo_voz(f['texto'])) for f in guion)
+    if con_voz:
+        mezclar_voz(guion, off, OUT + 'musica.wav', OUT + 'mezcla.wav')
+        audio = OUT + 'mezcla.wav'
+    else:
+        print('Sin grabaciones de Don (falta voz/): el video sale solo con música.')
+        audio = OUT + 'musica.wav'
+    gj = json.load(open(os.path.join(destino, 'guion.json'), encoding='utf8'))
+    gj['voz_grabada'] = con_voz
+    json.dump(gj, open(os.path.join(destino, 'guion.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', OUT + 'lista.txt', '-c', 'copy', OUT + 'solo.mp4'], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT + 'solo.mp4', '-i', OUT + 'musica.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT + 'solo.mp4', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '112k', '-shortest', '-movflags', '+faststart', os.path.join(destino, 'bienvenida.mp4')], check=True)
     print('duración', round(off, 2), 's')

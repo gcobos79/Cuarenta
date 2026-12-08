@@ -50,7 +50,15 @@ const sel = document.getElementById('voces');
 const syn = window.speechSynthesis;
 let frases = [], sig = 0, esperando = null, hablando = false, corriendo = false;
 
-fetch('guion.json').then(r => r.json()).then(g => frases = g.frases);
+let grabada = false;
+fetch('guion.json').then(r => r.json()).then(g => {
+  frases = g.frases; grabada = !!g.voz_grabada;
+  if (grabada) {   // el video ya trae la voz de Don: no se usa la del celular
+    for (const id of ['voces', 'probar']) document.getElementById(id).classList.add('oculto');
+    document.querySelector('#inicio p').textContent = 'Sube el volumen.';
+    document.getElementById('cambiar').classList.add('oculto');
+  }
+});
 
 // --- voces: solo español; se prefieren las de hombre y las de América ---
 const HOMBRE = /jorge|diego|juan|carlos|pablo|andr[eé]s|enrique|miguel|ra[uú]l|alvaro|álvaro|jos[eé]|antonio|sergio|male|hombre|masculin/i;
@@ -91,7 +99,7 @@ function libre() {
 }
 // Si la voz todavía habla cuando llega la siguiente frase, el video espera (con límite).
 function vigilar() {
-  if (!corriendo) return;
+  if (!corriendo || grabada) return;
   if (esperando && libre()) { const f = esperando; esperando = null; decir(f.texto); v.play(); }
   while (!esperando && sig < frases.length && v.currentTime >= frases[sig].t) {
     const f = frases[sig++];
