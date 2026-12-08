@@ -67,6 +67,35 @@
     if (ajustar) ajustar(); // y se deja la mesa como estaba mientras dura el vuelo
     return { left: r.left, top: r.top, width: r.width, height: r.height };
   }
+  // V2.63 (igual que Solo V1.03.177): si la carta levanta, cae sobre la que se lleva (un poco corrida) y nunca sobre una carta que se queda.
+  // huecoMesa() mide el hueco que quedará sin la captura, pero mientras se marca la captura esas cartas siguen a la vista y el hueco
+  // solía caer encima de otra carta. Se prueba cada carta base y varios desplazamientos; gana la que no tape nada (o la que menos tape).
+  function huecoCaptura(mesa, carta, captura) {
+    try {
+      if (!captura.length) return null;
+      const ids = new Set(captura.map(x => x.id));
+      const sec = ordenarCaptura(captura, carta), bases = sec.slice(0, sec.findIndex(x => x.id === carta.id));
+      const otros = [...mesa.querySelectorAll('.card[data-id]')].filter(e => !ids.has(e.dataset.id) && e.offsetParent !== null).map(e => e.getBoundingClientRect());
+      const zona = (mesa.closest('.felt') || mesa).getBoundingClientRect();
+      const tapa = r => otros.reduce((a, o) => a + Math.max(0, Math.min(r.right, o.right) - Math.max(r.left, o.left) - 2) * Math.max(0, Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) - 2), 0);
+      const dentro = r => r.left >= zona.left - 1 && r.right <= zona.right + 1 && r.top >= zona.top - 1 && r.bottom <= zona.bottom + 1;
+      const desp = [[.22, .12], [-.22, .12], [.22, -.12], [-.22, -.12], [0, .2], [0, -.2], [.12, 0], [-.12, 0], [0, 0]];
+      let mejor = null, menor = Infinity, encima = null;
+      for (const b of (bases.length ? bases : captura)) {
+        const be = mesa.querySelector(`[data-id="${b.id}"]`); if (!be) continue;
+        const r = be.getBoundingClientRect(); if (!r.width) continue;
+        if (!encima) encima = { left: r.left, top: r.top, width: r.width, height: r.height };
+        for (const [fx, fy] of desp) {
+          const t = { left: r.left + fx * r.width, top: r.top + fy * r.height, width: r.width, height: r.height };
+          const rr = { left: t.left, top: t.top, right: t.left + t.width, bottom: t.top + t.height };
+          if (!dentro(rr)) continue;
+          const a = tapa(rr); if (a <= 0) return t;
+          if (a < menor) { menor = a; mejor = t; }
+        }
+      }
+      return mejor || encima;
+    } catch (e) { return null; }
+  }
   async function volarA(clone, left, top, ms, ancho, alto) {
     if (sinMovimiento()) ms = 1;
     const l0 = parseFloat(clone.style.left), t0 = parseFloat(clone.style.top), w0 = parseFloat(clone.style.width), h0 = parseFloat(clone.style.height);
@@ -105,7 +134,7 @@
     const origen = propia || dorsos[Math.floor(dorsos.length / 2)];
     if (!origen) return;
     const tomadasIds = captura.map(x => x.id);
-    const destino = huecoMesa(mesa, tomadasIds, ajustar);
+    const destino = huecoCaptura(mesa, carta, captura) || huecoMesa(mesa, tomadasIds, ajustar);
     const clon = crearVuelo(origen);
     if (!propia) { // la carta del rival aparece de frente al salir de su mano
       const wrap = document.createElement('div'); wrap.innerHTML = root.CartaHTML(carta); const cara = wrap.firstElementChild;

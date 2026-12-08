@@ -48,7 +48,7 @@
 
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
-  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Abandono en el histórico (V1.03.174, `archivarAbandono()`) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Frases de Don sin repetir en la tanda (V1.03.169) · Nivel 3 (Experto).
+  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Abandono en el histórico (V1.03.174, `archivarAbandono()`) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Frases de Don sin repetir en la tanda (V1.03.169) · La carta que levanta cae sobre la que se lleva (V1.03.177 / Amigos V2.63, `captureSpot()`) · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`) · Bienvenida de Don en video (V1.03.176, `verBienvenida()`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
