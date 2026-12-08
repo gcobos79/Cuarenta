@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenida de Don Barajón (prueba)</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#f3ead9;font-family:"DM Sans",system-ui,sans-serif}
+  .marco{position:fixed;inset:0;display:grid;place-items:center}
+  video{max-width:100vw;max-height:100dvh;aspect-ratio:9/16;background:#100f0d}
+  .capa{position:fixed;inset:0;display:grid;place-items:center;background:#080a08e6;padding:20px;z-index:2}
+  .caja{width:min(420px,92vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:24px;text-align:center}
+  h1{font-size:22px;letter-spacing:2px;color:#ecd09c;margin:0 0 6px}
+  p{font-size:13px;color:#cbbd9f;margin:6px 0 14px}
+  select{width:100%;padding:10px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b;margin-bottom:10px;font-size:14px}
+  button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;color:#17120c;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer;margin-top:6px}
+  button.sec{background:#171b17;color:#d9c69f;border:1px solid #b99762}
+  .saltar{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:auto;padding:8px 14px;background:#000a;color:#ecd09c;border:1px solid #b99762;font-size:12px}
+  .oculto{display:none!important}
+</style>
+</head>
+<body>
+<div class="marco"><video id="v" src="bienvenida.mp4" playsinline preload="auto"></video></div>
+<button id="saltar" class="saltar oculto">SALTAR ›</button>
+
+<div id="inicio" class="capa">
+  <div class="caja">
+    <h1>BIENVENIDA · PRUEBA</h1>
+    <p>Versión de prueba: Don habla con la voz de este celular.</p>
+    <select id="voces"><option>Cargando voces…</option></select>
+    <button id="probar" class="sec">PROBAR VOZ</button>
+    <button id="ver">▶ VER LA BIENVENIDA</button>
+  </div>
+</div>
+
+<div id="fin" class="capa oculto">
+  <div class="caja">
+    <h1>¿OTRA VEZ?</h1>
+    <button id="repetir">↻ VER DE NUEVO</button>
+    <button id="cambiar" class="sec">CAMBIAR LA VOZ</button>
+  </div>
+</div>
+
+<script>
+const VEL = 1.15, TONO = 0.85;   // velocidad y tono de la voz (Don: un poco grave)
+const v = document.getElementById('v');
+const sel = document.getElementById('voces');
+const syn = window.speechSynthesis;
+let frases = [], sig = 0, esperando = null, hablando = false, corriendo = false;
+
+fetch('guion.json').then(r => r.json()).then(g => frases = g.frases);
+
+// --- voces: solo español; se prefieren las de hombre y las de América ---
+const HOMBRE = /jorge|diego|juan|carlos|pablo|andr[eé]s|enrique|miguel|ra[uú]l|alvaro|álvaro|jos[eé]|antonio|sergio|male|hombre|masculin/i;
+const AMERICA = /es[-_](ec|us|mx|co|pe|419|ar|cl|ve)/i;
+function puntaje(x) { return (HOMBRE.test(x.name) ? 4 : 0) + (AMERICA.test(x.lang) ? 2 : 0) + (x.localService ? 1 : 0); }
+function cargarVoces() {
+  const vs = (syn ? syn.getVoices() : []).filter(x => /^es/i.test(x.lang)).sort((a, b) => puntaje(b) - puntaje(a));
+  if (!vs.length) { sel.innerHTML = '<option value="">Voz en español del sistema</option>'; return; }
+  const guardada = localStorage.getItem('bienvenidaVoz');
+  sel.innerHTML = vs.map(x => `<option value="${x.voiceURI}">${x.name} (${x.lang})${HOMBRE.test(x.name) ? ' · hombre' : ''}</option>`).join('');
+  if (guardada && vs.some(x => x.voiceURI === guardada)) sel.value = guardada;
+}
+if (syn) { cargarVoces(); syn.onvoiceschanged = cargarVoces; }
+sel.onchange = () => { try { localStorage.setItem('bienvenidaVoz', sel.value); } catch (e) {} };
+
+function decir(texto, alTerminar) {
+  if (!syn) { alTerminar && alTerminar(); return; }
+  const u = new SpeechSynthesisUtterance(texto);
+  const voz = syn.getVoices().find(x => x.voiceURI === sel.value);
+  if (voz) { u.voice = voz; u.lang = voz.lang; } else u.lang = 'es-US';
+  u.rate = VEL; u.pitch = TONO;
+  hablando = true;
+  u.onend = u.onerror = () => { hablando = false; alTerminar && alTerminar(); };
+  syn.speak(u);
+}
+
+// Si la voz todavía habla cuando llega la siguiente frase, el video espera.
+function siguienteFrase(f) {
+  decir(f.texto, () => {
+    if (esperando) { const e = esperando; esperando = null; siguienteFrase(e); v.play(); }
+  });
+}
+function vigilar() {
+  if (!corriendo) return;
+  while (sig < frases.length && v.currentTime >= frases[sig].t) {
+    const f = frases[sig++];
+    if (hablando) { esperando = f; v.pause(); }
+    else siguienteFrase(f);
+  }
+  requestAnimationFrame(vigilar);
+}
+
+function empezar() {
+  document.getElementById('inicio').classList.add('oculto');
+  document.getElementById('fin').classList.add('oculto');
+  document.getElementById('saltar').classList.remove('oculto');
+  if (syn) { syn.cancel(); syn.speak(new SpeechSynthesisUtterance(' ')); } // despierta la voz con el toque (iPhone)
+  sig = 0; esperando = null; hablando = false; corriendo = true;
+  v.currentTime = 0; v.play(); requestAnimationFrame(vigilar);
+}
+function terminar() {
+  corriendo = false; syn && syn.cancel(); v.pause();
+  document.getElementById('saltar').classList.add('oculto');
+  document.getElementById('fin').classList.remove('oculto');
+}
+document.getElementById('ver').onclick = empezar;
+document.getElementById('repetir').onclick = empezar;
+document.getElementById('saltar').onclick = terminar;
+document.getElementById('cambiar').onclick = () => {
+  document.getElementById('fin').classList.add('oculto');
+  document.getElementById('inicio').classList.remove('oculto');
+};
+document.getElementById('probar').onclick = () => { syn && syn.cancel(); decir('¡Buenas, buenas! Yo soy Don Barajón.'); };
+v.onended = () => { if (!hablando) terminar(); else setTimeout(terminar, 1500); };
+</script>
+</body>
+</html>
