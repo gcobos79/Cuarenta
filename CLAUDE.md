@@ -45,6 +45,7 @@
 - Amigos: `node --test amigos/pruebas/*.test.js`.
 - Solo no tiene pruebas automáticas en el repo: se prueba con Playwright contra un servidor local (`python3 -m http.server`), iPhone 14 emulado, red bloqueada y la clave simulada.
 - `index.html` es muy largo: busca y lee solo las partes que hacen falta.
+- Capturas de pantalla: antes de tomarlas, cierra o quita el mensaje del día, PARA EMPEZAR y cualquier otro aviso o ventana que tape lo que se quiere mostrar.
 
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170, Experto y Leyenda) · Baraja las cartas (V1.03.162, `barajarYServir()`; opcional desde V1.03.165) · ¿Con qué cartas juegas? (solo « ») ·
