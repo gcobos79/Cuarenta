@@ -264,6 +264,10 @@ def s7(T):
         f.alpha_composite(fade(lay, a), (int(W / 2 - lay.size[0] / 2), int(1640 - lay.size[1] / 2)))
     return f
 
+# Resolución de salida: ALTA=1 -> 1080x1920 (la del juego); si no, 540x960 (borradores rápidos).
+ALTA = os.environ.get('ALTA') == '1'
+RES_W, RES_H, CRF = (1080, 1920, '27') if ALTA else (540, 960, '24')
+
 FN = {'s1': s1, 's2': s2, 's3': s3, 's4': s4, 's5': s5, 's6': s6, 's7': s7}
 
 def render(nombre, fin, fout):
@@ -271,7 +275,7 @@ def render(nombre, fin, fout):
     n = round(dur * FPS)
     tmp = OUT + nombre + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+                          '-vf', f'scale={RES_W}:{RES_H}:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', CRF, '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for i in range(n):
         T = i / FPS
         fr = FN[nombre](T)
@@ -308,6 +312,10 @@ def mezclar_voz(guion, dur, musica, salida, sr=44100):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); os.makedirs(LOOK, exist_ok=True)
+    if sys.argv[1] == 'portada':   # poster.jpg: Don y el título, sin globo (se ve antes de tocar ▶)
+        globals()['decir'] = lambda *a, **k: None
+        s1(1.6).convert('RGB').save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'poster.jpg'), quality=82)
+        sys.exit()
     if sys.argv[1] == 'cuadros':
         for spec in sys.argv[2:]:
             nm, t = spec.split(':')
