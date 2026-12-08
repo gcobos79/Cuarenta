@@ -46,6 +46,7 @@
       }
       const q = est.q | 0, rehacer = [0, 1].some(p => ronda[p] && est.r[p] === 0) || (coin && est.c === 0) || (cuatro && q === 0);
       if (rehacer) { const dis = { r: [0, 1].map(p => ronda[p] && est.r[p] === 0), c: coin && est.c === 0, q: cuatro && q === 0 }; [0, 1].forEach(p => { if (ronda[p] && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push(dis); continue; }
+      est.pas = (ronda[0] || ronda[1] || coin || cuatro) ? { r: ronda.slice(), c: coin, q: cuatro } : null; // V2.69: lo que se dejó pasar con la bandera en 1 (se anota al cerrar la tanda)
       [0, 1].forEach(p => { if (ronda[p]) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
     rnd = rnd || azarSeguro;
@@ -102,6 +103,7 @@
       }
       const q = est.q | 0, rehacer = ronda.some((x, p) => x && est.r[p] === 0) || (coin && est.c === 0) || (cuatro && q === 0);
       if (rehacer) { const dis = { r: ronda.map((x, p) => x && est.r[p] === 0), c: coin && est.c === 0, q: cuatro && q === 0 }; ronda.forEach((x, p) => { if (x && est.r[p] === 0) est.r[p] = 1; }); if (coin && est.c === 0) est.c = 1; if (cuatro && q === 0) est.q = 1; (est.dsc = est.dsc || []).push(dis); continue; }
+      est.pas = (ronda.some(Boolean) || coin || cuatro) ? { r: ronda.slice(), c: coin, q: cuatro } : null; // V2.69
       ronda.forEach((x, p) => { if (x) est.r[p] = 0; }); if (coin) est.c = 0; if (cuatro) est.q = 0; break;
     }
     rnd = rnd || azarSeguro;
@@ -149,6 +151,12 @@
     // V2.58: resultado de la regla 50-50 de esta tanda (solo si la sección 1 traía 3 valores en común), sin cartas
     const f = E.justa && E.justa.f50;
     if (f) { const r = { ciclo, si: !!f.si, cambio: !!f.cambio }; (E.cincuenta = E.cincuenta || []).push(r); if (ev) ev.push(Object.assign({ tipo: 'cincuenta' }, r)); }
+  }
+  // V2.69: lo que la baraja servida traía y se dejó pasar (bandera en 1). Se anota al cerrar la tanda o al terminar la partida, cuando esas cartas ya se jugaron.
+  function anotarPaso(E, ev) {
+    const x = E.justa && E.justa.pas; if (!x) return; E.justa.pas = null;
+    const r = { ciclo: E.cycle, ronda: x.r.map(Boolean), cuatro: !!x.q, coincidencias: !!x.c };
+    (E.pasados = E.pasados || []).push(r); if (ev) ev.push(Object.assign({ tipo: 'paso' }, r));
   }
   function semilla(n) { // generador repetible para las pruebas
     return function () { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -205,6 +213,7 @@
     return true;
   }
   function terminar(E, ganador, motivo, ev, asiento) { // ganador: equipo (con 2 jugadores, el jugador); asiento: quien tenía las cuatro iguales (solo con 4)
+    anotarPaso(E, ev); // V2.69
     E.estado = 'fin'; E.ganador = ganador; E.motivo = motivo;
     const e = { tipo: 'fin', ganador, motivo, puntos: E.score.slice() };
     if ((E.n || 2) === 4 && Number.isInteger(asiento)) e.jugador = asiento;
@@ -329,6 +338,7 @@
     const a = E.captured[0].length, b = E.captured[1].length; let pa = 0, pb = 0;
     if (a === 20 && b === 20) { if (equipo(E, E.dealer) === 1) pa = 6; else pb = 6; }
     else if (a > b) pa = puntosConteo(a); else if (b > a) pb = puntosConteo(b);
+    anotarPaso(E, ev); // V2.69
     ev.push({ tipo: 'conteo', capturadas: [a, b], puntos: [pa, pb] });
     if (pa > 0) sumar(E, 0, pa, 'conteo', ev);
     if (pb > 0) sumar(E, 1, pb, 'conteo', ev);

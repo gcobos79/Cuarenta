@@ -72,16 +72,23 @@
       eventos.forEach((e, i) => {
         if (!e || typeof e !== 'object') return;
         switch (e.tipo) {
-          case 'rebaraja': {
+          case 'rebaraja': case 'paso': { // V2.69: cada línea explica el evento y qué hizo su bandera; «paso» llega al cerrar la tanda
             const l = [];
-            (e.ronda || []).forEach((x, p) => { if (x) l.push('ronda de ' + nom(p)); });
-            if (e.cuatro) l.push('cuatro iguales en una mano');
-            if (e.coincidencias) l.push(cuatro ? 'coincidencias entre dos jugadores rivales' : 'coincidencias entre los dos jugadores');
-            if (l.length) L.pend.push('BARAJADO: se encontró ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0]) + ' (bandera en 0) y se barajó de nuevo.');
+            (e.ronda || []).forEach((x, p) => { if (x) l.push('ronda de ' + nom(p) + ' (3 cartas del mismo valor en una mano de 5)'); });
+            if (e.cuatro) l.push('cuatro iguales en una mano (4 cartas del mismo valor en una mano; quien las recibe gana la partida)');
+            if (e.coincidencias) l.push(cuatro ? 'coincidencias entre dos jugadores rivales (4 o 5 cartas de una mano tienen el mismo valor que cartas de la mano de un rival vecino, en la misma sección)'
+              : 'coincidencias entre los dos jugadores (4 o 5 cartas de una mano tienen el mismo valor que cartas de la mano del rival, en la misma sección)');
+            if (!l.length) break;
+            const lista = l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0], uno = l.length === 1;
+            if (e.tipo === 'rebaraja') L.pend.push('BARAJADO: hubo ' + lista + '. ' + (uno ? 'Su bandera estaba en 0 (no había hecho barajar en esta tanda), así que' : 'Sus banderas estaban en 0 (no habían hecho barajar en esta tanda), así que')
+              + ' se descartó esa baraja y se barajó de nuevo. ' + (uno ? 'La bandera pasa a 1: si vuelve a salir en esta tanda, se deja pasar.' : 'Esas banderas pasan a 1: si vuelven a salir en esta tanda, se dejan pasar.'));
+            else L.recs.push({ kind: 'baraja', cycle: e.ciclo || L.cic, text: 'SE DEJÓ PASAR: las cartas servidas en esta tanda traían ' + lista + '. ' + (uno ? 'Su bandera estaba en 1 (ya había hecho barajar una vez en esta tanda), así que esta vez no se barajó de nuevo y la bandera vuelve a 0.' : 'Sus banderas estaban en 1 (ya habían hecho barajar una vez en esta tanda), así que esta vez no se barajó de nuevo y vuelven a 0.') });
             break;
           }
-          case 'cincuenta': { // V2.58: regla 50-50
-            L.pend.push('50-50: la sección 1 traía 3 coincidencias entre ' + (cuatro ? 'dos jugadores rivales' : 'los dos jugadores') + '; ' + (e.si ? (e.cambio ? 'el sorteo dijo sí y se cambió una carta.' : 'el sorteo dijo sí, pero no había un cambio posible.') : 'el sorteo dijo no y no se cambió nada.'));
+          case 'cincuenta': { // V2.58: regla 50-50 · V2.69: explicada
+            L.pend.push('50-50: en la sección 1 (las primeras 5 cartas de cada uno) ' + (cuatro ? 'dos jugadores rivales vecinos compartían' : 'las dos manos compartían') + ' 3 valores. Cuando pasa eso, se sortea al 50 % si se cambia una carta para que compartan solo 2. '
+              + (e.si ? (e.cambio ? 'El sorteo dijo sí: se cambió una carta de una de las manos por otra ' + (cuatro ? 'de la sección 2' : 'de las secciones 2 a 4') + '; ahora comparten 2 valores, y el cambio no creó rondas, cuatro iguales ni coincidencias nuevas.'
+                : 'El sorteo dijo sí, pero ningún cambio dejaba 2 valores sin crear rondas, cuatro iguales o coincidencias nuevas, así que no se cambió nada.') : 'El sorteo dijo no: no se cambió nada y siguen compartiendo 3 valores.'));
             break;
           }
           case 'reparto': {

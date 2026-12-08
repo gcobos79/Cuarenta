@@ -40,7 +40,7 @@ function partida(op, semillaN, alCambio, maxPasos) {
 const COMBOS = [{}, { rule38: true }, { falta4: true }, { rule38: true, falta4: true }];
 
 test('una partida completa con el motor queda registrada sin avisos, con todas las jugadas y el resultado, para los dos asientos', () => {
-  const cont = { ronda: 0, bono: 0, conteo: 0, llega38: 0, bloqueo38: 0, falta4: 0, rebaraja: 0, cincuenta: 0, fin: 0 };
+  const cont = { ronda: 0, bono: 0, conteo: 0, llega38: 0, bloqueo38: 0, falta4: 0, rebaraja: 0, cincuenta: 0, paso: 0, fin: 0 };
   let n = 0;
   COMBOS.forEach(op => {
     for (let sem = 1; sem <= 6; sem++) { // V2.58: 6 semillas (la regla 50-50 cambia el azar y con 4 no salía ninguna ronda)
@@ -58,7 +58,7 @@ test('una partida completa con el motor queda registrada sin avisos, con todas l
         assert.equal(L.estado, 'fin'); assert.equal(L.ganador, E.ganador); assert.equal(L.motivo, E.motivo);
         assert.deepEqual(L.marc, E.score);
         assert.equal(jugadas(L).length, nJugadas, 'una línea por cada jugada');
-        assert.equal(L.recs.filter(r => r.kind === 'baraja').length, E.barajados.length + (E.cincuenta || []).length, 'una línea por cada baraja descartada y por cada sorteo 50-50');
+        assert.equal(L.recs.filter(r => r.kind === 'baraja').length, E.barajados.length + (E.cincuenta || []).length + (E.pasados || []).length, 'una línea por cada baraja descartada, cada sorteo 50-50 y cada evento que se dejó pasar');
         assert.equal(L.recs.filter(r => r.kind === 'result').length, 1);
         assert.equal(L.recs[0].kind, 'header');
         const turnos = jugadas(L).map(r => Number(/TURNO (\d+)/.exec(r.text)[1]));
@@ -232,10 +232,10 @@ test('barajas descartadas: cada línea dice qué se encontró y que la bandera e
   const L = reg.anotar(rebarajas.concat(ini), clonar(E), ctx(0));
   const bj = L.recs.filter(r => r.kind === 'baraja').map(r => r.text);
   assert.deepEqual(bj, [
-    'BARAJADO: se encontró ronda de Ana (bandera en 0) y se barajó de nuevo.',
-    'BARAJADO: se encontró ronda de Beto y cuatro iguales en una mano (bandera en 0) y se barajó de nuevo.',
-    'BARAJADO: se encontró ronda de Ana, ronda de Beto, cuatro iguales en una mano y coincidencias entre los dos jugadores (bandera en 0) y se barajó de nuevo.',
-    'BARAJADO: se encontró coincidencias entre los dos jugadores (bandera en 0) y se barajó de nuevo.']);
+    'BARAJADO: hubo ronda de Ana (3 cartas del mismo valor en una mano de 5). Su bandera estaba en 0 (no había hecho barajar en esta tanda), así que se descartó esa baraja y se barajó de nuevo. La bandera pasa a 1: si vuelve a salir en esta tanda, se deja pasar.',
+    'BARAJADO: hubo ronda de Beto (3 cartas del mismo valor en una mano de 5) y cuatro iguales en una mano (4 cartas del mismo valor en una mano; quien las recibe gana la partida). Sus banderas estaban en 0 (no habían hecho barajar en esta tanda), así que se descartó esa baraja y se barajó de nuevo. Esas banderas pasan a 1: si vuelven a salir en esta tanda, se dejan pasar.',
+    'BARAJADO: hubo ronda de Ana (3 cartas del mismo valor en una mano de 5), ronda de Beto (3 cartas del mismo valor en una mano de 5), cuatro iguales en una mano (4 cartas del mismo valor en una mano; quien las recibe gana la partida) y coincidencias entre los dos jugadores (4 o 5 cartas de una mano tienen el mismo valor que cartas de la mano del rival, en la misma sección). Sus banderas estaban en 0 (no habían hecho barajar en esta tanda), así que se descartó esa baraja y se barajó de nuevo. Esas banderas pasan a 1: si vuelven a salir en esta tanda, se dejan pasar.',
+    'BARAJADO: hubo coincidencias entre los dos jugadores (4 o 5 cartas de una mano tienen el mismo valor que cartas de la mano del rival, en la misma sección). Su bandera estaba en 0 (no había hecho barajar en esta tanda), así que se descartó esa baraja y se barajó de nuevo. La bandera pasa a 1: si vuelve a salir en esta tanda, se deja pasar.']);
   const orden = L.recs.map(r => r.kind);
   assert.deepEqual(orden.slice(0, 8), ['header', 'cycle-marker', 'baraja', 'baraja', 'baraja', 'baraja', 'section', 'mano'], 'el ciclo, las barajas y la sección van en el mismo orden que en Solo');
 });
@@ -284,4 +284,22 @@ test('V2.59: registro de una partida de 4 jugadores (marcador por pareja, solo l
   const mano = L.recs.find(x => x.kind === 'mano'); assert.match(mano.text, /MANO DE BETO/);
   assert.equal(mano.text.split('MANO DE BETO: ')[1], propia); // solo la mano propia, nunca la de los demás
   assert.match(L.recs.at(-1).text, /GANADORES: (Ana y Carla|Beto y Dani)/);
+});
+
+test('V2.69: lo que se dejó pasar con la bandera en 1 se anota al cerrar la tanda, en esa tanda, explicado', () => {
+  const reg = Registro.crear({ almacen: almacenFalso(), reloj: reloj() });
+  const E = nueva({ rnd: semilla(7), dealer: 0 }); const ini = E.eventosIniciales.filter(e => e.tipo === 'reparto'); delete E.eventosIniciales;
+  const L = reg.anotar(ini.concat([{ tipo: 'paso', ciclo: 1, ronda: [false, true], cuatro: false, coincidencias: false }]), clonar(E), ctx(0));
+  const bj = L.recs.filter(r => r.kind === 'baraja');
+  assert.equal(bj.length, 1); assert.equal(bj[0].cycle, 1);
+  assert.equal(bj[0].text, 'SE DEJÓ PASAR: las cartas servidas en esta tanda traían ronda de Beto (3 cartas del mismo valor en una mano de 5). Su bandera estaba en 1 (ya había hecho barajar una vez en esta tanda), así que esta vez no se barajó de nuevo y la bandera vuelve a 0.');
+});
+
+test('V2.69: la línea 50-50 explica la regla y el resultado', () => {
+  const reg = Registro.crear({ almacen: almacenFalso(), reloj: reloj() });
+  const E = nueva({ rnd: semilla(7), dealer: 0 }); const ini = E.eventosIniciales.filter(e => e.tipo === 'reparto'); delete E.eventosIniciales;
+  const L = reg.anotar([{ tipo: 'cincuenta', ciclo: 1, si: true, cambio: true }].concat(ini), clonar(E), ctx(0));
+  const t = L.recs.find(r => r.kind === 'baraja').text;
+  assert.match(t, /^50-50: en la sección 1 \(las primeras 5 cartas de cada uno\) las dos manos compartían 3 valores\. Cuando pasa eso, se sortea al 50 % /);
+  assert.match(t, /El sorteo dijo sí: se cambió una carta .* de las secciones 2 a 4; ahora comparten 2 valores/);
 });
