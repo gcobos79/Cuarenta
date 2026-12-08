@@ -165,6 +165,8 @@ en HISTÓRICOS → REGISTRO → PARTIDA ACTUAL, tocar la línea «En juego · �
 
 ENTENDIDO y CERRAR del mensaje del día (`tryMensajes()` y el antiguo `tryDaily()`) llevan la misma luz dorada que COMENZAR y CON AMIGOS (`luzGiro`, vuelta cada 6 s). `gamePanel({... luz:true})` pone la clase `con-luz` en `#gamePanel` y la quita al cerrar; los demás paneles (y el botón extra) no cambian. Con «reducir movimiento» no hay luz.
 
+Desde V2.68 los dos botones miden igual (`#gamePanel.con-luz`: mismo ancho, hasta 190 px, y 46 px de alto), CERRAR ya no parpadea aparte (`.expect` apagado en ese panel) y no recibe foco al abrir (`gamePanel`, `luz`), para que no lleve un anillo que ENTENDIDO no tiene. Probado con Playwright, iPhone 14 emulado: 155×46 px los dos.
+
 # Perfil (modo sombra: Don no lo usa)
 
 ## Perfil de juego (Solo V1.03.139)

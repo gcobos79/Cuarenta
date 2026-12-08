@@ -1125,6 +1125,9 @@ html[data-nivel="3"] body .board{background:linear-gradient(145deg,#2a1410,#1208
  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
  filter:drop-shadow(0 0 4px #f6d48d) drop-shadow(0 0 8px #f6d48d99);animation:luzGiro 6s linear infinite}
 @media (prefers-reduced-motion:reduce){#gamePanel.con-luz #gpYes::after,#gamePanel.con-luz #gpNo::after{animation:none!important;display:none!important}}
+/* Mensaje del día: ENTENDIDO y CERRAR del mismo ancho y alto; CERRAR no parpadea aparte (los dos ya llevan la luz de cometa) */
+#gamePanel.con-luz #gpNo,#gamePanel.con-luz #gpYes{flex:1 1 0;min-width:0;max-width:190px;height:46px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap}
+#gamePanel.con-luz #gpYes.expect{animation:none;filter:none;box-shadow:none}
 #settingsBtn,#settingsBtn.expect,#settingsBtn.blink-8s,#settingsBtn:hover,#settingsBtn:active,#settingsBtn:focus{animation:none!important;filter:none!important;box-shadow:none!important;opacity:1!important;transform:none!important}
 /* V1.03.72 — (1) las estrellas del nivel viven en el tapete, abajo a la derecha, por debajo de las cartas; (2) botones de voz y sonido de carta abajo a la izquierda;
    (3) durante la partida se oculta el botón de configuración y los marcadores ocupan todo el ancho */
@@ -4950,7 +4953,7 @@ function gamePanel({title,text,input=false,placeholder='',value='',left,right,di
   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(out(right))}};
   document.addEventListener('keydown',key,true);
   wrap.classList.remove('hidden');refreshExpected();
-  if(input){try{inp.focus({preventScroll:true})}catch(e){}}else{try{y.focus({preventScroll:true})}catch(e){}}
+  if(input){try{inp.focus({preventScroll:true})}catch(e){}}else if(!luz){try{y.focus({preventScroll:true})}catch(e){}} // mensaje del día: sin foco inicial, para que CERRAR no lleve un anillo que ENTENDIDO no tiene
  });
 }
 
