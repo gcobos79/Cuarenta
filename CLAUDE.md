@@ -12,7 +12,7 @@
 ## Cómo trabajamos
 - Todo el texto para el jugador va en español. Las respuestas también: cortas y directas (a una pregunta puntual, unas 50 palabras), sin rodeos.
 - El dueño junta pedidos y opiniones. **Solo se implementa cuando dice «ejecuta»** y **solo se publica en `main` cuando dice «súbelo»** («ejecuta y súbelo» = las dos cosas).
-- Cada cambio publicado sube el último número de `GAME_VERSION` en `index.html` (V1.03.85 → V1.03.86…). Antes de subir, trae `main` y comprueba que nadie haya usado ya ese número.
+- **Un solo número de versión para todo el juego** (desde V2.63; antes Solo iba en V1.03.x y Amigos en V2.x). Cada publicación, sea de Solo, de Amigos o de ambos, sube el último número (V2.63 → V2.64…) en los cuatro lugares: `GAME_VERSION` y `<title>` de `index.html`, `VERSION` de `amigos/mesa.js` y `<title>` de `amigos/index.html`. Antes de subir, trae `main` y comprueba que nadie haya usado ya ese número. Las menciones viejas (V1.03.x en notas, FUNCIONES.md y comentarios guardados) se dejan como están.
 - Para publicar: rama `feature/...` desde `origin/main`; la versión sube también en el `<title>`; `git push origin HEAD:main` (avance directo) y sube también la rama;
   comprueba que GitHub Pages sirva la versión nueva y que los archivos publicados sean iguales a los del commit.
 - Nada cambia cómo juega un nivel si no se pidió. Un pedido de interfaz sin «versión PC» es para el celular.
