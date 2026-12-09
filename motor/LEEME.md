@@ -63,6 +63,24 @@ Si dos jugadas tienen el mismo valor calculado, Don elige la que da puntos ya (c
 
 Medición (1000 partidas, `muestrasFijas:24`): contra el Nivel 3 gana 60,0 % (57–63 %), igual que antes; contra la versión sin desempate, 51,0 % (47,9–54,1 %). No cambia la fuerza en promedio; evita perder puntos seguros cuando el rival se equivoca.
 
+## Auditoría de decisiones (simulador)
+
+`simulador/auditoria.js` juega partidas del Nivel 4 contra otro nivel y revisa cada jugada con más de una opción, mirando las cartas reales del rival (solo en el simulador; en el juego Don nunca las ve). Separa:
+- **Errores seguros:** Don ya podía saber la mano del rival (todas las cartas no vistas eran suyas) y no eligió lo mejor. Son fallas del motor.
+- **Apuestas perdidas:** con cartas ocultas, la jugada salió mal contra la mano real. Se agrupan por tipo para ver dónde pierde más.
+
+```bash
+cd simulador
+node auditoria.js 1000 3 '{"muestrasFijas":24}' 8   # partidas, rival, config del Nivel 4, ejemplos a mostrar
+```
+
+Resultado (09-12-2026, V2.71, 1000 partidas contra el Nivel 3, gana 60,1 %):
+- 45 712 decisiones; en el 81,6 % eligió la mejor aun viendo las cartas del rival (el Nivel 3: 75,7 %).
+- Puntos perdidos frente a quien ve todo: 21,8 por partida (Nivel 3: 27,8). Se miden hasta el final de cada sección, sin el bono de llegar a 40.
+- **Errores seguros: 0 de 10 545.** Con la información completa, Leyenda no se equivoca.
+- Apuestas perdidas por tipo: elegir qué carta soltar 16,7 puntos por partida (77 %); levantar cuando convenía soltar 2,7; levantar con la captura equivocada 1,5; soltar pudiendo levantar 1,0.
+- Con 96 manos simuladas en vez de 24 pierde casi lo mismo (21,3 frente a 21,7 en 200 partidas): pensar más no arregla la elección de la carta que se suelta.
+
 ## Pendiente
 
 - `index.html` todavía tiene su propia copia de las reglas de captura; `motor/reglas.js` es una copia para el simulador.
