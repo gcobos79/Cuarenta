@@ -7,14 +7,14 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const { jugar, reclamarRonda, puedeRonda, nueva } = Reglas;
-  const VERSION = 'V2.69', // un solo número para todo el juego: igual a GAME_VERSION de index.html (Solo)
+  const VERSION = 'V2.70', // un solo número para todo el juego: igual a GAME_VERSION de index.html (Solo)
     CLAVE_SESION = 'amigosSesion', CLAVE_NOMBRE = 'amigosNombre';
   let E = null, V = null, modo = null /* null | 'red' */, nombres = ['Jugador 1', 'Jugador 2', 'Jugador 3', 'Jugador 4'], ocupado = false, preguntada = '', ultimaCartaId = null;
   let S = null; // sesión en línea
   let avisoFijo = ''; // mensaje de espera (menú o lobby) que se retira al empezar la partida
   let turnoMioAntes = false, pendEv = 0;
-  let claveAdmin = '', histDias = 1;
-  let esAdmin = false, panelFin = false; // administrador (ve el historial); aviso de fin ya visto
+  let claveAdmin = ''; // V2.70: el botón HISTORIAL DE PARTIDAS se quitó de Amigos (el historial está en la Configuración de Solo)
+  let esAdmin = false, panelFin = false; // administrador; aviso de fin ya visto
   // V2.56 (Solo V1.03.160): esDueno = la clave es correcta (sus salas se siguen marcando «adm»); esAdmin = privilegios a la vista, apagados con
   // VER COMO JUGADOR NORMAL (interruptor de Preferencias en Solo; se guarda en este dispositivo y se lee al cargar)
   let esDueno = false;
@@ -111,7 +111,6 @@
     const finVisible = !!D && D.estado === 'fin' && panelFin;
     document.body.classList.toggle('sin-mesa', !D || finVisible); // en el menú, el lobby y el panel de revancha no hay cartas: el tapete usa todo el espacio
     $('#config').hidden = !!modo; $('#lobby').hidden = !(red && !D); $('#estado').hidden = !D; $('#revancha').hidden = !finVisible; $('#mesa').hidden = finVisible;
-    $('#btnHistorial').hidden = !esAdmin || !!modo; // el historial lo ve solo el administrador, desde el menú
     ['g0', 'g1'].forEach((id, p) => { const e = $('#' + id); e.hidden = !modo; e.textContent = modo ? 'GANADAS ' + ganadas(p) : ''; });
     if (finVisible) dibujarRevancha();
     if (red && !D) dibujarLobby();
@@ -286,37 +285,6 @@
     toast(S.maximo === 4 ? 'Un jugador salió de la sala. Pueden esperar a otro con el mismo código.' : 'Tu amigo salió de la sala. Puedes esperar a otro con el mismo código.', 4500); dibujar();
   }
 
-  // ---- historial de partidas (solo el administrador) ----
-  const sinAdmin = () => { const c = $('#histSinAdmin'); return !c || c.checked; }; // por defecto el administrador no aparece en los listados
-  // cómo terminó la partida (lo guardado o, en las antiguas, lo deducido: Solo sin 40 puntos = cuatro iguales; Amigos sin 40 = abandono)
-  const motivoTxt = p => {
-    const m = Math.max(p.puntaje1 | 0, p.puntaje2 | 0) >= 40 ? 'puntos' : ((p.modo ? p.modo === 'solo' : p.jugador2 === 'Don Barajón') ? 'cuatro' : 'abandono'); // la lista del servidor no trae el modo: en Solo el rival es Don Barajón
-    return m === 'cuatro' ? ' · por cuatro cartas iguales' : (m === 'abandono' ? ' · porque el otro salió (sin terminar)' : '');
-  };
-  const fechaCorta = f => { const [, m, d] = String(f).split('-'); return `${d}/${m}`; };
-  async function cargarHistorial() {
-    const lista = $('#histLista'); if (!lista) return; lista.innerHTML = '<p class="vacio">Cargando…</p>';
-    document.querySelectorAll('#histPanel .chip').forEach(c => c.classList.toggle('activo', Number(c.dataset.dias) === histDias));
-    try {
-      const r = await Historial.listar(claveAdmin, histDias, sinAdmin()), act = r.actuales || [], par = r.partidas || [];
-      if (!$('#histLista')) return;
-      let h = `<h4>JUEGOS ACTUALES (${act.length})</h4>` + (act.length ? act.map(a => `<div class="fila-h actual"><span class="cuando">Sala ${esc(a.codigo)}</span><span class="quien">${esc(a.jugador1)} <b>${a.puntaje1}</b> – <b>${a.puntaje2}</b> ${esc(a.jugador2)}</span><span class="extra">Tanda ${a.ciclo || 1} · sección ${a.seccion || 1}/${a.maximo === 4 ? 2 : 4} · en juego</span></div>`).join('') : '<p class="vacio">No hay juegos en curso.</p>');
-      h += `<h4>ANTERIORES (${par.length})</h4>` + (par.length ? par.map(p => `<div class="fila-h"><span class="cuando">${fechaCorta(p.fecha)} · ${esc(p.hora)}</span><span class="quien">${esc(p.jugador1)} <b>${p.puntaje1}</b> – <b>${p.puntaje2}</b> ${esc(p.jugador2)}</span><span class="extra">Ganó ${esc(p.ganador)}${motivoTxt(p)}${p.nivel ? ` · Nivel ${esc(p.nivel)}` : ''}</span></div>`).join('') : '<p class="vacio">No hay partidas terminadas en este periodo.</p>');
-      lista.innerHTML = h;
-    } catch (e) {
-      lista.innerHTML = `<p class="vacio">${e.message === 'acceso-denegado' ? 'Acceso denegado: la clave de administrador no coincide con la registrada en el historial.' : 'No se pudo cargar el historial. Revisa tu conexión.'}</p>`;
-    }
-  }
-  function abrirHistorial() {
-    if (!esAdmin || $('#histPanel')) return;
-    $('#velos').appendChild($('#histTpl').content.firstElementChild.cloneNode(true));
-    try { $('#histSinAdmin').checked = localStorage.getItem('amigosHistSinAdmin') !== 'no'; } catch (e) { }
-    $('#histSinAdmin').onchange = () => { try { localStorage.setItem('amigosHistSinAdmin', $('#histSinAdmin').checked ? 'si' : 'no'); } catch (e) { } cargarHistorial(); };
-    $('#histCerrar').onclick = cerrarHistorial; $('#histActualizar').onclick = cargarHistorial;
-    document.querySelectorAll('#histPanel .chip').forEach(c => { c.onclick = () => { histDias = Number(c.dataset.dias); cargarHistorial(); }; });
-    cargarHistorial();
-  }
-  function cerrarHistorial() { const p = $('#histPanel'); if (p) p.remove(); }
 
   // ---- lo que ocurre en cada jugada: animación, voz y letras grandes ----
   const grandeJugada = e => { // «¡CAÍDA!» / «¡LIMPIA!» con los puntos que sumó
@@ -581,7 +549,6 @@
     else salirSala(true);
   };
   $('#btnCrear').onclick = crearSalaUI; $('#btnUnirme').onclick = unirmeUI;
-  $('#btnHistorial').onclick = abrirHistorial;
   $('#rvOtra').onclick = marcarListo;
   $('#rvSalir').onclick = () => salirSala(true);
   $('#miNombre').addEventListener('input', revisarAdmin);
@@ -713,16 +680,15 @@
     $('#miNombre').value = guardado;
     if (guardado) $('#nombreCampo').hidden = true;
   } catch (e) { }
-  // pestañas ANFITRIÓN / INVITADO (se recuerda la última que se usó)
+  // pestañas ANFITRIÓN / INVITADO. V2.70: al entrar siempre se abre ANFITRIÓN (ya no se recuerda la última), para que quede claro cómo crear la sala
   function elegirPestana(inv, enfocar) {
     $('#panelAnf').hidden = inv; $('#panelInv').hidden = !inv;
     [['#tabAnf', !inv], ['#tabInv', inv]].forEach(([s, on]) => { const b = $(s); b.classList.toggle('activa', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
-    try { localStorage.setItem('amigosPestana', inv ? 'invitado' : 'anfitrion'); } catch (e) { }
     if (enfocar) $(inv ? '#tabInv' : '#tabAnf').focus();
   }
   $('#tabAnf').onclick = () => elegirPestana(false); $('#tabInv').onclick = () => elegirPestana(true);
   $('.pestanas').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); elegirPestana(e.key === 'ArrowRight', true); } });
-  try { elegirPestana(localStorage.getItem('amigosPestana') === 'invitado'); } catch (e) { }
+  elegirPestana(false); try { localStorage.removeItem('amigosPestana'); } catch (e) { }
   window.Mesa = { nombreEscrito, forzarAdmin(v, clave) { esAdmin = esDueno = !!v; if (clave) claveAdmin = clave; dibujar(); }, get esAdmin() { return esAdmin; }, get E() { return E; }, get V() { return V; }, get S() { return S; }, get modo() { return modo; }, get ocupado() { return ocupado; }, jugarCarta, dibujar, preguntarRonda };
   dibujar();
   revisarAdmin();

@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.69</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.70</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1569,11 +1569,6 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
     <span class="setup-label">PRESENTACIÓN DE DON BARAJÓN</span>
     <button class="btn start-btn" id="presentacionBtn" type="button" aria-label="Ver el video en que Don Barajón explica cómo se juega el Cuarenta">▶ VER</button>
    </div>
-   <div class="settings-option">
-    <span class="setup-label">BARAJAR ANTES DE SERVIR</span>
-    <div class="switch-row"><span class="switch-side active" data-for="barajarSwitch" data-right="0">Apagado</span><button class="two-switch green" id="barajarSwitch" type="button" role="switch" aria-checked="false" aria-label="Barajar antes de servir: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side" data-for="barajarSwitch" data-right="1">Activado</span></div>
-    <p class="panel-note">Activado: al comenzar y en cada tanda se abre la pantalla BARAJA LAS CARTAS. Apagado: las cartas se reparten directamente.</p>
-   </div>
    <div class="settings-option solo-rev" id="perfilOpt">
     <span class="setup-label">TU PERFIL DE JUEGO</span>
     <div id="perfilTxt" style="font-size:.78rem;line-height:1.35;margin:6px 0;opacity:.9"></div>
@@ -1603,8 +1598,8 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
    <div class="hx-pane" id="hxEquipo" role="tabpanel">
     <section class="hx-sec" id="hxCurso">
      <h4 class="hx-h">PARTIDA ACTUAL</h4>
-     <p class="hx-curso solo-rev" id="hxCursoTxt" hidden></p>
-     <div class="hdb-acciones solo-rev"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
+     <p class="hx-curso solo-admin" id="hxCursoTxt" hidden></p>
+     <div class="hdb-acciones solo-admin"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
      <div class="hdb-acciones solo-rev"><button class="btn start-btn" id="svSeguir" type="button">💾 GUARDAR Y SEGUIR</button><button class="btn secondary" id="svSalir" type="button">GUARDAR Y SALIR</button></div>
      <p class="panel-note solo-rev" id="svNota">Guarda esta partida tal como está, con su registro. No cuenta como derrota.</p>
      <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
@@ -1726,7 +1721,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V2.69'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
+const GAME_VERSION='V2.70'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -2684,7 +2679,7 @@ function lockSetup(locked){
  setup.classList.toggle('locked',locked);
  $('#firstToggle').disabled=locked;
  $('#aiLevel').disabled=locked;
- $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#barajarSwitch,#perfilVer,#vistaJugadorSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
+ $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilVer,#vistaJugadorSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
  $('#settingsLockNotice').textContent='Durante la partida solo puedes cambiar las opciones resaltadas en verde: tratamiento, voz, personalidad de Don y sonido de las cartas. Las demás se desbloquean al terminar la partida.';
  $('#settingsLockNotice').hidden=true; // V1.03.25: el aviso se unifica con el subtítulo (un solo mensaje)
  { const sub=$('#settingsSubtitle'); // V1.03.25: con partida en curso el subtítulo explica qué se puede cambiar y se ve más brillante
@@ -2755,47 +2750,20 @@ function donRondaFallChanceOnPlayer(c){
  for(let u=1;u<=10;u++){const n=pool.filter(x=>x.value===u).length+(u===v?1:0);if(n>=3)cands.push(u)}
  return c.value===v&&cands.includes(v)?1/cands.length:0;
 }
-/* V1.03.162 — BARAJA LAS CARTAS (todos los jugadores, todos los niveles): al COMENZAR y al empezar cada ciclo, con el mazo ya barajado y antes de repartir,
-   se abre una pantalla: BARAJAR (se puede repetir; «Barajaste N veces» y el sonido de las cartas) y SERVIR. Cada barajada es nueva y pasa por el barajado
-   justo con las banderas en 0, así que lo que se sirve sale igual que siempre (rondas y cuatro iguales igual de raras). Antes de servir no se muestra nada
-   del mazo. Tocar fuera del recuadro no sirve: vuelve la misma pantalla. El registro anota cuántas veces barajó (si barajó); las líneas BARAJADO son las
-   del mazo que se sirve.
-   V1.03.161 — ¿CON QUÉ CARTAS JUEGAS? (solo con « » en el nombre): en esa misma pantalla SERVIR se divide en CON LAS MÍAS / CON LAS DE DON. Con «las de
-   Don», en las 4 repartidas del ciclo solo se intercambian los dos bloques de 5: el orden del mazo, quién reparte y quién comienza no cambian. Se anota
-   como línea del ciclo (CARTAS: …). */
-function sonidoBarajar(){for(let i=0;i<6;i++)setTimeout(playCardSound,i*45)} // solo suena con el sonido de las cartas encendido
-// V1.03.165: la pantalla BARAJA LAS CARTAS es opcional (Configuración → BARAJAR ANTES DE SERVIR; apagada por defecto). Apagada, se reparte directamente
-// el mazo ya barajado (con el barajado justo de siempre) y sin la elección de cartas de « ».
-const BARAJAR_KEY='donBarajonBarajarV1';
-let barajarOn=false;try{barajarOn=localStorage.getItem(BARAJAR_KEY)==='true'}catch(e){}
-async function barajarYServir(ciclo,mazo,est,dealer){ // devuelve el mazo que se sirve, sus banderas y si juega con las cartas de Don
- if(!barajarOn){sacaBarajados(est);return{deck:mazo,est,cambio:false}}
- const rev=esRevision(),nom=playerName()||'El jugador';let n=0,r;
- for(;;){
-  const txt=`Tanda ${ciclo}. ${n?`Barajaste ${n} ${n===1?'vez':'veces'}. Puedes seguir barajando o servir`:'Las cartas ya están barajadas. Puedes barajar otra vez cuantas veces quieras y luego servir'}${rev?' con tus cartas o con las que le tocan a Don Barajón':''}.`;
-  r=await gamePanel(rev?{title:'BARAJA LAS CARTAS',text:txt,extra:{label:'BARAJAR',value:'barajar'},left:{label:'CON LAS DE DON',value:'don'},right:{label:'CON LAS MÍAS',value:'mias'},dismiss:'nada'}
-   :{title:'BARAJA LAS CARTAS',text:txt,left:{label:'BARAJAR',value:'barajar'},right:{label:'SERVIR',value:'servir'},dismiss:'nada'});
-  if(r==='barajar'){est=banderasNuevas();mazo=barajaJusta(mazo,est,dealer);n++;try{sonidoBarajar()}catch(e){}continue}
-  if(r!=='nada')break;
- }
- if(n)barajasPend.push(`BARAJÓ: ${nom} barajó ${n} ${n===1?'vez':'veces'} antes de servir.`);
- sacaBarajados(est);
- const cambio=rev&&r==='don';
- if(rev)barajasPend.push(`CARTAS: ${nom} jugó con ${cambio?'las de Don Barajón':'las suyas'}.`);
- return{deck:mazo,est,cambio};
-}
+/* V2.70 — se quitaron BARAJAR ANTES DE SERVIR (V1.03.162/165: la pantalla BARAJA LAS CARTAS) y ¿CON QUÉ CARTAS JUEGAS? (V1.03.161). Las cartas se reparten
+   directamente con el barajado justo y la regla 50-50 de siempre. S.cambio queda solo para retomar partidas guardadas antes de V2.70 (se vuelve false en la tanda siguiente). */
+try{localStorage.removeItem('donBarajonBarajarV1')}catch(e){}
 async function prepareReadyHand(){
  donSecHist=[];donTandaNueva(); // V1.03.169
  if(!currentGameStartedAt)auditRecords=[]; // V1.02: los registros previos al inicio pertenecen solo al reparto vigente.
  const first=Number($('#firstToggle').dataset.player||0),level=preferredAiLevel;
- barajasPend=[];const dealer=1-first,hands=[[],[]];let justa=banderasNuevas(),deck=barajaJusta(makeDeck(),justa,dealer),cambio=false;
- {const b=await barajarYServir(1,deck,justa,dealer);deck=b.deck;justa=b.est;cambio=b.cambio} // V1.03.162: ya barajado y antes de repartir, el jugador puede barajar otra vez y sirve
+ barajasPend=[];const dealer=1-first,hands=[[],[]];let justa=banderasNuevas(),deck=barajaJusta(makeDeck(),justa,dealer);
+ sacaBarajados(justa); // líneas BARAJADO / 50-50 del registro
  const mazoCiclo=deck.slice(); // V1.03.166: el mazo completo del ciclo, para la ventana REPARTO DEL CICLO
- const ra=cambio?dealer:first; // V1.03.161: con «las de Don» se intercambian los bloques
- for(let i=0;i<5;i++)hands[ra].push(deck.shift());for(let i=0;i<5;i++)hands[1-ra].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
+ for(let i=0;i<5;i++)hands[first].push(deck.shift());for(let i=0;i<5;i++)hands[dealer].push(deck.shift()); // V1.03.130: la primera mano también se reparte de 5 en 5
  ordenaMano(hands[0]); // V1.03.49
  S={deck,hands,table:[],captured:[[],[]],score:[0,0],dealer,turn:first,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:hands.map(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3)),rondaClaimed:[false,false],rondaVal:hands.map(rondaValueOfHand),rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:level,firstPlayer:first,justa};
- S.cambio=cambio;S.mazoCiclo=mazoCiclo;S.revancha=!!revanchaPendiente&&revanchaPendiente===Number($('#aiLevel').value);revanchaPendiente=0; // V1.03.161
+ S.cambio=false;S.mazoCiclo=mazoCiclo;S.revancha=!!revanchaPendiente&&revanchaPendiente===Number($('#aiLevel').value);revanchaPendiente=0; // V1.03.161
  $('#round').textContent='PARTIDA NUEVA';try{rotuloEspera()}catch(e){}
  $('#notice').textContent='Cartas repartidas';
  $('#claimRonda').disabled=!(first===0&&S.rounda[0]);
@@ -3621,7 +3589,7 @@ async function endCycle(){
    await showEventMessage('EL NUEVO REPARTIDOR ES\nDON BARAJÓN',5500);
  }
  if(!sessionActive())return;
- {const b=await barajarYServir(S.cycleNo,S.deck,S.justa,S.dealer);if(!sessionActive())return;S.deck=b.deck;S.justa=b.est;S.cambio=b.cambio;S.mazoCiclo=S.deck.slice()} // V1.03.162: BARAJA LAS CARTAS (con « », también con qué cartas) · V1.03.166: mazo del ciclo
+ sacaBarajados(S.justa);S.cambio=false;S.mazoCiclo=S.deck.slice(); // líneas BARAJADO / 50-50 · V1.03.166: mazo del ciclo
  dealSection();
 }
 
@@ -4396,7 +4364,7 @@ function repartoDelCiclo(){
  const cerrar=()=>{ov.classList.add('hidden');$('#repartoLista').innerHTML='';document.removeEventListener('keydown',tecla,true)};
  $('#repartoCerrar').onclick=cerrar;document.addEventListener('keydown',tecla,true);
 }
-$('#hxCursoTxt').onclick=()=>{if(!esRevision()||!S.started||!$('#victory').classList.contains('hidden'))return;repartoDelCiclo()};
+$('#hxCursoTxt').onclick=()=>{if(!ownerUnlocked||!S.started||!$('#victory').classList.contains('hidden'))return;repartoDelCiclo()};
 function hxPintarEquipo(){
  const en=!!S.started&&$('#victory').classList.contains('hidden'),t=$('#hxCursoTxt');
  if(t){if(en){t.textContent=`En juego · Nivel ${NIVEL_NOMBRE[Number(S.aiLevel)]||''} · ${playerName()||'Jugador'} ${S.score[0]} – Don ${S.score[1]} · tanda ${S.cycleNo}, sección ${S.section}`;t.hidden=false}else{t.textContent='';t.hidden=true}}
@@ -4521,11 +4489,11 @@ $('#rule38Switch').onclick=()=>{if(S.started)return;rule38Enabled=!rule38Enabled
 $('#falta4Switch').onclick=()=>{if(S.started)return;falta4Enabled=!falta4Enabled;try{localStorage.setItem(FALTA4_KEY,String(falta4Enabled))}catch(e){}setTwoSwitch($('#falta4Switch'),falta4Enabled)};
 $('#settingsTabs').addEventListener('click',e=>{const b=e.target.closest('.settings-tab');if(b&&!b.hidden)setSettingsTab(b.dataset.tab)});
 const textoPartida=(records,archived,cab)=>cab+'\n\n'+(records||[]).filter(r=>r.kind!=='comment').map(r=>r.kind==='analysis'?plainFromHtml(r.text):(r.kind==='cycle-marker'||r.kind==='section')?'\n'+enTanda(r.text):auditTextForDisplay(r.text||'',archived)).join('\n').trim();
-$('#copyCurrentLog').onclick=async()=>{if(!auditRecords.length)return;const d=currentGameStartedAt?new Date(currentGameStartedAt).toLocaleString('es-419'):'';const ok=await hdbCopiarTexto(textoPartida(auditRecords,false,`PARTIDA ACTUAL · ${playerName()||'Jugador'} · Nivel ${S.aiLevel||preferredAiLevel}${d?' · Inicio: '+d:''}`));toast(ok?'Partida actual copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
+$('#copyCurrentLog').onclick=async()=>{if(!ownerUnlocked||!auditRecords.length)return; /* V2.70: PARTIDA ACTUAL (línea, VER REGISTRO y COPIAR) solo con la clave de dueño */const d=currentGameStartedAt?new Date(currentGameStartedAt).toLocaleString('es-419'):'';const ok=await hdbCopiarTexto(textoPartida(auditRecords,false,`PARTIDA ACTUAL · ${playerName()||'Jugador'} · Nivel ${S.aiLevel||preferredAiLevel}${d?' · Inicio: '+d:''}`));toast(ok?'Partida actual copiada.':'No se pudo copiar. Prueba otra vez.',3000)};
 $('#evalCopiar').onclick=async()=>{const ok=await hdbCopiarTexto(evInforme());toast(ok?'Informe copiado.':'No se pudo copiar. Prueba otra vez.',3000)};
 /* V1.03.158: cualquier botón del histórico cuyo texto lleve COPIAR brilla al aplastarlo (también los que se crean después: tarjetas, PARTIDAS, RESUMEN) */
 document.addEventListener('click',e=>{const t=e.target,b=t&&t.closest?t.closest('#panelHist button'):null;if(!b||!/COPIAR/.test(b.textContent||''))return;b.classList.remove('brillo-copiar');void b.offsetWidth;b.classList.add('brillo-copiar');clearTimeout(b._brillo);b._brillo=setTimeout(()=>b.classList.remove('brillo-copiar'),1000)},true);
-$('#viewCurrentLog').onclick=()=>{viewingArchivedMatch=null;setPanelView(null);setAuditMode(true)};
+$('#viewCurrentLog').onclick=()=>{if(!ownerUnlocked)return;viewingArchivedMatch=null;setPanelView(null);setAuditMode(true)};
 $('#viewBack').onclick=()=>{if($('#settings').classList.contains('audit-mode')){setAuditMode(false);setPanelView(null);setSettingsTab('hist')}else setPanelView(null)};
 
 $('#again').onclick=()=>{resolverEnJuego(true);finCerrado=false;prepareNewGame()}; // V1.03.170: no aceptó la revancha: se quita la estrella en juego
@@ -4637,7 +4605,7 @@ setInterval(checkNewVersion,300000);
 $('#modeBtn').onclick=()=>{if(S.started)return;location.href='amigos/?v='+Date.now()}; // V1.03.50: lleva al modo Amigos (página aparte)
 $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.contains('hidden'))return;return $('#endGame').onclick()}if(nivelCerradoVista(Number($('#aiLevel').value)||1)){volverNivelAbierto();return} /* V1.03.99/110: el botón gris devuelve al último nivel abierto */if(finCerrado){finCerrado=false;prepareNewGame()} /* V1.03.45: después de CERRAR la pantalla final */goFullscreen();return start.apply(this,arguments)}; // V1.03.02: pantalla completa (solo celulares/tabletas Android; el iPhone no la permite)
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
-$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel);const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, pierdes la estrella que está en juego y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida: pierdes la estrella que está en juego.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:'Terminar partida',value:true,danger:true},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(ri.antes>ri.ahora)toast(`Pierdes la estrella que estaba en juego: quedas con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.170 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ if(!sinJugar)archivarAbandono(); /* V1.03.174: queda en ÚLTIMAS 5 PARTIDAS como «Abandono»; sin jugar ninguna carta no se anota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
+$('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel),adm=!!ownerUnlocked; /* V2.70: el administrador (clave, sin «Ver como jugador normal») siempre puede salir sin penalizar */const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:adm?`¿Deseas terminar ${rev?'la revancha':'la partida'}? Como administrador puedes salir sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, pierdes la estrella que está en juego y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida: pierdes la estrella que está en juego.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:adm?'Salir sin penalizar':'Terminar partida',value:true,danger:!adm},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(adm){if(rev){const nv=Number(S.aiLevel);guardarRevanchas(nv,revanchasQuedan(nv)+1);marcarEnJuego(0)} /* igual que CANCELAR SIN PENALIZAR de PARTIDA PENDIENTE: la revancha vuelve a quedar guardada */ terminateGame();say('Partida terminada sin penalizar. Puedes configurar una nueva.');return}if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(ri.antes>ri.ahora)toast(`Pierdes la estrella que estaba en juego: quedas con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.170 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ if(!sinJugar)archivarAbandono(); /* V1.03.174: queda en ÚLTIMAS 5 PARTIDAS como «Abandono»; sin jugar ninguna carta no se anota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
 $('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las partidas guardadas? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
 function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
@@ -4941,11 +4909,6 @@ document.getElementById('cardSoundSwitch').addEventListener('click',()=>{
  syncCardSound();unlockAudio();if(cardSoundOn)setTimeout(playCardSound,60);
 });
 syncCardSound();
-setTwoSwitch(document.getElementById('barajarSwitch'),barajarOn); // V1.03.165
-document.getElementById('barajarSwitch').addEventListener('click',()=>{
- barajarOn=!barajarOn;try{localStorage.setItem(BARAJAR_KEY,String(barajarOn))}catch(e){}
- setTwoSwitch(document.getElementById('barajarSwitch'),barajarOn);
-});
 // V1.03.31: se quitan de Configuración el tipo de voz y PROBAR; la voz de Don es una sola (grabada) y solo se activa o se apaga
 refreshVoiceSelect();
 
@@ -5467,11 +5430,12 @@ async function svCargar(id){
  const x=svLeer().find(z=>z.id===id);if(!x){toast('No se encontró esa partida guardada.',3000,true);svPintar();return}
  if(S.started&&$('#victory').classList.contains('hidden')){
   const mismaPartida=String(currentGameStartedAt||'')+'|'+S.aiLevel===id;
-  const sinJugar=jugadasJugador()===0;
-  const r=await gamePanel({title:'HAY UNA PARTIDA EN CURSO',text:mismaPartida?'Vas a volver a ese punto de esta misma partida. ¿Guardas antes el estado actual?':sinJugar?'Todavía no has jugado ninguna carta en la partida actual. Se cierra sin perder estrellas.':'Vas a dejar la partida actual. Puedes guardarla antes, o cerrarla sin guardar: en ese caso cuenta como derrota y pierdes una estrella (si tienes).',left:{label:sinJugar||mismaPartida?'Cargar':'Cargar sin guardar',value:'perder',danger:!sinJugar&&!mismaPartida},right:{label:'Guardar y cargar',value:'guardar'},dismiss:'no'});
+  const sinJugar=jugadasJugador()===0,adm=!!ownerUnlocked; // V2.70: el administrador deja la partida sin penalizar
+  const r=await gamePanel({title:'HAY UNA PARTIDA EN CURSO',text:mismaPartida?'Vas a volver a ese punto de esta misma partida. ¿Guardas antes el estado actual?':adm&&!sinJugar?'Vas a dejar la partida actual. Puedes guardarla antes, o cerrarla sin guardar: como administrador no se penaliza (no se quita ninguna estrella ni se guarda como derrota).':sinJugar?'Todavía no has jugado ninguna carta en la partida actual. Se cierra sin perder estrellas.':'Vas a dejar la partida actual. Puedes guardarla antes, o cerrarla sin guardar: en ese caso cuenta como derrota y pierdes una estrella (si tienes).',left:{label:sinJugar||mismaPartida?'Cargar':'Cargar sin guardar',value:'perder',danger:!sinJugar&&!mismaPartida&&!adm},right:{label:'Guardar y cargar',value:'guardar'},dismiss:'no'});
   if(r==='no'||r===undefined)return;
   if(r==='guardar'&&!svGuardar())return;
-  if(r==='perder'&&!mismaPartida){if(S.revancha&&revanchaNivel(S.aiLevel)){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);revanchaFin(nv,false)} /* V1.03.161: dejar una revancha no quita otra estrella */
+  if(r==='perder'&&!mismaPartida&&adm){if(S.revancha&&revanchaNivel(S.aiLevel)){const nv=Number(S.aiLevel);guardarRevanchas(nv,revanchasQuedan(nv)+1);marcarEnJuego(0)}}
+  else if(r==='perder'&&!mismaPartida){if(S.revancha&&revanchaNivel(S.aiLevel)){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);revanchaFin(nv,false)} /* V1.03.161: dejar una revancha no quita otra estrella */
    else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)}}
   const y=svLeer().find(z=>z.id===id);if(!y){toast('No se encontró esa partida guardada.',3000,true);svPintar();return}
   return svAbrir(y);
