@@ -22,6 +22,8 @@
     sobranMesa: 2,       // cartas que suelen quedar en la mesa al cerrar el ciclo
     modeloRival: null,   // opcional: función (V) → para cada jugada del rival en la sección, un arreglo p[valor] con la probabilidad de que la juegue (perfil del jugador). El juego no lo usa todavía
     creerSoltar: 0.25,   // probabilidad de aceptar una mano en la que el rival soltó carta pudiendo levantar
+    defensaUmbral: 0,    // >0: cuando alguien está a menos de estos puntos de 40, esos puntos valen más en el cálculo (defensa/ataque cerca del final). 0 = apagado
+    defensaPeso: 1,      // cuánto más valen (por punto dentro del umbral)
     desempate: true,     // V2.71: si dos jugadas valen lo mismo, gana la que da puntos ya (caída/limpia) y luego la que levanta más cartas
   };
 
@@ -110,6 +112,10 @@
           if (!st.s1[d] && st.s1[r] && !at38(sc, r)) { sc[r] += 4; if (sc[r] >= 40) return (r === 1 ? WIN : -WIN) + (sc[1] - s1) - (sc[0] - s0); }
         }
         let v = (sc[1] - s1) - (sc[0] - s0);
+        if (P.defensaUmbral > 0) {
+          const g = x => Math.max(0, x - (40 - P.defensaUmbral));
+          v += P.defensaPeso * ((g(sc[1]) - g(s1)) - (g(sc[0]) - g(s0)));
+        }
         if (ultimaSeccion) {
           let [pa, pb] = conteo(st.cap[0], st.cap[1], V.dealer);
           if (at38(sc, 0)) pa = 0; if (at38(sc, 1)) pb = 0;
