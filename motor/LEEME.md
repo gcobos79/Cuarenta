@@ -57,6 +57,12 @@ Al empezar solo está abierto Normal. Cada as abre el nivel siguiente: Bronce �
 Un as alto abre también los niveles de abajo, pero no regala los ases que faltan. Leyenda no da ni quita estrellas.
 Con la clave de dueño todos los niveles están abiertos.
 
+## Desempate (V2.71)
+
+Si dos jugadas tienen el mismo valor calculado, Don elige la que da puntos ya (caída o limpia) y, si siguen iguales, la que levanta más cartas. Antes se quedaba con la primera de la lista: en una partida real (tanda 1, turno 31) botó 2♥ en vez de levantar J‑Q‑K con limpia, porque contra un rival perfecto las dos terminaban igual. Se apaga con `{"desempate":false}`.
+
+Medición (1000 partidas, `muestrasFijas:24`): contra el Nivel 3 gana 60,0 % (57–63 %), igual que antes; contra la versión sin desempate, 51,0 % (47,9–54,1 %). No cambia la fuerza en promedio; evita perder puntos seguros cuando el rival se equivoca.
+
 ## Pendiente
 
 - `index.html` todavía tiene su propia copia de las reglas de captura; `motor/reglas.js` es una copia para el simulador.

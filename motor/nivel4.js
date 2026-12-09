@@ -22,6 +22,7 @@
     sobranMesa: 2,       // cartas que suelen quedar en la mesa al cerrar el ciclo
     modeloRival: null,   // opcional: función (V) → para cada jugada del rival en la sección, un arreglo p[valor] con la probabilidad de que la juegue (perfil del jugador). El juego no lo usa todavía
     creerSoltar: 0.25,   // probabilidad de aceptar una mano en la que el rival soltó carta pudiendo levantar
+    desempate: true,     // V2.71: si dos jugadas valen lo mismo, gana la que da puntos ya (caída/limpia) y luego la que levanta más cartas
   };
 
   function crear(reglas, cfg = {}) {
@@ -200,7 +201,14 @@
       const cands = jugadas(V.hands[1], V.table);
       const pool = cartasNoVistas(V);
       const n = Math.min(V.hands[0].length, pool.length);
-      return { cands, pool, n, B: crearBuscador(V), sum: new Float64Array(cands.length), sq: new Float64Array(cands.length), k: 0 };
+      // V2.71: lo que cada jugada da en el acto, para desempatar (caída + limpia, y cartas levantadas).
+      const lp = V.lastPlayed;
+      const ya = cands.map(m => {
+        const caida = !!(m.o.length && lp && lp.player === 0 && lp.card.value === m.c.value && m.o.some(x => x.id === lp.card.id));
+        const limpia = m.o.length > 0 && m.o.length === V.table.length;
+        return { pts: (caida ? 2 : 0) + (limpia ? 2 : 0), cartas: m.o.length ? m.o.length + 1 : 0 };
+      });
+      return { cands, ya, pool, n, B: crearBuscador(V), sum: new Float64Array(cands.length), sq: new Float64Array(cands.length), k: 0 };
     }
     function paso(V, ctx) {
       const mano = muestraRival(ctx.pool, ctx.n, V);
@@ -209,7 +217,15 @@
     }
     function resultado(ctx) {
       let bi = 0;
-      for (let i = 1; i < ctx.cands.length; i++) if (ctx.sum[i] > ctx.sum[bi]) bi = i;
+      const eps = 1e-9 * Math.max(1, ctx.k);
+      for (let i = 1; i < ctx.cands.length; i++) {
+        if (ctx.sum[i] > ctx.sum[bi] + eps) bi = i;
+        else if (P.desempate && Math.abs(ctx.sum[i] - ctx.sum[bi]) <= eps) {
+          // Empate: mejor los puntos seguros ahora que esperar a que el rival juegue perfecto.
+          const a = ctx.ya[i], b = ctx.ya[bi];
+          if (a.pts > b.pts || (a.pts === b.pts && a.cartas > b.cartas)) bi = i;
+        }
+      }
       const ch = ctx.cands[bi];
       return { c: ch.c, o: ch.o, muestras: ctx.k, valor: ctx.k ? ctx.sum[bi] / ctx.k : 0, nodos: ctx.B.nodos(), opciones: ctx.cands.length };
     }
