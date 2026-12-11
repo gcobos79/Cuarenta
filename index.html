@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.73</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.74</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1721,7 +1721,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V2.73'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
+const GAME_VERSION='V2.74'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3706,19 +3706,28 @@ function registrarRacha(gana,nivel){
  const x=leerRachas(),antes=x[nivel].r,meta=metaEstrellas(x[nivel].p);let completada=false;
  if(gana){x[nivel].r++;if(x[nivel].r>=meta){x[nivel].r=0;x[nivel].p++;completada=true}}else x[nivel].r=Math.min(Math.max(0,x[nivel].r-1),meta-1); // V1.03.44: perder quita una estrella (si hay); el as ganado no se quita
  guardarRachas(x);try{revanchaRecarga(nivel)}catch(e){} // V1.03.161
+ if(completada){try{revanchaHeredada(nivel+1,x[nivel].p-1)}catch(e){}} // V2.74: un as nuevo aquí suma una revancha en el nivel de arriba
  return{nivel,antes,ahora:completada?meta:x[nivel].r,meta,completada,premios:x[nivel].p,gana,premio:nombrePremio(nivel,completada?x[nivel].p-1:x[nivel].p)};
 }
-/* V1.03.161 — REVANCHA (Experto y Leyenda). Cada nivel tiene sus revanchas: 1 mientras se busca el bronce, 2 para la plata y 3 para el oro (y después).
+/* V1.03.161 — REVANCHA (Experto y Leyenda; desde V2.74 en todos los niveles menos Normal, con el número que dan los ases del nivel de abajo, ver más abajo).
    Se recargan cada vez que las estrellas del nivel quedan en 0 (al empezar, al perder hasta 0 y al ganar una carta). Al perder una partida terminada,
    con al menos 1 estrella antes de perderla, si quedan revanchas y esa partida no era una revancha, Don la ofrece en la pantalla final (botón REVANCHA).
    La estrella se pierde como siempre. Aceptar gasta una (de las que había antes de perder) y la partida comienza enseguida; si no la acepta, la conserva.
    Ganar la revancha devuelve la estrella y suma otra (+2); perderla o dejarla (TERMINAR, partida pendiente, cargar otra) no quita otra estrella. */
-const REVANCHA_KEY='donBarajonRevanchasV1',revanchaNivel=n=>Number(n)===3||Number(n)===4,revanchaTope=p=>p>=2?3:(p===1?2:1);
+/* V2.74 — REVANCHAS HEREDADAS: hay revancha en todos los niveles menos el primero (Normal), también en uno nuevo que se agregue a NIVEL_NOMBRE.
+   Cada as ganado en el nivel anterior da una revancha en este: al buscar el bronce, 1 (si tiene el bronce de abajo); la plata, 1 + plata de abajo;
+   el oro (y después), 1 + plata + oro de abajo (máximo 1 / 2 / 3). Usarla no la gasta para el as siguiente: al ganar un as las estrellas quedan en 0 y
+   se recargan todas. Si después gana un as que faltaba en el nivel de abajo, la revancha nueva se suma enseguida (revanchaHeredada). */
+const REVANCHA_KEY='donBarajonRevanchasV1',revanchaNivel=n=>{n=Number(n);return n>=2&&!!NIVEL_NOMBRE[n]};
+function revanchaTope(nivel){nivel=Number(nivel);if(!revanchaNivel(nivel))return 0;const x=leerRachas();return Math.max(0,Math.min(Math.min(3,(x[nivel].p|0)+1),Math.min(3,(x[nivel-1]||{p:0}).p|0)))}
+function revanchaFaltaAs(nivel){nivel=Number(nivel);if(!revanchaNivel(nivel))return '';const x=leerRachas(),ideal=Math.min(3,(x[nivel].p|0)+1),prev=Math.min(3,(x[nivel-1]||{p:0}).p|0);return prev>=ideal?'':nombrePremio(nivel-1,prev)} // el as de abajo que daría otra revancha
+function revanchaHeredada(sig,prevAntes){sig=Number(sig);if(!revanchaNivel(sig))return;const n=Number(leerRevanchas()[sig]);if(!Number.isFinite(n))return; /* sin dato: ya cuenta todas */
+ const x=leerRachas(),ideal=Math.min(3,(x[sig].p|0)+1),antes=Math.min(ideal,Math.min(3,prevAntes|0)),ahora=revanchaTope(sig);if(ahora>antes)guardarRevanchas(sig,Math.min(Math.max(0,n),antes)+(ahora-antes))}
 let revanchaOferta=null,revanchaPendiente=0;
 function leerRevanchas(){try{const x=JSON.parse(localStorage.getItem(REVANCHA_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return{}}}
-function revanchasQuedan(nivel){const tope=revanchaTope(leerRachas()[nivel].p),n=Number(leerRevanchas()[nivel]);return Number.isFinite(n)?Math.max(0,Math.min(tope,Math.floor(n))):tope} // sin dato: todas (también al publicar esta versión)
+function revanchasQuedan(nivel){const tope=revanchaTope(nivel),n=Number(leerRevanchas()[nivel]);return Number.isFinite(n)?Math.max(0,Math.min(tope,Math.floor(n))):tope} // sin dato: todas (también al publicar esta versión)
 function guardarRevanchas(nivel,n){const x=leerRevanchas();x[nivel]=Math.max(0,n|0);try{localStorage.setItem(REVANCHA_KEY,JSON.stringify(x))}catch(e){}}
-function revanchaRecarga(nivel){if(!revanchaNivel(nivel))return;const r=leerRachas()[nivel];if(r.r===0)guardarRevanchas(nivel,revanchaTope(r.p))}
+function revanchaRecarga(nivel){if(!revanchaNivel(nivel))return;const r=leerRachas()[nivel];if(r.r===0)guardarRevanchas(nivel,revanchaTope(nivel))}
 /* V1.03.170 — ESTRELLA EN JUEGO. Al perder con oferta de revancha, la estrella no se quita todavía: queda «en juego» (localStorage donBarajonEstrellaEnJuegoV1)
    y en la mesa brilla suave cada 9 s. Revancha ganada: +1 como siempre; perdida o dejada: se quita esa estrella. Si no acepta (CONTINUAR, CERRAR, otra partida,
    recargar la página sin revancha a medias), la estrella se quita en ese momento. Las cuentas finales son las mismas que en V1.03.161. */
@@ -3734,7 +3743,9 @@ function revanchaFin(nivel,gana){ // resultado de una revancha: ganada = +1 (la 
 }
 function textoOfertaRevancha(o){ // se muestra debajo de «Tu estrella queda en juego…»
  const x=leerRachas()[o.nivel],M=metaEstrellas(x.p),g=x.r+1,pr=nombrePremio(o.nivel,x.p);
- return `🔁 Don Barajón te ofrece la revancha${o.quedan>1?` (tienes ${o.quedan})`:''}. Si la ganas, conservas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, quedas con ${x.r-1} de ${M}. Si no la juegas ahora, también pierdes esa estrella, pero la revancha queda guardada para otra derrota.`;
+ const tope=revanchaTope(o.nivel),falta=revanchaFaltaAs(o.nivel),abajo=NIVEL_NOMBRE[o.nivel-1]; // V2.74: dice qué as del nivel de abajo le daría otra
+ const cuantas=falta?(o.quedan>=tope?` (tienes ${o.quedan} porque aún no ganas el ${falta} en ${abajo})`:` (te quedan ${o.quedan} de ${tope}; el ${falta} de ${abajo} te daría una más)`):(o.quedan>1?` (tienes ${o.quedan})`:'');
+ return `🔁 Don Barajón te ofrece la revancha${cuantas}. Si la ganas, conservas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, quedas con ${x.r-1} de ${M}. Si no la juegas ahora, también pierdes esa estrella, pero la revancha queda guardada para otra derrota.`;
 }
 function textoRacha(info){
  const n=NIVEL_NOMBRE[info.nivel],as=info.premio||nombrePremio(info.nivel,0),M=info.meta||3;
@@ -5281,7 +5292,13 @@ const DAILY=[
  ["Con «38 que no juegan», quien llega a 38 solo gana con una caída. Se activa en Configuración, pestaña Reglas. Nervios de acero, por favor.",
   "La regla «38 que no juegan» se activa en Configuración, pestaña Reglas: a los 38 puntos, solo una caída gana el juego."],
  ["Con «4 de falta», si quien reparte no levanta ninguna carta en la primera mano, el rival cobra 4 puntos. Se activa en Configuración, pestaña Reglas.",
-  "La regla «4 de falta» se activa en Configuración, pestaña Reglas: si quien reparte no levanta ninguna carta en la primera mano, el rival cobra 4 puntos."]
+  "La regla «4 de falta» se activa en Configuración, pestaña Reglas: si quien reparte no levanta ninguna carta en la primera mano, el rival cobra 4 puntos."],
+ // V2.74: revanchas heredadas (textos aprobados por el dueño; iguales con personalidad y en modo neutral)
+ ...["Cada as que ganas te da una revancha en el nivel siguiente. No te quedes solo con el bronce.",
+  "El bronce te abre la puerta del nivel siguiente; la plata y el oro te dan más revanchas para jugarlo.",
+  "¿Ganaste los tres ases? En el nivel siguiente buscarás el oro con 3 revanchas.",
+  "Si te falta la plata, vuelve a buscarla: la revancha extra se suma enseguida en el nivel siguiente.",
+  "Una revancha no se pierde por usarla: al buscar el siguiente as, vuelves a tener todas las que te tocan."].map(t=>[t,t])
 ];
 const DAILY_KEY='donBarajonDailyV1';
 const dayStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
