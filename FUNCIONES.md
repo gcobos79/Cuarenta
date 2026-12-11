@@ -104,7 +104,8 @@ Apertura y premios, igual que en Leyenda: el premio de bronce de Leyenda (carta 
 Tapetes: Iluminado = metal grafito, filo verde azulado y grabado geométrico hexagonal tenue; Mítico = metal cobre, filo terracota y crema y grabado de rayos. Los dos con líneas de circuito en dos esquinas y un filo que «respira» (sin animación si el aparato pide menos movimiento). Todo con estilos, sin imágenes ni logos.
 En el juego no se menciona a ChatGPT ni a Claude.
 Simulador: `node torneo.js 5 4 400 '{"tiempoMs":300}' '{"muestrasFijas":24}'` (5 = Iluminado, 6 = Mítico).
-MEDICIONES
+Mediciones (simulador, 11-12-2026; Leyenda con `muestrasFijas:24`): con 0,3 s por jugada, Iluminado contra Leyenda 61,5 % (56,7–66,3 %, 400 partidas); Mítico contra Leyenda 50,2 % (45,4–55,1 %, 400); Mítico contra Iluminado 40,0 % (35,2–44,8 %, 400).
+Con 1,2 s por jugada, como en el juego: Mítico contra Leyenda 58,5 % (51,7–65,3 %, 200) y Mítico contra Iluminado 45,0 % (38,1–51,9 %, 200). Los dos son más fuertes que Leyenda; Mítico queda algo por debajo de Iluminado entre bots, aunque con 1,2 s la diferencia cabe en el margen de error. Lo que Mítico aprende del rival se nota más contra personas que contra bots (no medido). El orden 5 = Oppressor-3 y 6 = Destroyer lo eligió el dueño.
 Probado: Playwright con iPhone 14 emulado, red bloqueada: partidas empezadas en Iluminado y en Mítico (6 decisiones de Don con el motor en cada uno, sin errores) y captura de las dos mesas. No se jugaron partidas completas ni se probó en un celular real.
 
 ## Nivel al entrar (Solo V1.03.147/148)
