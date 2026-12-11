@@ -548,6 +548,10 @@ body:not(.es-revision) .solo-rev{display:none!important} /* V1.03.146: el histó
 #settings #levelValue{display:none}
 #settings .settings-option .level-marks{font-size:var(--fs-option);font-weight:600;color:#a99a7e}
 #settings .level-marks span.active{color:#f0d9a9;font-weight:800}
+/* V2.75 — 6 niveles: los nombres en 6 columnas, cada uno bajo su posición de la barra (antes cabían 4 en una fila) */
+#settings .settings-option .level-marks,.settings-option .level-marks{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;text-align:center;font-size:11px!important;line-height:1.15;letter-spacing:0!important}
+.settings-option .level-marks span{min-width:0;white-space:pre;align-self:end}
+.settings-option .level-marks span:first-child{text-align:left}.settings-option .level-marks span:last-child{text-align:right}
 #settings #settingsLockNotice{margin:10px 2px 0!important;font-size:var(--fs-msg);color:#bfae8a}
 #settings #settingsLockNotice[hidden]{display:none!important}
 #settings .settings-version{padding:6px 14px;border-radius:8px;background:#1b251e;font-size:var(--fs-msg);color:#bfae8a}
@@ -3740,7 +3744,7 @@ function msgNivelBloqueado(v){const mx=maxOpenLevel(),sig=mx+1;
  if(v===sig)return `Gana ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]} para desbloquear el nivel ${NIVEL_NOMBRE[v]} y poder jugar en él.`;
  return `Desbloquea primero el nivel ${NIVEL_NOMBRE[sig]} (gana ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]}) para poder jugar en el nivel ${NIVEL_NOMBRE[v]}.`}
 function lockedLevelMsg(v){return `🔒 El nivel ${NIVEL_NOMBRE[v]} se abre con ${Number(v)-1>=4?'la carta Don Barajón':'el As'} de Bronce de ${NIVEL_NOMBRE[v-1]}.`}
-function renderLevelLocks(){const mx=maxOpenLevel();document.querySelectorAll('.level-marks span').forEach((el,i)=>{const lv=i+1;el.textContent=(lv>mx?'🔒 ':'')+NIVEL_NOMBRE[lv]});const n=document.getElementById('levelLockNote');if(n)n.textContent=mx>=6?'':`Consigue ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]} para abrir el nivel ${NIVEL_NOMBRE[mx+1]}.`}
+function renderLevelLocks(){const mx=maxOpenLevel();document.querySelectorAll('.level-marks span').forEach((el,i)=>{const lv=i+1;el.textContent=(lv>mx?'🔒\n':'')+NIVEL_NOMBRE[lv]});const n=document.getElementById('levelLockNote');if(n)n.textContent=mx>=6?'':`Consigue ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]} para abrir el nivel ${NIVEL_NOMBRE[mx+1]}.`}
 function guardarRachas(x){try{localStorage.setItem(RACHAS_KEY,JSON.stringify(x))}catch(e){}}
 // Registra el resultado de una partida del jugador contra Don en el nivel dado. gana=true: suma; gana=false (derrota o partida terminada): la racha vuelve a cero.
 function registrarRacha(gana,nivel){
