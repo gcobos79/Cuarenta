@@ -93,18 +93,32 @@ son parte de su esencia, para que los jugadores le puedan ganar. No las «corrij
 
 # Pantalla
 
+## Niveles 5 «Iluminado» y 6 «Mítico» (V2.75)
+
+Dos niveles nuevos después de Leyenda. **Iluminado** usa el motor Oppressor-3 (hecho con ChatGPT; `motor/iluminado.js` = su `bot.js`, `motor/iluminado-motor.js` = su `engine.js`, con la red neuronal adentro).
+**Mítico** usa el motor Destroyer v5 (hecho con Claude; `motor/mitico.js` = su `nivel5.js`, con `mitico-red.json`, `mitico-pol.json` y `mitico-rasgos.js`; además aprende cómo juega la persona con las cartas que ya jugó, que son públicas).
+Los archivos se copiaron tal cual; solo se cambió el nombre con que se publican en el navegador (`DonIluminadoMotor`, `DonIluminado`, `DonMitico`), porque el de Oppressor chocaba con `DonNivel4` de Leyenda.
+En el juego piensan hasta 1,2 s por jugada en un trabajador aparte (`motor/trabajador.js`; `donMotorTurn()` en `index.html`), sin trabar la pantalla. Solo reciben la vista pública (`donVistaPublica()`): de la mano del jugador, cuántas cartas tiene; sin el mazo, sin si tiene ronda ni su valor.
+Si el trabajador falla o tarda más de 6 s, juega el motor de Leyenda. La ronda de Don se decide igual que en los demás niveles (`donShouldClaimRonda()`).
+Apertura y premios, igual que en Leyenda: el premio de bronce de Leyenda (carta de Don Barajón) abre Iluminado y el de Iluminado abre Mítico; en los dos se ganan cartas de Don Barajón (bronce 3★, plata 4★, oro 5★). El Palco tiene 6 repisas (18 premios).
+Tapetes: Iluminado = metal grafito, filo verde azulado y grabado geométrico hexagonal tenue; Mítico = metal cobre, filo terracota y crema y grabado de rayos. Los dos con líneas de circuito en dos esquinas y un filo que «respira» (sin animación si el aparato pide menos movimiento). Todo con estilos, sin imágenes ni logos.
+En el juego no se menciona a ChatGPT ni a Claude.
+Simulador: `node torneo.js 5 4 400 '{"tiempoMs":300}' '{"muestrasFijas":24}'` (5 = Iluminado, 6 = Mítico).
+MEDICIONES
+Probado: Playwright con iPhone 14 emulado, red bloqueada: partidas empezadas en Iluminado y en Mítico (6 decisiones de Don con el motor en cada uno, sin errores) y captura de las dos mesas. No se jugaron partidas completas ni se probó en un celular real.
+
 ## Nivel al entrar (Solo V1.03.147/148)
 
 al abrir la página el selector va al nivel de avance (`maxOpenLevel()`: el primero donde aún no se ganó el As de Bronce; Leyenda si ya se ganaron los de Normal, Avanzado y Experto), sin importar el nivel guardado. Vale para todos (V1.03.148), también con « » o con la clave de dueño (la clave se comprueba después de cargar, así que el salto usa los Ases reales). No se mueve si hay una partida guardada para continuar (`donBarajonPartidaV1`). Después el jugador puede bajar a los niveles abiertos y subir solo a mirar; solo con la clave exacta se puede jugar cualquier nivel.
 
 ## Tapete por nivel (Solo V1.03.149)
 
-Normal = verde (el de siempre) · Avanzado = nogal con filo dorado · Experto = salmón con filo dorado (desde V1.03.171; antes vino tinto) · Leyenda = su imagen en el celular (en PC y tabletas sigue verde). Las reglas están dos veces: en el bloque del celular (`html[data-nivel="2"|"3"] body .felt` / `.board`, con `!important`) y al final de la hoja de estilos para PC y tabletas (`html[data-nivel="2"|"3"] .felt` / `.board`). Los reversos de las cartas cambian por estación (`#xmasBacks`); el tapete se probó con los reversos normales y con los navideños.
+Normal = verde (el de siempre) · Avanzado = nogal con filo dorado · Experto = salmón con filo dorado (desde V1.03.171; antes vino tinto) · Leyenda = su imagen en el celular (en PC y tabletas sigue verde) · Iluminado y Mítico = mesas metálicas (V2.75, ver «Niveles 5 y 6»). Las reglas están dos veces: en el bloque del celular (`html[data-nivel="2"|"3"] body .felt` / `.board`, con `!important`) y al final de la hoja de estilos para PC y tabletas (`html[data-nivel="2"|"3"] .felt` / `.board`). Los reversos de las cartas cambian por estación (`#xmasBacks`); el tapete se probó con los reversos normales y con los navideños.
 
 ## El Palco de Honor
 
-(pestaña GALARDÓN) es una vitrina de 12 premios: una repisa por nivel (Normal, Avanzado, Experto,
-Leyenda) con 3 cartas: bronce (3★), plata (4★) y oro (5★).
+(pestaña GALARDÓN) es una vitrina de 18 premios (12 hasta V2.74): una repisa por nivel (Normal, Avanzado, Experto,
+Leyenda, Iluminado y Mítico) con 3 cartas: bronce (3★), plata (4★) y oro (5★). Desde Leyenda son cartas de Don Barajón.
 Las imágenes de Don Barajón están en `cartas/don-barajon-{bronce,plata,oro}.webp`.
 
 ## Caras de las cartas sin conexión

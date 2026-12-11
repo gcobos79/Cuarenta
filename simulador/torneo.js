@@ -1,5 +1,5 @@
 // Torneo entre dos niveles de Don Barajón.
-// Uso: node torneo.js <nivelA> <nivelB> <partidas> [config JSON del Nivel 4 para A] [config JSON para B]
+// Uso: node torneo.js <nivelA> <nivelB> <partidas> [config JSON para A] [config JSON para B]  (niveles 1 a 6; 5 y 6 usan {"tiempoMs":…})
 // Ejemplo: node torneo.js 4 3 1000 '{"muestrasFijas":32}'
 // Cada par de partidas usa a los dos bots en ambos asientos y alterna quién empieza.
 'use strict';
@@ -11,6 +11,11 @@ function crearBot(nivel, cfg) {
   const reclamaRonda = v => L.shouldClaimRonda(v);
   if (Number(nivel) === 4) {
     const e = require('../motor/nivel4.js').crear(require('../motor/reglas.js'), cfg || {});
+    return { elegir: v => e.elegir(v), reclamaRonda };
+  }
+  if (Number(nivel) === 5 || Number(nivel) === 6) { // V2.75: 5 = Iluminado (motor/iluminado.js), 6 = Mítico (motor/mitico.js); cfg.tiempoMs = tiempo por jugada
+    const m = require(Number(nivel) === 5 ? '../motor/iluminado.js' : '../motor/mitico.js');
+    const e = m.crear(require('../motor/reglas.js'), Object.assign({ tiempoMs: 1200 }, cfg || {}));
     return { elegir: v => e.elegir(v), reclamaRonda };
   }
   return { elegir: v => L.choose(v, Number(nivel)), reclamaRonda };

@@ -29,15 +29,15 @@
   En el servidor real solo se hacen consultas de lectura, salvo una migración aprobada; los datos de un jugador se informan solo al dueño.
 
 ## Reglas del juego
-- **Niveles:** Normal, Avanzado, Experto y Leyenda. Al empezar solo está abierto Normal. En cada nivel se ganan 3 cartas:
-  bronce con 3★, plata con 4★ y oro con 5★ (en Leyenda son cartas de Don Barajón). El As de Bronce de un nivel abre el
+- **Niveles:** Normal, Avanzado, Experto, Leyenda, Iluminado y Mítico (los dos últimos desde V2.75). Al empezar solo está abierto Normal. En cada nivel se ganan 3 cartas:
+  bronce con 3★, plata con 4★ y oro con 5★ (desde Leyenda son cartas de Don Barajón). El As de Bronce de un nivel abre el
   siguiente. Todos los niveles, Leyenda incluida, dan y quitan estrellas. Con la clave de dueño todo está abierto.
   Terminar o dejar una partida cuenta como derrota solo si el jugador ya jugó al menos una carta (`jugadasJugador()`). El administrador (clave) siempre puede salir sin penalizar (V2.70).
 - **Barajado justo «una sí, una no»** (`barajaJusta`, en `index.html` y `amigos/reglas.js`): antes de repartir se revisan las 4 repartidas; con su bandera
   en 0, una ronda, unas coincidencias o cuatro iguales hacen barajar de nuevo. El dueño decidió mantenerlo. Detalle y mediciones en `FUNCIONES.md`.
 - **Nivel 3 (Experto) tiene fallas a propósito,** para que los jugadores le puedan ganar. No las «corrijas» ni propongas corregirlas; al evaluar una partida
   se pueden señalar, pero sin ofrecer arreglarlas. Solo se cambian si el dueño lo pide expresamente, y antes se mide con el simulador. Ejemplos en `FUNCIONES.md`.
-- **Motor del Nivel 4:** `motor/nivel4.js` (explicado en `motor/LEEME.md`; historia y decisiones en `motor/CONTEXTO.md`).
+- **Motor del Nivel 4:** `motor/nivel4.js` (explicado en `motor/LEEME.md`; historia y decisiones en `motor/CONTEXTO.md`). **Niveles 5 y 6:** `motor/iluminado.js` y `motor/mitico.js`, en un trabajador (`motor/trabajador.js`).
 - **Antes de cambiar la dificultad** de un nivel, mídela con el simulador: `cd simulador && node torneo.js 4 3 1000 '{"muestrasFijas":24}'`.
   `motor/reglas.js` es una copia de las reglas de `index.html`: si cambian las reglas, actualiza las dos.
 
@@ -49,7 +49,7 @@
 
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170; revanchas heredadas del nivel de abajo V2.74, todos los niveles menos Normal, `revanchaTope(nivel)`) · Baraja las cartas y ¿Con qué cartas juegas? (QUITADAS en V2.70) ·
-  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Abandono en el histórico (V1.03.174, `archivarAbandono()`; el administrador sale sin penalizar desde V2.70) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Amigos: sin HISTORIAL DE PARTIDAS y siempre en ANFITRIÓN (V2.70) · Frases de Don sin repetir en la tanda (V1.03.169) · Frases de Don que coinciden con la jugada (V2.72, `DON_COND`, `donCtx`; frases nuevas se graban con `voz/generar_frases.py`) · La carta que levanta cae sobre la que se lleva (V1.03.177 / Amigos V2.63, `captureSpot()`) · Nivel 3 (Experto).
+  Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Niveles 5 «Iluminado» y 6 «Mítico» (V2.75, `donMotorTurn()`) · Abandono en el histórico (V1.03.174, `archivarAbandono()`; el administrador sale sin penalizar desde V2.70) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Amigos: sin HISTORIAL DE PARTIDAS y siempre en ANFITRIÓN (V2.70) · Frases de Don sin repetir en la tanda (V1.03.169) · Frases de Don que coinciden con la jugada (V2.72, `DON_COND`, `donCtx`; frases nuevas se graban con `voz/generar_frases.py`) · La carta que levanta cae sobre la que se lleva (V1.03.177 / Amigos V2.63, `captureSpot()`) · Nivel 3 (Experto).
 - **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`) · Bienvenida de Don en video (V1.03.176, `verBienvenida()`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`) · Consejo del administrador: la carta que más conviene (V2.64; botón 💡 V2.66, `consejoDueno()`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·

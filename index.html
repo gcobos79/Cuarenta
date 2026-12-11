@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.74</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.75</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -794,13 +794,13 @@ html.rot-land #rotateOverlay{display:flex} /* V1.03.20: lo activa updateRotate()
 .v-placa{display:flex;justify-content:center;align-items:baseline;gap:7px;margin:0 auto 7px;width:max-content;max-width:100%;padding:4px 14px 3px;border-radius:5px;background:linear-gradient(180deg,#d9b05a,#8a6226);color:#2a1706;box-shadow:0 2px 0 #0007,inset 0 1px 0 #fff6}
 .v-placa b{font:800 13px/1 "Barlow Condensed","DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .v-placa span{font:700 10px/1 "DM Sans",sans-serif;opacity:.85}
-.v-repisa.nivel4 .v-placa{background:linear-gradient(180deg,#2a2016,#0d0a07);color:#f3d58a;box-shadow:0 2px 0 #0007,inset 0 0 0 1px #e8c978}
+.v-repisa.nivel4 .v-placa,.v-repisa.nivel5 .v-placa,.v-repisa.nivel6 .v-placa{background:linear-gradient(180deg,#2a2016,#0d0a07);color:#f3d58a;box-shadow:0 2px 0 #0007,inset 0 0 0 1px #e8c978}
 .v-tabla{height:9px;margin:4px -4px 0;border-radius:2px;background:linear-gradient(180deg,#c9a45c,#6b4a1c 45%,#2a1706);box-shadow:0 5px 9px #000a}
 .v-carta{text-align:center;min-width:0}
 .v-arte{position:relative;width:100%;aspect-ratio:2/3;border-radius:7%/4.7%;overflow:hidden;box-shadow:0 5px 10px #000b}
 .v-arte .gal-svg,.v-arte .db-img{width:100%;height:100%;display:block;object-fit:cover}
 .db-img{user-select:none;-webkit-user-select:none;pointer-events:none}
-.v-repisa.nivel4 .v-arte{box-shadow:0 5px 10px #000b,0 0 0 1px #00000080}
+.v-repisa.nivel4 .v-arte,.v-repisa.nivel5 .v-arte,.v-repisa.nivel6 .v-arte{box-shadow:0 5px 10px #000b,0 0 0 1px #00000080}
 .v-carta.bloq .v-arte>:first-child{filter:grayscale(1) brightness(.42) contrast(.9)}
 .v-carta.bloq .v-arte{box-shadow:0 3px 7px #0009}
 .v-candado{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(20px,6vw,28px);filter:drop-shadow(0 2px 3px #000)}
@@ -1229,6 +1229,17 @@ html[data-nivel="2"] .felt{background:radial-gradient(ellipse,#7a5535,#573a25 58
 html[data-nivel="2"] .board{background:linear-gradient(145deg,#221710,#100b07)}
 html[data-nivel="3"] .felt{background:radial-gradient(ellipse,#d9826e,#b45d4c 58%,#7a3529);border-color:#a98550;box-shadow:inset 0 0 40px #3a1209cc,0 9px 22px #0009}
 html[data-nivel="3"] .board{background:linear-gradient(145deg,#2a1410,#120807)}
+/* V2.75 — TAPETES DE LOS NIVELES 5 «ILUMINADO» (metal grafito, acento verde azulado, grabado geométrico) y 6 «MÍTICO» (metal cobre, acento terracota y crema, grabado de rayos).
+   Mesas metálicas futuristas: metal cepillado, líneas de circuito en dos esquinas y un filo que «respira» lento. Todo con estilos, sin imágenes; sin logos. Celular, PC y tabletas. */
+html[data-nivel="5"]{--rv-base:#1c2426;--rv-line:#5fcfb8;--rv-border:#7fe0cc;--rv-star:#bff3e8}
+html[data-nivel="6"]{--rv-base:#5a2f1c;--rv-line:#f0c9a0;--rv-border:#e08a5f;--rv-star:#fbe6cc}
+html[data-nivel="5"] body .felt{border-color:#3f9c8b!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%237fe0cc' stroke-width='1.2' stroke-opacity='.28'%3E%3Cpath d='M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8'/%3E%3Ccircle cx='98' cy='26' r='2.5'/%3E%3Ccircle cx='56' cy='18' r='2'/%3E%3Ccircle cx='4' cy='60' r='2'/%3E%3C/svg%3E") left 6px top 6px/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%237fe0cc' stroke-width='1.2' stroke-opacity='.28'%3E%3Cg transform='rotate%28180 60 60%29'%3E%3Cpath d='M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8'/%3E%3Ccircle cx='98' cy='26' r='2.5'/%3E%3Ccircle cx='56' cy='18' r='2'/%3E%3Ccircle cx='4' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E") right 6px bottom 6px/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%237fe0cc' stroke-width='1.4' stroke-opacity='.16'%3E%3Cpolygon points='176.2%2C144.0 100.0%2C188.0 23.8%2C144.0 23.8%2C56.0 100.0%2C12.0 176.2%2C56.0'/%3E%3Cpolygon points='164.0%2C100.0 132.0%2C155.4 68.0%2C155.4 36.0%2C100.0 68.0%2C44.6 132.0%2C44.6'/%3E%3Cpolygon points='134.6%2C120.0 100.0%2C140.0 65.4%2C120.0 65.4%2C80.0 100.0%2C60.0 134.6%2C80.0'/%3E%3Cline x1='134.6' y1='120.0' x2='100.0' y2='188.0'/%3E%3Cline x1='100.0' y1='140.0' x2='23.8' y2='144.0'/%3E%3Cline x1='65.4' y1='120.0' x2='23.8' y2='56.0'/%3E%3Cline x1='65.4' y1='80.0' x2='100.0' y2='12.0'/%3E%3Cline x1='100.0' y1='60.0' x2='176.2' y2='56.0'/%3E%3Cline x1='134.6' y1='80.0' x2='176.2' y2='144.0'/%3E%3C/svg%3E") center/min(62%,300px) no-repeat,repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 3px),radial-gradient(ellipse,#343c3e,#22292b 58%,#121718)!important;box-shadow:inset 0 0 40px #000b,inset 0 0 0 2px #5fcfb855,inset 0 0 0 8px #5fcfb81f,0 9px 22px #0009,0 0 14px #3fb8a033!important;animation:mesaRespira5 5s ease-in-out infinite!important}
+html[data-nivel="5"] body .board{background:linear-gradient(145deg,#161c1d,#080b0c)!important}
+html[data-nivel="6"] body .felt{border-color:#c8714a!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23f0a27c' stroke-width='1.2' stroke-opacity='.28'%3E%3Cpath d='M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8'/%3E%3Ccircle cx='98' cy='26' r='2.5'/%3E%3Ccircle cx='56' cy='18' r='2'/%3E%3Ccircle cx='4' cy='60' r='2'/%3E%3C/svg%3E") left 6px top 6px/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23f0a27c' stroke-width='1.2' stroke-opacity='.28'%3E%3Cg transform='rotate%28180 60 60%29'%3E%3Cpath d='M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8'/%3E%3Ccircle cx='98' cy='26' r='2.5'/%3E%3Ccircle cx='56' cy='18' r='2'/%3E%3Ccircle cx='4' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E") right 6px bottom 6px/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23ffd9b8' stroke-width='1.3' stroke-opacity='.15' stroke-linecap='round'%3E%3Ccircle cx='100' cy='100' r='10'/%3E%3Cline x1='118.0' y1='100.0' x2='192.0' y2='100.0'/%3E%3Cline x1='117.4' y1='104.7' x2='161.8' y2='116.6'/%3E%3Cline x1='115.6' y1='109.0' x2='179.7' y2='146.0'/%3E%3Cline x1='112.7' y1='112.7' x2='145.3' y2='145.3'/%3E%3Cline x1='109.0' y1='115.6' x2='146.0' y2='179.7'/%3E%3Cline x1='104.7' y1='117.4' x2='116.6' y2='161.8'/%3E%3Cline x1='100.0' y1='118.0' x2='100.0' y2='192.0'/%3E%3Cline x1='95.3' y1='117.4' x2='83.4' y2='161.8'/%3E%3Cline x1='91.0' y1='115.6' x2='54.0' y2='179.7'/%3E%3Cline x1='87.3' y1='112.7' x2='54.7' y2='145.3'/%3E%3Cline x1='84.4' y1='109.0' x2='20.3' y2='146.0'/%3E%3Cline x1='82.6' y1='104.7' x2='38.2' y2='116.6'/%3E%3Cline x1='82.0' y1='100.0' x2='8.0' y2='100.0'/%3E%3Cline x1='82.6' y1='95.3' x2='38.2' y2='83.4'/%3E%3Cline x1='84.4' y1='91.0' x2='20.3' y2='54.0'/%3E%3Cline x1='87.3' y1='87.3' x2='54.7' y2='54.7'/%3E%3Cline x1='91.0' y1='84.4' x2='54.0' y2='20.3'/%3E%3Cline x1='95.3' y1='82.6' x2='83.4' y2='38.2'/%3E%3Cline x1='100.0' y1='82.0' x2='100.0' y2='8.0'/%3E%3Cline x1='104.7' y1='82.6' x2='116.6' y2='38.2'/%3E%3Cline x1='109.0' y1='84.4' x2='146.0' y2='20.3'/%3E%3Cline x1='112.7' y1='87.3' x2='145.3' y2='54.7'/%3E%3Cline x1='115.6' y1='91.0' x2='179.7' y2='54.0'/%3E%3Cline x1='117.4' y1='95.3' x2='161.8' y2='83.4'/%3E%3C/svg%3E") center/min(66%,320px) no-repeat,repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 3px),radial-gradient(ellipse,#8a5638,#633b25 58%,#2f1b10)!important;box-shadow:inset 0 0 40px #160803cc,inset 0 0 0 2px #f3e3c855,inset 0 0 0 8px #f0a27c26,0 9px 22px #0009,0 0 14px #e0805533!important;animation:mesaRespira6 5s ease-in-out infinite!important}
+html[data-nivel="6"] body .board{background:linear-gradient(145deg,#24140c,#0e0704)!important}
+@keyframes mesaRespira5{0%,100%{border-color:#3f9c8b}50%{border-color:#6fd8c3}}
+@keyframes mesaRespira6{0%,100%{border-color:#c8714a}50%{border-color:#f0a27c}}
+@media (prefers-reduced-motion:reduce){html[data-nivel="5"] body .felt,html[data-nivel="6"] body .felt{animation:none!important}}
 /* ===== V1.03.155 — HISTÓRICOS reestructurado: pestañas, periodo y filtros comunes, tarjetas desplegables ===== */
 #panelHist{--hx-card:#18231b;--hx-card2:#1f2e23;--hx-line:#bca16d33;--hx-line2:#bca16d77;--hx-gold:#f0d9a9;--hx-txt:#f3e8d2;--hx-mut:#b8aa8e;--hx-win:#58c98b;--hx-don:#e8806d;--hx-neu:#a9b9d6;--hx-ami:#7fb2ee}
 #panelHist [hidden]{display:none!important}
@@ -1525,8 +1536,8 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
    </div>
    <div class="settings-option">
     <div class="setup-level-head"><span class="setup-label">NIVEL DE DON BARAJÓN</span><strong id="levelValue">1 · NORMAL</strong></div>
-    <input id="aiLevel" type="range" min="1" max="4" step="1" value="1" aria-label="Nivel de Don Barajón">
-    <div class="level-marks"><span>Normal</span><span>Avanzado</span><span>Experto</span><span>Leyenda</span></div>
+    <input id="aiLevel" type="range" min="1" max="6" step="1" value="1" aria-label="Nivel de Don Barajón">
+    <div class="level-marks"><span>Normal</span><span>Avanzado</span><span>Experto</span><span>Leyenda</span><span>Iluminado</span><span>Mítico</span></div>
     <p class="option-help" id="levelLockNote"></p>
    </div>
   </section>
@@ -1631,7 +1642,7 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
      </div>
      <div class="hx-filtros" id="hxFiltros" hidden>
       <label class="hx-f"><span>MODO</span><select class="hx-sel" id="hxSelModo"><option value="">Todos</option><option value="solo">Solo</option><option value="amigos">Amigos</option></select></label>
-      <label class="hx-f"><span>NIVEL (SOLO)</span><select class="hx-sel" id="hxSelNivel"><option value="">Todos</option><option>Normal</option><option>Avanzado</option><option>Experto</option><option>Leyenda</option></select></label>
+      <label class="hx-f"><span>NIVEL (SOLO)</span><select class="hx-sel" id="hxSelNivel"><option value="">Todos</option><option>Normal</option><option>Avanzado</option><option>Experto</option><option>Leyenda</option><option>Iluminado</option><option>Mítico</option></select></label>
       <label class="hx-f"><span>JUGADOR</span><select class="hx-sel" id="hxSelJug"><option value="">Todos</option></select></label>
       <label class="hx-f"><span>RESULTADO (SOLO)</span><select class="hx-sel" id="hxSelRes"><option value="">Todos</option><option value="don">Ganó Don</option><option value="jug">Ganó el jugador</option></select></label>
       <label class="hx-chk" id="hxChkAdm" hidden><input type="checkbox" id="hdbSinAdmin"><span>Sin mis partidas (administrador)</span></label>
@@ -1721,7 +1732,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V2.74'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
+const GAME_VERSION='V2.75'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -1731,7 +1742,7 @@ function setTwoSwitch(el,right){if(!el)return;el.setAttribute('aria-checked',Str
 document.addEventListener('click',e=>{const side=e.target.closest&&e.target.closest('.switch-side[data-for]');if(!side)return;const btn=document.getElementById(side.dataset.for);if(!btn||btn.disabled)return;if((btn.getAttribute('aria-checked')==='true')!==(side.dataset.right==='1'))btn.click()});
 // V1.03: el juego tiene 3 niveles. Nivel 1 = antiguo 4, Nivel 2 = antiguo 5, Nivel 3 = antiguo 6.
 const DON_LEVEL_KEY='donBarajonDifficultyV103b',CAND_DON_LEVEL_KEY='donBarajonDifficultyV103',OLD_DON_LEVEL_KEY='donBarajonDifficultyV73';
-function readSavedDonLevel(){try{const raw=localStorage.getItem(DON_LEVEL_KEY);if(raw!==null){const n=Number(raw);return Number.isInteger(n)&&n>=1&&n<=4?n:1}
+function readSavedDonLevel(){try{const raw=localStorage.getItem(DON_LEVEL_KEY);if(raw!==null){const n=Number(raw);return Number.isInteger(n)&&n>=1&&n<=6?n:1}
  // Conversión conservando el motor: antiguo 4→1, 5→3, 6→2; la versión candidata anterior de V1.03 (2↔3).
  const cand=localStorage.getItem(CAND_DON_LEVEL_KEY);if(cand!==null)return {1:1,2:3,3:2}[Number(cand)]||1;
  return {4:1,5:3,6:2}[Number(localStorage.getItem(OLD_DON_LEVEL_KEY))]||1}catch(e){return 1}}
@@ -2417,7 +2428,7 @@ function detGuardar(){
 }
 function detTexto(){
  if(!window.DonDetector)return'';
- const g=detTodo()[perfilNombre()]||{},N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'},out=[];
+ const g=detTodo()[perfilNombre()]||{},N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda',5:'Iluminado',6:'Mítico'},out=[];
  Object.keys(g).sort().forEach(l=>{const inf=DonDetector.informe(g[l],4);out.push(N[l]+' · '+g[l].n+' jugadas observadas: '+(inf.length?'\n'+inf.map(x=>'  • '+x.texto+' (acertó '+x.aciertos+' de '+x.predicciones+')').join('\n'):'todavía no veo un patrón fiable.'))});
  return out.length?'\n\nPatrones que he detectado en ti (solo observo; todavía no los uso para jugar):\n'+out.join('\n'):'';
 }
@@ -2511,7 +2522,7 @@ function evCerrarJuego(ganador){
  }).catch(()=>{});
 }
 function evInforme(){
- const nom=perfilNombre(),g=evLeer()[nom]||{},N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'},niv=Object.keys(g).sort();
+ const nom=perfilNombre(),g=evLeer()[nom]||{},N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda',5:'Iluminado',6:'Mítico'},niv=Object.keys(g).sort();
  const t={secs:0,N:0,D:0,mej:0,pe:0,ig:0,w:0,w2:0,wa:0,wa2:0,ls:0,ln:0,near:0,grave:0};
  niv.forEach(l=>Object.keys(t).forEach(k=>t[k]+=g[l][k]||0));
  const pc=(a,b)=>b?Math.round(100*a/b)+' %':'—',f=(x,n=2)=>(x>=0?'+':'')+x.toFixed(n);
@@ -2539,7 +2550,7 @@ function evPintar(){const el=$('#evalPerfil');if(el)el.textContent=evInforme()}
 function perfilTexto(){
  const u=perfilLeer()[perfilNombre()];if(!u||!Object.keys(u).length)return'Todavía no hay datos de este nombre. Juega unas partidas.';
  const pc=(a,b)=>b?Math.round(100*a/b)+'% ('+b+')':'sin datos';
- const N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'};
+ const N={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda',5:'Iluminado',6:'Mítico'};
  return Object.keys(u).sort().map(l=>{const x=u[l];return N[l]+' · '+x.s+' secciones — protege: '+pc(x.prot,x.ocP)+' · levanta pudiendo soltar: '+pc(x.ata,x.o)+' · juega la carta más alta: '+pc(x.alta,x.ocV)+', la más baja: '+pc(x.baja,x.ocV)+' · de varias capturas, la mayor: '+pc(x.cod,x.ocC)+', la menor: '+pc(x.min,x.ocC)}).join('\n')+'\n(Entre paréntesis, las veces que tuviste de dónde elegir. Con menos de 30 todavía no es fiable.)'+detTexto();
 }
 $('#perfilVer').addEventListener('click',()=>{const t=$('#perfilTxt');t.style.whiteSpace='pre-line';t.textContent=perfilTexto()});
@@ -2644,7 +2655,7 @@ function showEventMessage(message,duration=5500){
 // V1.03.44: un solo botón: COMENZAR antes de la partida, TERMINAR PARTIDA mientras se juega
 // V1.03.47: estrellas del nivel (solo el marcador) a la izquierda del botón; 3 vacías si aún no hay
 function renderStarsMeter(){try{const el=document.getElementById('starsMeter');if(!el)return;// V1.03.112: Leyenda también muestra sus estrellas
- const lv=Math.max(1,Math.min(4,Number((S.started&&S.aiLevel)||document.getElementById('aiLevel').value||1)));const rr=leerRachas()[lv],M=metaEstrellas(rr.p),r=Math.max(0,Math.min(M,rr.r|0));let ej=false;try{ej=r>=1&&estrellaEnJuego()===lv}catch(e){}const k=lv+'-'+r+'-'+M+(ej?'-j':'');if(el.dataset.k===k)return;el.dataset.k=k;el.dataset.m=String(M);el.innerHTML=(ej?'★'.repeat(r-1)+'<span class="en-juego">★</span>':'★'.repeat(r))+'<span class="off">'+'★'.repeat(M-r)+'</span>';const tx=`${r} de ${M} estrellas en ${NIVEL_NOMBRE[lv]}${ej?` (la ${r}.ª está en juego)`:''}`; /* V1.03.170: la estrella en juego brilla */el.setAttribute('aria-label',tx);el.title=tx}catch(e){}}
+ const lv=Math.max(1,Math.min(6,Number((S.started&&S.aiLevel)||document.getElementById('aiLevel').value||1)));const rr=leerRachas()[lv],M=metaEstrellas(rr.p),r=Math.max(0,Math.min(M,rr.r|0));let ej=false;try{ej=r>=1&&estrellaEnJuego()===lv}catch(e){}const k=lv+'-'+r+'-'+M+(ej?'-j':'');if(el.dataset.k===k)return;el.dataset.k=k;el.dataset.m=String(M);el.innerHTML=(ej?'★'.repeat(r-1)+'<span class="en-juego">★</span>':'★'.repeat(r))+'<span class="off">'+'★'.repeat(M-r)+'</span>';const tx=`${r} de ${M} estrellas en ${NIVEL_NOMBRE[lv]}${ej?` (la ${r}.ª está en juego)`:''}`; /* V1.03.170: la estrella en juego brilla */el.setAttribute('aria-label',tx);el.title=tx}catch(e){}}
 // V1.03.50: botón AMIGOS (destino). Solo lo ve el supervisor por ahora y se bloquea durante una partida
 function syncModeBtn(){const b=document.getElementById('modeBtn');if(!b)return;b.hidden=false;b.disabled=!!S.started} // V1.03.51: el botón AMIGOS lo ve todo el mundo (antes solo el supervisor)
 function syncMainBtn(){renderStarsMeter();try{renderAsMesa()}catch(e){}try{colocarFlechas()}catch(e){}syncModeBtn();const b=document.getElementById('beginGame');if(!b)return;const v=document.getElementById('victory'),jugando=!!S.started&&(!v||v.classList.contains('hidden'));let cerrado=false;try{cerrado=!jugando&&nivelCerradoVista(Number(document.getElementById('aiLevel').value)||1)}catch(e){}const txt=jugando?'TERMINAR PARTIDA':(cerrado?'🔒 Bloqueado':'COMENZAR');if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('is-end',jugando);b.classList.toggle('bloqueado',cerrado);document.body.classList.toggle('nivel-cerrado',cerrado)} /* V1.03.99: nivel cerrado = solo se mira */
@@ -2818,7 +2829,7 @@ function prepareNewGame(){preferredAiLevel=Math.max(1,Math.min(preferredAiLevel,
  showPendingDeal(); // V1.02: el reparto ocurre al pulsar COMENZAR
 }
 function updateLevelLabel(){const v=Number($('#aiLevel').value);document.documentElement.setAttribute('data-nivel',String(v)); // V1.03.39: color del reverso según el nivel
- const names={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'};const cand=nivelCerradoVista(v)?'🔒 ':'';$('#levelValue').textContent=`${cand}${v} · ${names[v]}`;document.querySelectorAll('.level-marks span').forEach((el,i)=>el.classList.toggle('active',i===v-1));try{renderLevelLocks()}catch(e){}try{renderAsMesa()}catch(e){}try{rotuloEspera();colocarFlechas()}catch(e){}}
+ const names={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA',5:'ILUMINADO',6:'MÍTICO'};const cand=nivelCerradoVista(v)?'🔒 ':'';$('#levelValue').textContent=`${cand}${v} · ${names[v]}`;document.querySelectorAll('.level-marks span').forEach((el,i)=>el.classList.toggle('active',i===v-1));try{renderLevelLocks()}catch(e){}try{renderAsMesa()}catch(e){}try{rotuloEspera();colocarFlechas()}catch(e){}}
 function activateGame(){
  if(S.started)return;
  syncDonVoiceControls();
@@ -3274,6 +3285,35 @@ function donNivel4Turn(candidates){
   commit(1,pick.c,pick.o);
  }).catch(()=>{don4Busy=false;if(alive())fallback()});
 }
+// V2.75 — NIVELES 5 «ILUMINADO» (motor/iluminado.js) y 6 «MÍTICO» (motor/mitico.js). Piensan hasta 1,2 s en un trabajador aparte (motor/trabajador.js),
+// sin trabar la pantalla. Solo reciben la vista pública: de tu mano, cuántas cartas tienes; sin el mazo, sin si tienes ronda ni su valor.
+let donMotorWk=null,donMotorBusy=false,donMotorSeq=0;
+function donVistaPublica(){const c=x=>JSON.parse(JSON.stringify(x===undefined?null:x));return{
+ hands:[S.hands[0].map(()=>null),c(S.hands[1])],table:c(S.table),captured:c(S.captured),score:c(S.score),dealer:S.dealer,turn:S.turn,section:S.section,cycleNo:S.cycleNo,
+ lastPlayed:c(S.lastPlayed),rondaClaimed:c(S.rondaClaimed),rondaVal:[null,S.rondaVal?S.rondaVal[1]:null],rondaFall:c(S.rondaFall),s1Captured:c(S.s1Captured||[false,false]),
+ rounda:[false,!!(S.rounda&&S.rounda[1])],rule38:!!S.rule38,falta4:!!S.falta4,
+ played:[0,1].map(p=>c(donSecHist.filter(x=>x.p===p).map(x=>x.c))),historial:c(donSecHist)}}
+function donMotorTurn(candidates,nivel){
+ if(donMotorBusy)return;
+ if(candidates.length===1){commit(1,candidates[0].c,candidates[0].o);return;}
+ const session=gameSession,t0=Date.now();
+ const fallback=()=>{if(window.DonNivel4){donNivel4Turn(candidates);return}const p=chooseDonLevel5(candidates);commit(1,p.c,p.o)}; // si el trabajador falla, juega Leyenda
+ const alive=()=>session===gameSession&&S.started&&S.turn===1&&!S.busy;
+ try{if(!donMotorWk)donMotorWk=new Worker('motor/trabajador.js?v='+GAME_VERSION)}catch(e){donMotorWk=null}
+ if(!donMotorWk){fallback();return;}
+ donMotorBusy=true;const id=++donMotorSeq;let listo=false,tope=null;
+ const oir=e=>{if(e.data&&e.data.id===id)fin(e.data,e.data.error)};
+ const fin=(pick,err)=>{if(listo)return;listo=true;donMotorBusy=false;clearTimeout(tope);donMotorWk.removeEventListener('message',oir);if(!alive())return;
+  const c=!err&&pick&&pick.c&&S.hands[1].find(x=>x.id===pick.c.id);
+  const o=c?(pick.o||[]).map(t=>S.table.find(x=>x&&t&&x.id===t.id)):[];
+  const legal=c&&!o.some(x=>!x)&&(o.length?legalCaptures(c,S.table).some(op=>op.length===o.length&&op.every(x=>o.some(y=>y.id===x.id))):!legalCaptures(c,S.table).length||candidates.some(k=>k.c.id===c.id&&!k.o.length));
+  if(!legal){fallback();return;}
+  donStrategicNote=`\n\nDECISIÓN DE DON BARAJÓN — NIVEL ${nivel} · ${NIVEL_NOMBRE[nivel].toUpperCase()}\nTiempo de cálculo: ${((Date.now()-t0)/1000).toFixed(1)} s.\nSolo con información pública: de tu mano solo se usa cuántas cartas tienes.`;
+  commit(1,c,o)};
+ tope=setTimeout(()=>fin(null,'tiempo'),6000);
+ donMotorWk.addEventListener('message',oir);
+ try{donMotorWk.postMessage({id,nivel,tiempoMs:1200,rule38:!!S.rule38,falta4:!!S.falta4,V:donVistaPublica()})}catch(e){fin(null,'envío')}
+}
 /* V2.64 — CONSEJO DEL ADMINISTRADOR (solo Solo, solo con la clave y sin «Ver como jugador normal», solo en tu turno):
    el botón 💡 junto a Configuración (V2.67; antes, deslizar sobre la mano) hace titilar 2 s la carta que más conviene botar.
    Usa el motor de Leyenda (DonNivel4) puesto en tu lugar: tu mano, la mesa, lo jugado en la sección, cartas levantadas y puntos.
@@ -3483,6 +3523,7 @@ function aiTurn(){
  for(const c of S.hands[1]){const opts=legalCaptures(c,S.table);if(opts.length){for(const o of opts)candidates.push({c,o});}else candidates.push({c,o:[]});}
  if(!candidates.length)return;
  if(Number(S.aiLevel)===4){donNivel4Turn(candidates);return;} // V1.03.84: Nivel 4 · Leyenda
+ if(Number(S.aiLevel)>=5){donMotorTurn(candidates,Number(S.aiLevel));return;} // V2.75: Nivel 5 · Iluminado y Nivel 6 · Mítico
  const level={1:4,2:6,3:5}[S.aiLevel||1]||4; // V1.03: Nivel 1 = motor antiguo 4, Nivel 2 = antiguo 6, Nivel 3 = antiguo 5 (el más fuerte en las simulaciones)
  if(level===1){const captures=candidates.filter(x=>x.o.length);const pool=captures.length?captures:candidates;const pick=pool[Math.floor(Math.random()*pool.length)];commit(1,pick.c,pick.o);return;}
  if(level===5){const pick=chooseDonLevel5(candidates);commit(1,pick.c,pick.o);return;}
@@ -3676,33 +3717,34 @@ function analyzeCompletedGame(winner){
 }
 // ===== V1.03.40: PREMIOS. Racha de 3 victorias seguidas por nivel (Normal → As de Bronce · Avanzado → As de Plata · Experto → As de Oro) =====
 const RACHAS_KEY='donBarajonRachasV1';
-const NIVEL_NOMBRE={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'},PREMIO_NOMBRE={1:'Bronce',2:'Plata',3:'Oro'};
+const NIVEL_NOMBRE={1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda',5:'Iluminado',6:'Mítico'},PREMIO_NOMBRE={1:'Bronce',2:'Plata',3:'Oro'};
 // V1.03.113: en cada nivel la 1.ª carta (3★) es de bronce, la 2.ª (4★) de plata y la 3.ª (5★) de oro.
 // En Normal, Avanzado y Experto son ases; en Leyenda, cartas de Don Barajón. El As de Bronce de un nivel abre el siguiente.
 const DB_METAL=['bronce','plata','oro'];
-function nombrePremio(nivel,p){return (Number(nivel)===4?'Don Barajón de ':'As de ')+GAL_NOMBRE_DB[DB_METAL[Math.min(2,Math.max(0,p|0))]]}
+function nombrePremio(nivel,p){return (Number(nivel)>=4?'Don Barajón de ':'As de ')+GAL_NOMBRE_DB[DB_METAL[Math.min(2,Math.max(0,p|0))]]}
 const GAL_NOMBRE_DB={bronce:'Bronce',plata:'Plata',oro:'Oro'};
-function leerRachas(){const base={1:{r:0,p:0},2:{r:0,p:0},3:{r:0,p:0},4:{r:0,p:0}};try{const x=JSON.parse(localStorage.getItem(RACHAS_KEY)||'null');if(x&&typeof x==='object'){[1,2,3,4].forEach(n=>{if(x[n]&&Number.isFinite(x[n].r)&&Number.isFinite(x[n].p))base[n]={r:Math.max(0,Math.min(4,x[n].r|0)),p:Math.max(0,x[n].p|0)}})}}catch(e){}return base}
+function leerRachas(){const base={1:{r:0,p:0},2:{r:0,p:0},3:{r:0,p:0},4:{r:0,p:0},5:{r:0,p:0},6:{r:0,p:0}};try{const x=JSON.parse(localStorage.getItem(RACHAS_KEY)||'null');if(x&&typeof x==='object'){[1,2,3,4,5,6].forEach(n=>{if(x[n]&&Number.isFinite(x[n].r)&&Number.isFinite(x[n].p))base[n]={r:Math.max(0,Math.min(4,x[n].r|0)),p:Math.max(0,x[n].p|0)}})}}catch(e){}return base}
 // V1.03.70: estrellas que pide cada as. Cada metal va por separado: el 1.º as pide 3 estrellas, el 2.º pide 4 y del 3.º en adelante 5
 const metaEstrellas=p=>p>=2?5:(p===1?4:3),ESTR_PALABRA={3:'Tres',4:'Cuatro',5:'Cinco'};
 // V1.03.84 — NIVELES POR ASES: al empezar solo está abierto Normal. Cada as abre el nivel siguiente
 // (Bronce → Avanzado, Plata → Experto, Oro → Leyenda). Un as alto abre también los niveles de abajo, pero no regala los ases
 // que faltan: esos se ganan solo con sus estrellas. Con la clave de dueño, todos los niveles están abiertos.
 // V1.03.112: Leyenda da y quita estrellas como los demás; sus premios son las cartas de Don Barajón (bronce, plata y oro).
-function maxOpenLevel(){let own=false;try{own=ownerUnlocked}catch(e){}if(own)return 4;let x;try{x=leerRachas()}catch(e){return 1}const h=[3,2,1].find(l=>x[l]&&x[l].p>0)||0;return h+1}
+function maxOpenLevel(){let own=false;try{own=ownerUnlocked}catch(e){}if(own)return 6;let x;try{x=leerRachas()}catch(e){return 1}const h=[5,4,3,2,1].find(l=>x[l]&&x[l].p>0)||0;return h+1}
 // V1.03.99 (SOLO TELÉFONO): los niveles cerrados se pueden mirar (con candado) pero no jugar.
 function nivelCerradoVista(v){try{return Number(v)>maxOpenLevel()}catch(e){return false}} // V1.03.108: celular, PC y tabletas pueden mirar los niveles cerrados (no jugarlos)
 function volverNivelAbierto(){const mx=maxOpenLevel(),sl=$('#aiLevel');sl.value=String(mx);sl.oninput();try{renderStarsMeter()}catch(e){}avisoNivel('Volviste al nivel '+NIVEL_NOMBRE[mx]+'. Pulsa COMENZAR.')} // V1.03.110
 function avisoNivel(t){try{if(donVoiceEnabled){clearDonSpeechQueue();donSpeak(t,{exact:true});return} /* V1.03.100: Don lo lee (voz grabada) y el texto sale como subtítulo; cada aviso corta al anterior */if(typeof isPhoneUI==='function'&&isPhoneUI()&&typeof metaMessage==='function'){metaMessage(t,true);return}}catch(e){}toast(t,6500)} // sin voz: el aviso pasa al frente y reemplaza al anterior
+const bronceDe=n=>Number(n)>=4?'la carta Don Barajón de Bronce':'el As de Bronce'; // V2.75: desde Leyenda el premio de bronce es la carta de Don Barajón
 function msgNivelBloqueado(v){const mx=maxOpenLevel(),sig=mx+1;
- if(v===sig)return `Gana el As de Bronce en ${NIVEL_NOMBRE[mx]} para desbloquear el nivel ${NIVEL_NOMBRE[v]} y poder jugar en él.`;
- return `Desbloquea primero el nivel ${NIVEL_NOMBRE[sig]} (gana el As de Bronce en ${NIVEL_NOMBRE[mx]}) para poder jugar en el nivel ${NIVEL_NOMBRE[v]}.`}
-function lockedLevelMsg(v){return `🔒 El nivel ${NIVEL_NOMBRE[v]} se abre con el As de Bronce de ${NIVEL_NOMBRE[v-1]}.`}
-function renderLevelLocks(){const mx=maxOpenLevel();document.querySelectorAll('.level-marks span').forEach((el,i)=>{const lv=i+1;el.textContent=(lv>mx?'🔒 ':'')+NIVEL_NOMBRE[lv]});const n=document.getElementById('levelLockNote');if(n)n.textContent=mx>=4?'':`Consigue el As de Bronce en ${NIVEL_NOMBRE[mx]} para abrir el nivel ${NIVEL_NOMBRE[mx+1]}.`}
+ if(v===sig)return `Gana ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]} para desbloquear el nivel ${NIVEL_NOMBRE[v]} y poder jugar en él.`;
+ return `Desbloquea primero el nivel ${NIVEL_NOMBRE[sig]} (gana ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]}) para poder jugar en el nivel ${NIVEL_NOMBRE[v]}.`}
+function lockedLevelMsg(v){return `🔒 El nivel ${NIVEL_NOMBRE[v]} se abre con ${Number(v)-1>=4?'la carta Don Barajón':'el As'} de Bronce de ${NIVEL_NOMBRE[v-1]}.`}
+function renderLevelLocks(){const mx=maxOpenLevel();document.querySelectorAll('.level-marks span').forEach((el,i)=>{const lv=i+1;el.textContent=(lv>mx?'🔒 ':'')+NIVEL_NOMBRE[lv]});const n=document.getElementById('levelLockNote');if(n)n.textContent=mx>=6?'':`Consigue ${bronceDe(mx)} en ${NIVEL_NOMBRE[mx]} para abrir el nivel ${NIVEL_NOMBRE[mx+1]}.`}
 function guardarRachas(x){try{localStorage.setItem(RACHAS_KEY,JSON.stringify(x))}catch(e){}}
 // Registra el resultado de una partida del jugador contra Don en el nivel dado. gana=true: suma; gana=false (derrota o partida terminada): la racha vuelve a cero.
 function registrarRacha(gana,nivel){
- nivel=Math.max(1,Math.min(4,Number(nivel||1)));
+ nivel=Math.max(1,Math.min(6,Number(nivel||1)));
  const x=leerRachas(),antes=x[nivel].r,meta=metaEstrellas(x[nivel].p);let completada=false;
  if(gana){x[nivel].r++;if(x[nivel].r>=meta){x[nivel].r=0;x[nivel].p++;completada=true}}else x[nivel].r=Math.min(Math.max(0,x[nivel].r-1),meta-1); // V1.03.44: perder quita una estrella (si hay); el as ganado no se quita
  guardarRachas(x);try{revanchaRecarga(nivel)}catch(e){} // V1.03.161
@@ -3745,7 +3787,7 @@ function textoOfertaRevancha(o){ // se muestra debajo de «Tu estrella queda en 
  const x=leerRachas()[o.nivel],M=metaEstrellas(x.p),g=x.r+1,pr=nombrePremio(o.nivel,x.p);
  const tope=revanchaTope(o.nivel),falta=revanchaFaltaAs(o.nivel),abajo=NIVEL_NOMBRE[o.nivel-1]; // V2.74: dice qué as del nivel de abajo le daría otra
  const cuantas=falta?(o.quedan>=tope?` (tienes ${o.quedan} porque aún no ganas el ${falta} en ${abajo})`:` (te quedan ${o.quedan} de ${tope}; el ${falta} de ${abajo} te daría una más)`):(o.quedan>1?` (tienes ${o.quedan})`:'');
- return `🔁 Don Barajón te ofrece la revancha${cuantas}. Si la ganas, conservas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel===4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, quedas con ${x.r-1} de ${M}. Si no la juegas ahora, también pierdes esa estrella, pero la revancha queda guardada para otra derrota.`;
+ return `🔁 Don Barajón te ofrece la revancha${cuantas}. Si la ganas, conservas tu estrella y sumas otra: ${g>=M?`¡ganas ${o.nivel>=4?'la carta':'el'} ${pr}!`:`quedas con ${g} de ${M}.`} Si la pierdes, quedas con ${x.r-1} de ${M}. Si no la juegas ahora, también pierdes esa estrella, pero la revancha queda guardada para otra derrota.`;
 }
 function textoRacha(info){
  const n=NIVEL_NOMBRE[info.nivel],as=info.premio||nombrePremio(info.nivel,0),M=info.meta||3;
@@ -3753,12 +3795,12 @@ function textoRacha(info){
  if(info.revancha){if(info.gana){const b=textoRacha({...info,revancha:false});return{html:'¡Ganaste la revancha! Conservas tu estrella y sumas otra. '+b.html,lost:false}}return{html:info.antes>info.ahora?`Perdiste la revancha y la estrella que estaba en juego: quedas con ${info.ahora} de ${M} en ${n}.`:`Perdiste la revancha: sigues con ${info.ahora} de ${M} en ${n}.`,lost:true}} // V1.03.170
  if(info.gana){
   const est=`<span class="stars">${'★'.repeat(info.ahora)}${'☆'.repeat(M-info.ahora)}</span>`;
-  if(info.completada)return{html:`¡Ya tienes ${info.nivel===4?'la carta':'el'} ${as}! ${info.premios>3?`Es la ${info.premios-2}.ª vez que ${info.nivel===4?'la':'lo'} ganas.`:`Completaste las ${M} estrellas en ${n}.`}<span class="stars">${'★'.repeat(M)}</span>`,lost:false};
-  if(M-info.ahora===1)return{html:`¡Casi! Vas ${info.ahora} de ${M}. Una victoria más y ${info.nivel===4?'la carta':'el'} ${as} es ${info.nivel===4?'tuya':'tuyo'}. Si no sale, siempre puedes intentarlo de nuevo.${est}`,lost:false};
+  if(info.completada)return{html:`¡Ya tienes ${info.nivel>=4?'la carta':'el'} ${as}! ${info.premios>3?`Es la ${info.premios-2}.ª vez que ${info.nivel>=4?'la':'lo'} ganas.`:`Completaste las ${M} estrellas en ${n}.`}<span class="stars">${'★'.repeat(M)}</span>`,lost:false};
+  if(M-info.ahora===1)return{html:`¡Casi! Vas ${info.ahora} de ${M}. Una victoria más y ${info.nivel>=4?'la carta':'el'} ${as} es ${info.nivel>=4?'tuya':'tuyo'}. Si no sale, siempre puedes intentarlo de nuevo.${est}`,lost:false};
   return{html:`¡Muy bien! Vas ${info.ahora} de ${M}. Con otra victoria en ${n} consigues la ${info.ahora+1}.ª estrella. Y si no sale, puedes volver a empezar cuando quieras.${est}`,lost:false};
  }
- if(info.antes>0)return{html:info.ahora>0?`Perdiste una estrella. Vas ${info.ahora} de ${M} en ${n}. ¡A recuperarla!`:`Perdiste una estrella. Te quedas en 0 de ${M} en ${n}. Gana ${M} partidas para ${info.nivel===4?'la carta':'el'} ${as}.`,lost:true};
- return{html:`Gana ${M} partidas en ${n} para conseguir ${info.nivel===4?'la carta':'el'} ${as}.`,lost:true};
+ if(info.antes>0)return{html:info.ahora>0?`Perdiste una estrella. Vas ${info.ahora} de ${M} en ${n}. ¡A recuperarla!`:`Perdiste una estrella. Te quedas en 0 de ${M} en ${n}. Gana ${M} partidas para ${info.nivel>=4?'la carta':'el'} ${as}.`,lost:true};
+ return{html:`Gana ${M} partidas en ${n} para conseguir ${info.nivel>=4?'la carta':'el'} ${as}.`,lost:true};
 }
 // Estrellitas de colores como fuegos artificiales (sencillo y breve). grande=true cuando se gana un as.
 // ===== V1.03.41: LOS TRES ASES CINCELADOS (arte vectorial) =====
@@ -3830,12 +3872,13 @@ function fanfarria(){ // arpegio corto generado por el propio juego (sin archivo
 function cerrarCeremonia(){const c=document.getElementById('ceremonia');if(c)c.classList.add('hidden');refreshExpected()}
 function abrirCeremonia(nivel,nuevo,puesto){
  const x=leerRachas()[nivel],c=document.getElementById('ceremonia');if(!c)return;
- const ley=Number(nivel)===4,idx=puesto!=null?puesto:Math.min(2,Math.max(0,x.p-1)),k=DB_METAL[idx];
+ const ley=Number(nivel)>=4,idx=puesto!=null?puesto:Math.min(2,Math.max(0,x.p-1)),k=DB_METAL[idx];
  c.dataset.metal=k;c.classList.toggle('ley',ley);
  document.getElementById('cerCarta').innerHTML=ley?dbCarta(k,true):galCarta(k,true);
  document.getElementById('cerTitulo').textContent=ley?`¡DON BARAJÓN DE ${GAL_NOMBRE[k].toUpperCase()}!`:`¡AS DE ${GAL_NOMBRE[k].toUpperCase()}!`;
  const gan=metaEstrellas(Math.max(0,x.p-1));document.getElementById('cerSub').textContent=nuevo?`${ESTR_PALABRA[gan]} estrellas en ${NIVEL_NOMBRE[nivel]}`:`${ESTR_PALABRA[metaEstrellas(idx)]} estrellas en ${NIVEL_NOMBRE[nivel]}${idx===2&&x.p>3?` · ${ley?'conseguida':'conseguido'} ${x.p-2} veces`:''}`;
  let frase=nuevo?(ley?PREMIO_FRASES_DB:PREMIO_FRASES)[donPersonality?'pers':'neu'][idx].replace('{nivel}',NIVEL_NOMBRE[nivel]):'';
+ if(frase&&ley&&Number(nivel)>4)frase=frase.replace('en Leyenda','en '+NIVEL_NOMBRE[nivel]).replace(' No hay nada más alto: mi',Number(nivel)<6?' Mi':' No hay nada más alto: mi'); // V2.75: premios de Iluminado y Mítico
  document.getElementById('cerDon').textContent=frase;document.getElementById('cerDon').hidden=!frase;
  document.getElementById('cerVer').hidden=!nuevo;document.getElementById('cerOk').textContent=nuevo?'CONTINUAR':'CERRAR';
  c.classList.remove('hidden');
@@ -3847,10 +3890,10 @@ function verGalardon(nivel,puesto){abrirCeremonia(nivel,false,puesto)}
 function dbCarta(k,gira){return `<div class="gal-escena db ${k}" data-metal="${k}"><div class="gal-carta balancea"><div class="gal-cara frente"><img class="db-img" src="cartas/don-barajon-${k}.webp" alt="" draggable="false"><i class="brillo"></i></div></div></div>`}
 // ----- Prueba de galardones (administrador): vista previa que no toca el avance real -----
 function muestraPalco(n){
- const v=(r,p)=>({r,p}),b={1:v(2,0),2:v(0,0),3:v(0,0),4:v(0,0)};
- if(n==='bronce')return{1:v(2,2),2:v(1,0),3:v(0,0),4:v(0,0)};
- if(n==='plata')return{1:v(0,1),2:v(1,1),3:v(2,0),4:v(0,0)};
- if(n==='oro')return{1:v(0,3),2:v(3,2),3:v(0,1),4:v(2,1)};
+ const v=(r,p)=>({r,p}),b={1:v(2,0),2:v(0,0),3:v(0,0),4:v(0,0),5:v(0,0),6:v(0,0)};
+ if(n==='bronce')return{1:v(2,2),2:v(1,0),3:v(0,0),4:v(0,0),5:v(0,0),6:v(0,0)};
+ if(n==='plata')return{1:v(0,1),2:v(1,1),3:v(2,0),4:v(0,0),5:v(0,0),6:v(0,0)};
+ if(n==='oro')return{1:v(0,3),2:v(3,2),3:v(0,1),4:v(2,1),5:v(1,1),6:v(0,0)};
  return b;
 }
 function pruebaReset(){
@@ -3894,13 +3937,13 @@ function actualizarUI(){try{document.body.classList.toggle('ui-celular',esFonoMs
 actualizarUI();window.addEventListener('resize',actualizarUI);window.addEventListener('orientationchange',actualizarUI);
 function rotuloEspera(){try{ // mientras se espera la partida, el rótulo de la mesa dice el nivel y qué hacer
  if(S.started||esFonoMsg())return;
- const v=Number($('#aiLevel').value)||1,N={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA'};
+ const v=Number($('#aiLevel').value)||1,N={1:'NORMAL',2:'AVANZADO',3:'EXPERTO',4:'LEYENDA',5:'ILUMINADO',6:'MÍTICO'};
  $('#round').textContent=(nivelCerradoVista(v)?'🔒 ':'')+'NIVEL '+v+' · '+N[v];
  $('#turn').textContent='PULSA COMENZAR PARA EMPEZAR';
 }catch(e){}}
 function colocarFlechas(){try{
  const a=$('#nivPrev'),b=$('#nivNext'),h=$('#hand0'),row=h&&h.closest('.rowhand');if(!a||!b||!row)return;
- const v=Number($('#aiLevel').value)||1;a.disabled=v<=1;b.disabled=v>=4;
+ const v=Number($('#aiLevel').value)||1;a.disabled=v<=1;b.disabled=v>=6;
  if(esFonoMsg()||S.started)return;
  const r=row.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!hr.width)return;
  a.style.left=Math.round(hr.left-r.left-a.offsetWidth-12)+'px';b.style.left=Math.round(hr.right-r.left+12)+'px';
@@ -3950,8 +3993,8 @@ window.addEventListener('resize',()=>{try{const e=document.getElementById('asMes
 function renderMedalla(datos){
  const sc=document.querySelector('.scores');if(!sc)return;
  const x=datos||leerRachas();
- const mejor=Math.max(0,...[1,2,3,4].map(n=>Math.min(3,(x[n]&&x[n].p)|0))),k=mejor?DB_METAL[mejor-1]:''; // V1.03.113: el mejor metal ganado en cualquier nivel
- const veces=mejor?[1,2,3,4].filter(n=>x[n]&&x[n].p>=mejor).length:0; // en cuántos niveles se tiene ese metal
+ const mejor=Math.max(0,...[1,2,3,4,5,6].map(n=>Math.min(3,(x[n]&&x[n].p)|0))),k=mejor?DB_METAL[mejor-1]:''; // V1.03.113: el mejor metal ganado en cualquier nivel
+ const veces=mejor?[1,2,3,4,5,6].filter(n=>x[n]&&x[n].p>=mejor).length:0; // en cuántos niveles se tiene ese metal
  let w=document.getElementById('medallaWrap');
  sc.classList.toggle('con-medalla',!!k); // deja espacio entre los marcadores
  if(!k){if(w)w.remove();sc.style.removeProperty('--hueco');return}
@@ -3964,11 +4007,11 @@ function renderMedalla(datos){
 }
 // El Palco de Honor: galería de galardones (pestaña GALARDÓN de Configuración)
 let palcoMuestra=null; // V1.03.42: datos de ejemplo del Palco (solo vista previa del administrador; no se guardan)
-function renderPalco(){ // V1.03.112: vitrina de 12 premios — 4 repisas (Bronce, Plata, Oro y Leyenda) × 3 cartas (3★, 4★ y 5★)
+function renderPalco(){ // V1.03.112: vitrina de premios — una repisa por nivel × 3 cartas (3★, 4★ y 5★); V2.75: 6 niveles, 18 premios
  const el=document.getElementById('palco');if(!el)return;
- const x=palcoMuestra||leerRachas(),abierto=palcoMuestra?4:maxOpenLevel();
+ const x=palcoMuestra||leerRachas(),abierto=palcoMuestra?6:maxOpenLevel();
  const carta=(n,i)=>{
-  const ley=n===4,k=DB_METAL[i],ganada=x[n].p>i,enCurso=!ganada&&x[n].p===i&&n<=abierto;
+  const ley=n>=4,k=DB_METAL[i],ganada=x[n].p>i,enCurso=!ganada&&x[n].p===i&&n<=abierto;
   const nombre=`${ley?'Don Barajón':'As'} de ${GAL_NOMBRE[k]}`,M=metaEstrellas(i);
   const arte=ley?`<img class="db-img" src="cartas/don-barajon-${k}.webp" alt="" draggable="false" loading="lazy">`:galFrente(k);
   let pie='';
@@ -3979,12 +4022,12 @@ function renderPalco(){ // V1.03.112: vitrina de 12 premios — 4 repisas (Bronc
   return `<div class="v-carta${ganada?' ganada':' bloq'}${enCurso?' en-curso':''} ${k}" data-nivel="${n}" data-i="${i}"${ganada?` role="button" tabindex="0"`:' role="img"'} aria-label="${tx}"><div class="v-arte">${arte}${ganada?'':'<span class="v-candado" aria-hidden="true">🔒</span>'}</div>${pie}</div>`;
  };
  const repisa=n=>`<div class="v-repisa nivel${n}${n>abierto?' cerrada':''}"><div class="v-placa"><b>${NIVEL_NOMBRE[n]}</b><span>Nivel ${n}${n>abierto?' · 🔒':''}</span></div><div class="v-fila">${carta(n,0)}${carta(n,1)}${carta(n,2)}</div><div class="v-tabla" aria-hidden="true"></div></div>`;
- let total=0;[1,2,3,4].forEach(n=>total+=Math.min(3,x[n].p));
+ let total=0;[1,2,3,4,5,6].forEach(n=>total+=Math.min(3,x[n].p));
  el.onclick=e=>{const ab=e.target.closest('button[data-ap="palco"]');if(ab){if(!ownerUnlocked||!ADMIN_PRUEBAS_ON)return;palcoMuestra=ab.dataset.m==='real'?null:muestraPalco(ab.dataset.m);renderMedalla(palcoMuestra);renderPalco();return}const c=e.target.closest('.v-carta.ganada');if(c)verGalardon(Number(c.dataset.nivel),Number(c.dataset.i))};
  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest&&e.target.closest('.v-carta.ganada');if(c){e.preventDefault();verGalardon(Number(c.dataset.nivel),Number(c.dataset.i))}}};
- el.innerHTML=(palcoMuestra?'<p class="palco-prueba">VISTA PREVIA · NO SE GUARDA</p>':'')+`<div class="palco-top"><h3>EL PALCO DE HONOR</h3><p>${total} de 12 premios</p></div>
-  <div class="vitrina"><div class="v-cabecera" aria-hidden="true"><span>3★</span><span>4★</span><span>5★</span></div>${repisa(1)}${repisa(2)}${repisa(3)}${repisa(4)}</div>
-  <p class="palco-pie">Cada victoria suma una estrella y cada derrota te quita una. En cada nivel ganas tres cartas: <b>bronce con 3 estrellas</b>, <b>plata con 4</b> y <b>oro con 5</b>. En Leyenda las cartas son de Don Barajón. El As de Bronce de un nivel abre el siguiente.${total?' Toca una carta ganada para verla de cerca.':''}</p><div class="palco-piso"></div>`+(ownerUnlocked&&ADMIN_PRUEBAS_ON?'<div class="admin-pruebas" style="margin:8px 0 0"><div class="ap-fila"><span>Ejemplos (solo administrador, no se guardan)</span><button type="button" data-ap="palco" data-m="vacio">VACÍO</button><button type="button" data-ap="palco" data-m="bronce">BRONCE</button><button type="button" data-ap="palco" data-m="plata">+ PLATA</button><button type="button" data-ap="palco" data-m="oro">CON LEYENDA</button><button type="button" data-ap="palco" data-m="real">REAL</button></div></div>':'');
+ el.innerHTML=(palcoMuestra?'<p class="palco-prueba">VISTA PREVIA · NO SE GUARDA</p>':'')+`<div class="palco-top"><h3>EL PALCO DE HONOR</h3><p>${total} de 18 premios</p></div>
+  <div class="vitrina"><div class="v-cabecera" aria-hidden="true"><span>3★</span><span>4★</span><span>5★</span></div>${repisa(1)}${repisa(2)}${repisa(3)}${repisa(4)}${repisa(5)}${repisa(6)}</div>
+  <p class="palco-pie">Cada victoria suma una estrella y cada derrota te quita una. En cada nivel ganas tres cartas: <b>bronce con 3 estrellas</b>, <b>plata con 4</b> y <b>oro con 5</b>. Desde Leyenda las cartas son de Don Barajón. El As de Bronce de un nivel abre el siguiente.${total?' Toca una carta ganada para verla de cerca.':''}</p><div class="palco-piso"></div>`+(ownerUnlocked&&ADMIN_PRUEBAS_ON?'<div class="admin-pruebas" style="margin:8px 0 0"><div class="ap-fila"><span>Ejemplos (solo administrador, no se guardan)</span><button type="button" data-ap="palco" data-m="vacio">VACÍO</button><button type="button" data-ap="palco" data-m="bronce">BRONCE</button><button type="button" data-ap="palco" data-m="plata">+ PLATA</button><button type="button" data-ap="palco" data-m="oro">CON LEYENDA</button><button type="button" data-ap="palco" data-m="real">REAL</button></div></div>':'');
 }
 setTimeout(renderMedalla,0);
 // V1.03.114: flecha flotante «hay más abajo» en Configuración
@@ -4068,7 +4111,7 @@ function finish(p,title){try{perfilSeccion()}catch(e){}try{evCerrarJuego(p)}catc
  $('#postGameAnalysis').innerHTML=analysis.html;
  $('#postGameAnalysis').hidden=!ownerUnlocked; // V1.03.20: el diagnóstico de la partida solo se muestra con la clave de dueño
  showLevelUp(p);
- if(p===0&&lastRachaInfo&&lastRachaInfo.completada&&lastRachaInfo.nivel<4){const sl=$('#aiLevel');sl.value=String(lastRachaInfo.nivel+1);sl.oninput()} // V1.03.43: tras el as, el nivel pasa al siguiente (el jugador puede volver a cambiarlo)
+ if(p===0&&lastRachaInfo&&lastRachaInfo.completada&&lastRachaInfo.nivel<6){const sl=$('#aiLevel');sl.value=String(lastRachaInfo.nivel+1);sl.oninput()} // V1.03.43: tras el as, el nivel pasa al siguiente (el jugador puede volver a cambiarlo)
  renderMatchHistory();
  const mostrarFinal=()=>{
  { const sn=$('#streakNote'); // V1.03.40: aviso de racha en la pantalla final
@@ -4168,7 +4211,7 @@ function hdbCols(cols,max,pie){return`<div class="gx-cols">${cols.map(c=>{const 
    RESUMEN · PARTIDAS · JUGADORES · COMENTARIOS con un periodo (HOY · 3 DÍAS · 5 DÍAS · TODOS) y filtros comunes.
    Los datos del servidor se piden una sola vez (hasta 500 partidas) y el periodo y los filtros se aplican aquí; no cambia nada de cómo se juega. */
 const HX={par:[],act:[],ases:null,coms:null,comErr:null,t:0,seq:0,err:null,cargando:false,comCarga:false,comAntes:0,comMarcado:false};
-const HX_NIV=['Normal','Avanzado','Experto','Leyenda'],HX_COMVISTO='donBarajonHxComVistoV1';
+const HX_NIV=['Normal','Avanzado','Experto','Leyenda','Iluminado','Mítico'],HX_COMVISTO='donBarajonHxComVistoV1';
 let hxTab='equipo',hxElegida=false,hxDias=1,hxF={modo:'',nivel:'',jug:'',res:'',sinAdm:false},hxOrd='act',hxMax=30,hxFab=false;
 const hxAb=new Set(),hxJAb=new Set();
 const hxMin=s=>String(s==null?'':s).trim().toLowerCase();
@@ -4299,8 +4342,8 @@ function hxPanelPar(rows){
 // ---- JUGADORES ----
 const hxAsesMapa=()=>{const m={};(HX.ases||[]).forEach(a=>{m[hxMin(a.jugador)]=a});return m};
 function hxAsesTabla(as){
- const a=as.ases||{},nv=['','Normal','Avanzado','Experto','Leyenda'];
- const filas=[1,2,3,4].filter(n=>n<4||a[4]||((a[3]&&a[3].p)|0)>=1).map(n=>{
+ const a=as.ases||{},nv=['','Normal','Avanzado','Experto','Leyenda','Iluminado','Mítico'];
+ const filas=[1,2,3,4,5,6].filter(n=>n<4||a[n]||((a[n-1]&&a[n-1].p)|0)>=1).map(n=>{
   const x=a[n]||{p:0,r:0},p=Math.min(3,x.p|0),meta=metaEstrellas(p),r=Math.min(x.r|0,meta);
   const med=`<span class="hx-med" role="img" aria-label="${p} de 3 cartas ganadas"><i class="b${p>=1?' on':''}"></i><i class="p${p>=2?' on':''}"></i><i class="o${p>=3?' on':''}"></i></span>`;
   const est=p>=3?'<span class="hx-st">✔ completo</span>':`<span class="hx-st" role="img" aria-label="Racha ${r} de ${meta} estrellas">${'★'.repeat(r)}<span class="off">${'★'.repeat(meta-r)}</span></span>`;
@@ -4318,7 +4361,7 @@ function hxJugadorCard(x,as){
  const pct=x.ns?hdbPct(x.gs,x.ns):(x.na?hdbPct(x.wa,x.na):null),est=[],est2=[];
  if(x.ns)est.push(`Solo ${x.ns} (${x.gs}–${x.ns-x.gs})`);if(x.na)est.push(`Amigos ${x.na} (${x.wa}–${x.na-x.wa})`);
  if(x.u)est2.push(hxCuando(new Date(x.u)));
- let cartas=0;if(as&&as.ases)[1,2,3,4].forEach(n=>{cartas+=Math.min(3,((as.ases[n]&&as.ases[n].p)|0))});
+ let cartas=0;if(as&&as.ases)[1,2,3,4,5,6].forEach(n=>{cartas+=Math.min(3,((as.ases[n]&&as.ases[n].p)|0))});
  if(as)est2.push(`🏅 ${cartas} ${cartas===1?'carta':'cartas'}`);
  const barra=x.ns?`<span class="hx-mini"><i class="g" style="width:${hdbPct(x.gs,x.ns)}%"></i><i class="d" style="width:${100-hdbPct(x.gs,x.ns)}%"></i></span>`:(x.na?`<span class="hx-mini"><i class="a" style="width:${hdbPct(x.wa,x.na)}%"></i><i class="n" style="width:${100-hdbPct(x.wa,x.na)}%"></i></span>`:'');
  const k=hdbEsc(x.k),cuerpo=`<div class="hx-j-in">${as?hxAsesTabla(as):'<h6>CARTAS Y RACHA DE ESTRELLAS</h6><p class="hx-nt" style="margin:0;font-size:11.5px;color:var(--hx-mut)">Todavía no informó sus cartas (se guardan al terminar cada partida de Solo).</p>'}${x.rows.length?`<h6>ÚLTIMAS PARTIDAS</h6>${x.rows.slice(0,5).map(p=>hxMini(p,x.k)).join('')}<div class="hx-btns"><button type="button" class="hx-btn mas" data-hx="todas" data-k="${k}">VER TODAS SUS PARTIDAS →</button></div>`:''}</div>`;
@@ -4543,14 +4586,14 @@ function showLevelUp(p,rinfo){ // V1.03.131: pantalla final con botones uniforme
  const up=$('#levelUp'),note=$('#victoryNote'),ag=$('#again');if(!up||!note||!ag)return;
  ag.textContent='CONTINUAR';ag.hidden=false;ag.dataset.pulsa='';up.dataset.pulsa='';up.hidden=true;up.classList.remove('blink-8s');
  const rv=$('#revanchaBtn');if(rv){rv.hidden=!(p!==0&&revanchaOferta);rv.dataset.pulsa=rv.hidden?'':'1'} // V1.03.161: con la oferta de revancha late REVANCHA
- const lv=Math.max(1,Math.min(4,Number(S.aiLevel||1))),ri=rinfo||lastRachaInfo;
+ const lv=Math.max(1,Math.min(6,Number(S.aiLevel||1))),ri=rinfo||lastRachaInfo;
  if(p!==0){note.hidden=true;if(!(rv&&!rv.hidden))ag.dataset.pulsa='1';return} // derrota: CONTINUAR (late) y CERRAR; con oferta, REVANCHA
- const n=directAddress(),nextLv=Math.min(4,lv+1);
- const info={1:`¡Me ganaste en Normal${n}! ¿Te atreves con el nivel Avanzado?`,2:`¡Me ganaste en Avanzado${n}! ¿Te atreves con el nivel Experto?`,3:`¡Me ganaste en Experto${n}! ¿Te atreves con el nivel Leyenda? Ahí calculo cada mano hasta el final.`,4:`¡Me ganaste en Leyenda${n}! Eso no le pasa a cualquiera. ¿La revancha?`}[lv];
- note.textContent=(lv<4&&maxOpenLevel()<nextLv)?`¡Me ganaste en ${NIVEL_NOMBRE[lv]}${n}! Consigue ${nombrePremio(lv,0).replace(/^As/,'el As')} y se abre el nivel ${NIVEL_NOMBRE[nextLv]}.`:info; // V1.03.133: solo propone el siguiente nivel si ya está abierto
+ const n=directAddress(),nextLv=Math.min(6,lv+1);
+ const info={1:`¡Me ganaste en Normal${n}! ¿Te atreves con el nivel Avanzado?`,2:`¡Me ganaste en Avanzado${n}! ¿Te atreves con el nivel Experto?`,3:`¡Me ganaste en Experto${n}! ¿Te atreves con el nivel Leyenda? Ahí calculo cada mano hasta el final.`,4:`¡Me ganaste en Leyenda${n}! Eso no le pasa a cualquiera. ¿La revancha?`,5:`¡Me ganaste en Iluminado${n}! ¿Te atreves con el nivel Mítico?`,6:`¡Me ganaste en Mítico${n}! Eso casi no pasa. ¿La revancha?`}[lv];
+ note.textContent=(lv<6&&maxOpenLevel()<nextLv)?`¡Me ganaste en ${NIVEL_NOMBRE[lv]}${n}! Consigue ${lv>=4?'la carta '+nombrePremio(lv,0):nombrePremio(lv,0).replace(/^As/,'el As')} y se abre el nivel ${NIVEL_NOMBRE[nextLv]}.`:info; // V1.03.133: solo propone el siguiente nivel si ya está abierto
  note.hidden=false;
  const previos=ri?Math.max(0,(ri.premios||0)-(ri.completada?1:0)):0;
- const caso1=!!(ri&&ri.gana&&ri.completada&&lv<4),caso2=!!(ri&&ri.gana&&!ri.completada&&previos>0&&lv<4);
+ const caso1=!!(ri&&ri.gana&&ri.completada&&lv<6),caso2=!!(ri&&ri.gana&&!ri.completada&&previos>0&&lv<6);
  if(caso1||caso2){up.dataset.level=String(nextLv);up.textContent='JUGAR EN: '+NIVEL_NOMBRE[nextLv].toUpperCase();up.hidden=false;up.dataset.pulsa='1'}
  else ag.dataset.pulsa='1';
  if(caso1)ag.hidden=true; // caso 1 (As nuevo): solo JUGAR EN y CERRAR
@@ -4683,7 +4726,7 @@ centerScores();
 
 // V1.03.116: línea del letrero de nivel con el avance de premios de ese nivel
 function textoPremioNivel(v){
- const x=leerRachas()[v]||{p:0},p=x.p|0,ley=v===4,art=ley?'la carta':'el',n=Math.min(3,p);
+ const x=leerRachas()[v]||{p:0},p=x.p|0,ley=v>=4,art=ley?'la carta':'el',n=Math.min(3,p);
  if(nivelCerradoVista(v))return null; // nivel cerrado: ya lo explica el aviso de arriba
  if(p<=0)return{t:`Gana 3 estrellas para ${art} ${nombrePremio(v,0)}`,n};
  if(p===1)return{t:ley?`Ya tienes la carta Don Barajón de Bronce · Vas por la de Plata`:`Ya tienes el As de Bronce · ${NIVEL_NOMBRE[v+1]} está abierto`,n};
@@ -4699,7 +4742,7 @@ function textoPremioNivel(v){
   const mostrar=(v,cls)=>{box.querySelector('.ls-name').textContent=(nivelCerradoVista(v)?'🔒 ':'')+v+' · '+NAMES[v];box.querySelectorAll('.ls-dots i').forEach((d,i)=>d.classList.toggle('on',i===v-1));try{const r=textoPremioNivel(v),lp=box.querySelector('.ls-premio');lp.hidden=!r;if(r){box.querySelector('.lp-t').textContent=r.t;box.querySelectorAll('.lp-m b').forEach((b,i)=>b.classList.toggle('on',i<r.n))}}catch(e){}box.classList.remove('from-left','from-right','edge');void box.offsetWidth;box.classList.add('show',cls);felt.classList.add('ls-on');clearTimeout(hideT);hideT=setTimeout(()=>{box.classList.remove('show');felt.classList.remove('ls-on')},10000)}; // V1.03.115: antes 1,4 s; V1.03.132: 10 s
   setInterval(()=>{if(box.classList.contains('show')&&!esperando()){clearTimeout(hideT);box.classList.remove('show');felt.classList.remove('ls-on')}},300); // V1.03.132: se oculta al comenzar la partida o al abrir Configuración, Ayuda o un aviso
   window.mostrarNivelGrande=mostrar; // V1.03.108: también lo usan las flechas de PC y tabletas
-  const paso=dir=>{const sl=document.getElementById('aiLevel');if(!sl)return;const cur=Number(sl.value)||1,sig=cur+dir;if(sig<1||sig>4){mostrar(cur,'edge');return}sl.value=String(sig);sl.oninput();try{renderStarsMeter()}catch(e){}const got=Number(sl.value)||cur;mostrar(got,got===sig?(dir<0?'from-left':'from-right'):'edge')}; // V1.03.84: un nivel cerrado tiembla
+  const paso=dir=>{const sl=document.getElementById('aiLevel');if(!sl)return;const cur=Number(sl.value)||1,sig=cur+dir;if(sig<1||sig>6){mostrar(cur,'edge');return}sl.value=String(sig);sl.oninput();try{renderStarsMeter()}catch(e){}const got=Number(sl.value)||cur;mostrar(got,got===sig?(dir<0?'from-left':'from-right'):'edge')}; // V1.03.84: un nivel cerrado tiembla
   felt.addEventListener('touchstart',e=>{if(!esperando()||e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   felt.addEventListener('touchend',e=>{if(x0===null)return;const tt=e.changedTouches[0],dx=tt.clientX-x0,dy=tt.clientY-y0;x0=null;if(!esperando()||Date.now()-t0>900)return;if(Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.3)paso(dx>0?-1:1)},{passive:true});
   felt.addEventListener('touchcancel',()=>{x0=null},{passive:true});
@@ -4750,7 +4793,7 @@ function buildResultRecord(winner){
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),last=gameMoveHistory[gameMoveHistory.length-1];
  const seconds=Math.max(0,Math.floor((Date.now()-new Date(currentGameStartedAt||Date.now()).getTime())/1000));
  return {id:newResultId(),admin:!!ownerReal,/* V1.03.160: también con VER COMO JUGADOR NORMAL */hora:`${pad(now.getHours())}:${pad(now.getMinutes())}`,jugador:nombreServidor()/* V1.03.163: con su número */,puntosJugador:Math.min(40,sc[0]),puntosDon:Math.min(40,sc[1]),
-  fecha:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,nivel:({1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda'})[Number(S.aiLevel)]||'',
+  fecha:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,nivel:({1:'Normal',2:'Avanzado',3:'Experto',4:'Leyenda',5:'Iluminado',6:'Mítico'})[Number(S.aiLevel)]||'',
   jugadas:gameMoveHistory.length,ciclos:last?last.cycle:1,segundos:seconds,ganador:winner===0?nombreServidor():'Don Barajón',
   ases:(()=>{try{return leerRachas()}catch(e){return null}})()};
 }
@@ -4760,7 +4803,7 @@ function newResultId(){return(window.crypto&&crypto.randomUUID)?crypto.randomUUI
 function resultRow(r){ // la fila tal como la guarda la base (nombres de hasta 40 caracteres, puntajes de 0 a 40)
  const nm=(x,d)=>String(x==null?'':x).replace(/\s+/g,' ').trim().slice(0,40)||d,pt=n=>Math.max(0,Math.min(40,Math.round(Number(n)||0)));
  const j1=nm(r.jugador,'Sin nombre'),p1=pt(r.puntosJugador),p2=pt(r.puntosDon);
- const nivel=['Normal','Avanzado','Experto','Leyenda'].includes(r.nivel)?{nivel:r.nivel}:{}; // nivel de Don Barajón
+ const nivel=['Normal','Avanzado','Experto','Leyenda','Iluminado','Mítico'].includes(r.nivel)?{nivel:r.nivel}:{}; // nivel de Don Barajón
  const extra={};if(r.ases&&typeof r.ases==='object')extra.ases=r.ases; // V1.03.83: solo viaja el resultado rápido y los ases; el detalle de la partida se queda en el dispositivo
  return{id:r.id,fecha:r.fecha,hora:/^\d\d:\d\d$/.test(r.hora||'')?r.hora:'00:00',modo:'solo',admin:!!r.admin,jugador1:j1,jugador2:'Don Barajón',puntaje1:p1,puntaje2:p2,ganador:nm(r.ganador,p1>=p2?j1:'Don Barajón'),...nivel,...extra};
 }
@@ -5147,7 +5190,7 @@ const HELP=[
   {t:'Dónde se activan',x:['Se activan en Configuración, en la pestaña Reglas, antes de comenzar la partida. Durante una partida están bloqueadas.']}
  ]},
  {id:'don',t:'Don Barajón y sus niveles',subs:[
-  {t:'Los cuatro niveles',x:['Don Barajón tiene cuatro niveles: Normal, Avanzado, Experto y Leyenda. A mayor nivel, juega con más cuidado.','Al empezar solo está abierto Normal. En cada nivel ganas tres cartas: bronce con 3 estrellas, plata con 4 y oro con 5. El As de Bronce de un nivel abre el siguiente. En Leyenda las cartas son de Don Barajón.','En Leyenda, Don imagina muchas manos posibles para ti (sin ver tus cartas) y calcula cada una hasta el final de la sección. Por eso a veces piensa hasta un segundo antes de jugar.','Cuando le ganas, te propone subir al siguiente nivel. El nivel se elige en Configuración antes de comenzar.']},
+  {t:'Los seis niveles',x:['Don Barajón tiene seis niveles: Normal, Avanzado, Experto, Leyenda, Iluminado y Mítico. A mayor nivel, juega con más cuidado.','Al empezar solo está abierto Normal. En cada nivel ganas tres cartas: bronce con 3 estrellas, plata con 4 y oro con 5. El As de Bronce de un nivel abre el siguiente. Desde Leyenda las cartas son de Don Barajón.','En Leyenda, Don imagina muchas manos posibles para ti (sin ver tus cartas) y calcula cada una hasta el final de la sección. Por eso a veces piensa hasta un segundo antes de jugar.','Iluminado y Mítico piensan todavía más: valoran cada jugada con lo que aprendieron de miles de partidas, y Mítico además va conociendo tu forma de jugar. Tampoco ven tus cartas.','Cuando le ganas, te propone subir al siguiente nivel. El nivel se elige en Configuración antes de comenzar.']},
   {t:'Su personalidad',x:['Don Barajón puede hablar con su personalidad burlona y picaresca, o de forma neutral. Se cambia en Configuración, en la pestaña Preferencias.']}
  ]},
  {id:'config',t:'Configuración y personalización',subs:[
@@ -5424,7 +5467,7 @@ function svValida(x){
   if(!lists.every(Array.isArray))return false;
   const all=lists.flat();if(all.length!==40)return false;
   const ids=new Set();for(const c of all){if(!c||typeof c.id!=='string'||typeof c.rank!=='string'||typeof c.suit!=='string'||!Number.isFinite(c.value)||ids.has(c.id))return false;ids.add(c.id)}
-  if(!(s.turn===0||s.turn===1)||![1,2,3,4].includes(Number(s.aiLevel))||!Array.isArray(s.score)||!s.score.every(Number.isFinite)||s.score.some(v=>v<0||v>=40))return false;
+  if(!(s.turn===0||s.turn===1)||![1,2,3,4,5,6].includes(Number(s.aiLevel))||!Array.isArray(s.score)||!s.score.every(Number.isFinite)||s.score.some(v=>v<0||v>=40))return false;
   if(!(s.section>=1&&s.section<=4)||!Number.isFinite(s.cycleNo))return false;
   return !!(s.hands[0].length||s.hands[1].length);
  }catch(e){return false}
@@ -5559,7 +5602,7 @@ function esFonoMsg(){try{return window.matchMedia('(max-width:600px) and (pointe
 const MENSAJES_INICIO=[
  {id:'e1',title:'PARA EMPEZAR',text:'Pulsa COMENZAR: si quieres, baraja otra vez las cartas y luego pulsa SERVIR para repartir. Antes de empezar puedes ajustar la partida con el engranaje de Configuración.'},
  {id:'e2',title:'TU NOMBRE Y QUIÉN COMIENZA',text:'En el engranaje, pestaña PARTIDA, escribe tu nombre y elige quién juega primero: tú o Don Barajón.'},
- {id:'e3',title:'EL NIVEL DE DON BARAJÓN',text:'Elige entre Normal, Avanzado, Experto y Leyenda deslizando el dedo sobre la mesa, o con la barra de la pestaña PARTIDA. Al empezar solo está abierto Normal; los demás se abren con los galardones.'},
+ {id:'e3',title:'EL NIVEL DE DON BARAJÓN',text:'Elige entre Normal, Avanzado, Experto, Leyenda, Iluminado y Mítico deslizando el dedo sobre la mesa, o con la barra de la pestaña PARTIDA. Al empezar solo está abierto Normal; los demás se abren con los galardones.'},
  {id:'e4',title:'JUGAR UNA CARTA',text:'En tu turno toca una de tus cartas de abajo. Si captura algo, el juego te lo muestra, y si hay varias opciones eliges tú. El botón TERMINAR PARTIDA termina la partida.'},
  {id:'e5',title:'VOZ Y SONIDO',text:'Con el botón del altavoz apagas el sonido de las cartas. Con el del globo de texto activas o apagas la voz de Don Barajón.'},
  {id:'gal',title:'¡LLEGARON LOS GALARDONES!',text:'Cada victoria te da una estrella y cada derrota te quita una. En cada nivel ganas tres cartas: bronce con 3 estrellas, plata con 4 y oro con 5. En Leyenda son cartas de Don Barajón. Tus cartas se guardan en El Palco de Honor y nunca se pierden. Terminar una partida ya empezada cuenta como derrota.',extra:{label:'VER EL PALCO DE HONOR',value:'palco'}}
