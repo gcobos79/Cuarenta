@@ -118,7 +118,7 @@ al abrir la página el selector va al nivel de avance (`maxOpenLevel()`: el prim
 
 ## Tapete por nivel (Solo V1.03.149)
 
-Normal = verde (el de siempre) · Avanzado = nogal con filo dorado · Experto = morado #5722AE con filo dorado (desde V2.76, pedido del dueño; antes salmón V1.03.171 y vino tinto) · Leyenda = su imagen en el celular (en PC y tabletas sigue verde) · Iluminado y Mítico = mesas metálicas (V2.75, ver «Niveles 5 y 6»). Las reglas están dos veces: en el bloque del celular (`html[data-nivel="2"|"3"] body .felt` / `.board`, con `!important`) y al final de la hoja de estilos para PC y tabletas (`html[data-nivel="2"|"3"] .felt` / `.board`). Los reversos de las cartas cambian por estación (`#xmasBacks`); el tapete se probó con los reversos normales y con los navideños.
+Normal = verde (el de siempre) · Avanzado = nogal con filo dorado · Experto = morado #5722AE con filo dorado (desde V2.76, pedido del dueño; antes salmón V1.03.171 y vino tinto) · Leyenda = su imagen en el celular (en PC y tabletas sigue verde) · Iluminado y Mítico = mesas metálicas (V2.75, ver «Niveles 5 y 6»). En Iluminado, desde V2.79, todos los bordes (marco de la mesa, recuadros de puntos y botones del pie con su luz de cometa) usan el verde azulado del filo, #3f9c8b (antes marco cobrizo y lo demás dorado); Mítico no cambia. Las reglas están dos veces: en el bloque del celular (`html[data-nivel="2"|"3"] body .felt` / `.board`, con `!important`) y al final de la hoja de estilos para PC y tabletas (`html[data-nivel="2"|"3"] .felt` / `.board`). Los reversos de las cartas cambian por estación (`#xmasBacks`); el tapete se probó con los reversos normales y con los navideños.
 
 ## El Palco de Honor
 
