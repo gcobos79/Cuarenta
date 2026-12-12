@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.81</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.82</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1380,6 +1380,22 @@ html[data-nivel="5"] .ilu-amb.fx-don,html[data-nivel="5"] .ilu-amb.fx-donlimpia,
 @keyframes iluCOn{0%,100%{opacity:0}20%,70%{opacity:1}}
 @keyframes iluCRun{to{stroke-dashoffset:-170}}
 @keyframes iluC38{0%{opacity:1}20%{opacity:0}40%{opacity:1}60%,100%{opacity:0}}
+/* V2.82 — MESA EN ESPERA (antes de COMENZAR): cada 4,5 s una de tres escenas suaves en cian, sin sonido (`iluEspera()`); se apaga al empezar la partida. Sin «reducir movimiento». */
+html[data-nivel="5"] .ilu-amb.fx-espera1,html[data-nivel="5"] .ilu-amb.fx-espera2,html[data-nivel="5"] .ilu-amb.fx-espera3{--fx:var(--sat)}
+.fx-espera1 .filo .run{animation:iluRunDon 2.4s cubic-bezier(.45,0,.55,1)}
+.fx-espera1 .filo .run.halo{animation:iluRunDon 2.4s cubic-bezier(.45,0,.55,1)}
+.fx-espera1 .circ.fx,.fx-espera3 .circ.fx{animation:iluCOn 2s .3s ease-in-out}
+.fx-espera1 .circ .c,.fx-espera3 .circ .c{animation:iluCRun 1.8s .3s ease-in-out}
+.fx-espera1 .emb{animation:iluEmbE 2.4s ease-in-out}
+.fx-espera1 .emb .hexB{animation:iluGira 2.4s cubic-bezier(.6,0,.2,1)}
+.fx-espera2 .grid{animation:iluGridE 2.2s ease-in-out}
+.fx-espera2 .band{animation:iluBandDn 1.8s .2s ease-in-out}
+.fx-espera2 .band .hot{animation:iluHotDn 1.8s .2s ease-in-out}
+.fx-espera3 .emb{animation:iluEmbE 2.2s ease-in-out}
+.fx-espera3 .emb .ray{animation:iluDibuja 1.6s ease-out}
+.fx-espera3 .emb .hexC{animation:iluGiraR 2.2s cubic-bezier(.6,0,.2,1)}
+@keyframes iluEmbE{0%,100%{opacity:0}45%{opacity:.5}}
+@keyframes iluGridE{0%,100%{opacity:0}40%{opacity:.16}}
 }
 @media (max-width:600px) and (pointer:coarse) and (prefers-reduced-motion:reduce){
 .ilu-amb *{animation:none!important}
@@ -1906,7 +1922,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V2.81'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
+const GAME_VERSION='V2.82'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -3481,7 +3497,7 @@ let donMotorListo={},donMotorCargando=0,donAuraPiensa=false;
 function donMotorMsg(nivel){return{nivel,tiempoMs:DON_MOTOR_TOPE_MS,maxMuestras:DON_MOTOR_MUESTRAS,rule38:!!S.rule38,falta4:!!S.falta4}}
 function donMotorWorker(){try{if(!donMotorWk)donMotorWk=new Worker('motor/trabajador.js?v='+GAME_VERSION)}catch(e){donMotorWk=null}return donMotorWk}
 // V2.81 — ILUMINADO: LA MESA REACCIONA (solo celular y nivel 5; estilos `.ilu-amb`). Solo es visual: no cambia cómo juega Don ni lo que sabe.
-const ILU_DUR={captura:900,muchas:1800,caida:1900,limpia:2400,doble:2800,don:1700,donlimpia:2100,rondam:1400,rondad:1400,'38m':1700,'38d':1700,tandam:1700,tandad:1700};
+const ILU_DUR={espera1:2500,espera2:2300,espera3:2300,captura:900,muchas:1800,caida:1900,limpia:2400,doble:2800,don:1700,donlimpia:2100,rondam:1400,rondad:1400,'38m':1700,'38d':1700,tandam:1700,tandad:1700};
 const ILU_HEX='<polygon points="93,75 50,100 7,75 7,25 50,0 93,25"/>',ILU_CIRC='<path d="M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8"/><circle cx="98" cy="26" r="2.5"/><circle cx="56" cy="18" r="2"/>',
  ILU_CIRC_FX='<path class="c" pathLength="100" d="M4 60V30l12-12h40"/><path class="c" pathLength="100" d="M4 40V14q0-10 10-10h30"/><path d="M70 18h20l8 8" opacity=".6"/>';
 function iluAmb(){const a=iluCrear();return a&&getComputedStyle(a).display!=='none'?a:null}
@@ -3508,14 +3524,17 @@ function iluMedir(a){ // filo y alto según el tamaño actual de la mesa (cambia
   todo=`M${x1+R} ${y1}H${x2-R}${arc(x2,y1+R,1)}V${y2-R}${arc(x2-R,y2,1)}H${x1+R}${arc(x1,y2-R,1)}V${y1+R}${arc(x1+R,y1,1)}Z`;
  const sv=a.querySelector('.filo');sv.setAttribute('viewBox',`0 0 ${w} ${h}`);const ps=sv.querySelectorAll('path');
  ps[0].setAttribute('d',todo);ps[1].setAttribute('d',todo);ps[2].setAttribute('d',der);ps[3].setAttribute('d',izq);ps[4].setAttribute('d',der);ps[5].setAttribute('d',izq)}
+let iluEsperaN=0; // V2.82: mesa en espera — una escena suave cada 4,5 s mientras no empieza la partida (solo Iluminado y celular; sin sonido)
+function iluEspera(){try{if(S.started||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const a=iluAmb();if(!a||a._t)return;iluLanzar('espera'+(iluEsperaN++%3+1),null)}catch(e){}}
+setInterval(iluEspera,4500);
 function iluCalma(){const a=document.querySelector('.felt>.ilu-amb');if(a&&/\bfx-/.test(a.className)){a.classList.add('calma');a._cola=''}}
-function iluAnimo(){const a=iluCrear();if(!a)return;const p=S.score[0],d=S.score[1],v=!S.started?'':p>=30&&p>=d?'limite':p-d>=4?'gana':d-p>=4?'pierde':'';
+function iluAnimo(){const a=iluCrear();if(!a)return;if(S.started&&/\bfx-espera/.test(a.className)){clearTimeout(a._t);a._t=0;a.className='ilu-amb'}const p=S.score[0],d=S.score[1],v=!S.started?'':p>=30&&p>=d?'limite':p-d>=4?'gana':d-p>=4?'pierde':'';
  if((a.dataset.animo||'')!==v)a.dataset.animo=v}
 function iluLanzar(n,spot){const a=iluAmb();if(!a)return;iluMedir(a);clearTimeout(a._t);a.className='ilu-amb';
  if(spot){a.style.setProperty('--sx',spot.x+'px');a.style.setProperty('--sy',spot.y+'px');a.querySelectorAll('.ring').forEach(r=>{r.style.left=spot.x+'px';r.style.top=spot.y+'px'})}
  else{a.style.setProperty('--sx','50%');a.style.setProperty('--sy','55%');a.querySelectorAll('.ring').forEach(r=>{r.style.left='50%';r.style.top='50%'})}
  void a.offsetWidth;const suave=matchMedia('(prefers-reduced-motion: reduce)').matches;a.classList.add('fx-'+n);if(suave)a.classList.add('suave');
- a._t=setTimeout(()=>{a.className='ilu-amb';a._t=0;const c=a._cola;a._cola='';if(c)iluLanzar(c)},suave?1200:ILU_DUR[n]||1500);iluSonido(n)}
+ a._t=setTimeout(()=>{a.className='ilu-amb';a._t=0;const c=a._cola;a._cola='';if(c)iluLanzar(c)},suave?1200:ILU_DUR[n]||1500);if(!/^espera/.test(n))iluSonido(n)}
 function iluSpot(take){ // dónde estaba la primera carta levantada, en la mesa (antes de redibujar)
  try{const a=document.querySelector('.felt>.ilu-amb');if(!a||!take.length)return null;const f=a.parentNode,fr=f.getBoundingClientRect(),bw=parseFloat(getComputedStyle(f).borderTopWidth)||0;
   const e=document.querySelector(`#table .card[data-id="${take[0].id}"]`);if(!e)return null;const r=e.getBoundingClientRect();if(!r.width)return null;
