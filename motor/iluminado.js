@@ -15,7 +15,8 @@
   function crear(reglas, cfg = {}) {
     const budget = Number.isFinite(cfg.tiempoMs) ? Math.max(0, cfg.tiempoMs) : 1200;
     const search = engine.crear(reglas, {
-      reto: true, equity: true, pesoCarta: 0.85, pesoVictoria: 18, random: cfg.random
+      reto: true, equity: true, pesoCarta: 0.85, pesoVictoria: 18, random: cfg.random,
+      ...(cfg.maxMuestras ? {maxMuestras: cfg.maxMuestras} : {}) // V2.78: el juego le da más muestras cuando tiene hasta 5 s
     });
     const deckSize = reglas.makeDeck().length;
 
