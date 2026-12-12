@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CUARENTA · Don Barajón: el juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora.">
 <meta property="og:type" content="website"><meta property="og:title" content="CUARENTA · Don Barajón"><meta property="og:description" content="El juego de cartas ecuatoriano. Juega gratis contra Don Barajón desde el celular o la computadora."><meta property="og:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://gcobos79.github.io/Cuarenta/"><meta property="og:locale" content="es_EC">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.80</title>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CUARENTA · Don Barajón"><meta name="twitter:image" content="https://gcobos79.github.io/Cuarenta/og-image.png"><title>CUARENTA · Don Barajón V2.81</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=DM+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f0d;color:#f3ead9;font-family:"DM Sans",sans-serif}.scene{min-height:100vh;position:relative;background:#100f0d;overflow:hidden}.layout{position:relative;z-index:1}.top{justify-content:space-between}.scores{display:flex;gap:9px}.score{text-align:center;border:1px solid #a88754aa;background:#1a1712;border-radius:10px}.score label{display:block;font-size:9px;letter-spacing:2px;color:#bba27b}.score strong{font:700 31px "Barlow Condensed";color:#f4dfb4}.board{position:relative;border:9px solid #3b291e;border-radius:27px;background:linear-gradient(145deg,#17231d,#0c1511);box-shadow:0 25px 70px #000b,inset 0 0 0 1px #c19a5b66}.meta{display:flex;justify-content:space-between;color:#c5b28f;font-size:10px;letter-spacing:2px}.opponent{border-bottom:1px solid #bca16d33}.hand{display:flex;align-items:center;flex:1;min-height:86px;flex-wrap:wrap}.card{background:linear-gradient(135deg,#fffef9,#e8e0d1);border:1px solid #d2c7b5;border-radius:7px;color:#171717;box-shadow:0 6px 12px #0009;flex:none;font-family:Georgia,serif;cursor:pointer}.card.red{color:#bd2633}.card .idx{position:absolute;top:4px;left:5px;font-size:34px;line-height:29px;font-weight:bold}.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:47px}.card .bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}@media (hover:hover){.card:hover{transform:translateY(-6px)}}.back{cursor:default;background:repeating-linear-gradient(45deg,var(--rv-base) 0 5px,var(--rv-line) 5px 6px);border:3px solid var(--rv-border);display:grid;place-items:center;color:var(--rv-star)}.back:after{content:"✦";font-size:34px;border:1px solid var(--rv-star);width:54px;height:76px;display:grid;place-items:center}.felt{width:100%;box-sizing:border-box;background:radial-gradient(ellipse,#246b4c,#15513a 58%,#0c3929);border:8px solid #65462f;box-shadow:inset 0 0 40px #061d14aa,0 9px 22px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center}.felt label{font:600 9px "Barlow Condensed";letter-spacing:5px;color:#d9cba8a0;margin-bottom:8px}.table{display:flex;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;align-items:center;box-sizing:border-box}.footer{border-top:1px solid #bca16d33;color:#d7c5a4;font-size:12px}.btn{border:1px solid #b99762;background:#b99157;color:#17120c;padding:9px 13px;border-radius:7px;font-weight:800;letter-spacing:1px;font-size:10px;cursor:pointer}.btn.secondary{background:#171b17;color:#d9c69f}.btn:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(460px,95vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:30px;text-align:center;box-shadow:0 25px 90px #000c}.dialog h2{font:800 48px "Barlow Condensed";letter-spacing:6px;color:#ecd09c;margin:7px}.dialog p{color:#cbbd9f;font-size:13px}.dialog select{width:100%;margin:12px 0;padding:11px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b}.dialog button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;font-weight:800;cursor:pointer}.hidden{display:none!important}.toast.warning{background:#fff0e8;color:#6f170d;border:2px solid #b83b2c;max-height:38vh;overflow:auto;white-space:pre-line;text-align:left;line-height:1.45}.toast{position:fixed;z-index:15;top:18px;left:50%;transform:translateX(-50%);padding:13px 22px;border:2px solid #16110c;border-radius:12px;background:#f5ead4;color:#21180f;font-weight:800;box-shadow:4px 6px 0 #0008;text-align:center;max-width:90vw}.points{position:fixed;z-index:16;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px "Barlow Condensed";color:#ffe4a8;text-shadow:0 0 18px #e6a94e,0 4px 8px #000;animation:pop .95s ease-out forwards}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.choice{display:grid;margin:14px 0}.choice button{padding:10px;background:#e7d8b9;border:0;border-radius:7px;cursor:pointer}
@@ -1271,6 +1271,121 @@ html[data-nivel="5"] body .footer-actions .tg,html[data-nivel="5"] body #modeBtn
 html[data-nivel="5"] body #modeBtn{box-shadow:0 0 8px 1px #3f9c8b4d!important}
 html[data-nivel="5"] body #beginGame{box-shadow:0 0 10px #3f9c8b40,inset 0 0 0 1px #3f9c8b1f!important}
 html[data-nivel="5"] body #modeBtn::after,html[data-nivel="5"] body #beginGame::after{background:conic-gradient(from var(--luz-giro),transparent 0deg,transparent 230deg,#7fe0cc33 270deg,#7fe0cccc 325deg,#e8fffa 356deg,transparent 360deg)!important;filter:drop-shadow(0 0 4px #7fe0cc) drop-shadow(0 0 8px #7fe0cc99)!important}
+/* V2.81 — ILUMINADO: LA MESA REACCIONA (solo celular, solo nivel 5; pedido del dueño). Una capa encima del tapete y debajo de las cartas (`.ilu-amb`, la arma `iluAmb()`; la dispara `iluJugada()`/`iluEvento()`).
+   Rejilla de luz, emblema hexagonal, circuitos de las esquinas y filo de neón. La luz del filo BAJA hacia el jugador si la jugada es suya y SUBE hacia Don si es de Don.
+   Jugadas del jugador = Don se enoja (ámbar / rojo, golpe hexagonal, glitch); jugadas de Don = satisfacción (cian / blanco, el emblema gira y encaja). Marcador: solo tinte quieto del filo y las esquinas.
+   Efectos de 0,9 a 2,8 s; en reposo nada se mueve ni gasta (sin animaciones infinitas; solo transform/opacity; sin filtros ni sombras animadas). Al tocar una carta propia se apaga en 0,2 s. Con «reducir movimiento», solo un brillo suave del filo. */
+.ilu-amb{display:none}
+@media (max-width:600px) and (pointer:coarse){
+html[data-nivel="5"] .ilu-amb{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;contain:layout;
+ --m:#5fcfb8;--fx:#ffb547;--ang:#ffb547;--ang2:#ff5a3c;--sat:#9ffbe6}
+.ilu-amb .in{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.ilu-amb .grid,.ilu-amb .hot{position:absolute;left:0;right:0;top:0;height:var(--h,280px);background:linear-gradient(var(--c) 0 1px,#0000 1px) 0 0/22px 22px,linear-gradient(90deg,var(--c) 0 1px,#0000 1px) 0 0/22px 22px}
+.ilu-amb .grid{--c:var(--fx);opacity:0;-webkit-mask:radial-gradient(ellipse 75% 70% at 50% 55%,#000 30%,#0000 100%);mask:radial-gradient(ellipse 75% 70% at 50% 55%,#000 30%,#0000 100%)}
+.ilu-amb .band{position:absolute;left:0;right:0;top:0;height:64px;overflow:hidden;opacity:0}
+.ilu-amb .band .hot{--c:var(--fx);opacity:.75}
+.ilu-amb .band:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000,var(--fx) 50%,#0000);opacity:.22}
+.ilu-amb .emb{position:absolute;left:50%;top:50%;width:min(62%,300px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0}
+.ilu-amb .emb *{transform-box:fill-box;transform-origin:center}
+.ilu-amb .ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0}
+.ilu-amb .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at var(--sx,50%) var(--sy,55%),var(--fx) 0,#0000 65%)}
+.ilu-amb .gl{position:absolute;left:-10px;right:-10px;height:9px;opacity:0;background:linear-gradient(90deg,#0000,var(--fx) 15%,#0000 30%,var(--fx) 55%,#0000 62%,var(--fx) 85%,#0000)}
+.ilu-amb .g1{top:22%}.ilu-amb .g2{top:46%;height:5px}.ilu-amb .g3{top:70%;height:12px}
+.ilu-amb .circ{position:absolute;width:64px;height:64px;opacity:0}
+.ilu-amb .tl{left:6px;top:6px}.ilu-amb .br{right:6px;bottom:6px;transform:rotate(180deg)}
+.ilu-amb .circ.fx{stroke:var(--fx)}.ilu-amb .circ .c{stroke-dasharray:30 200;stroke-dashoffset:30}
+.ilu-amb .circ.ani{stroke:var(--m);transition:opacity 1.2s,stroke 1.2s}
+.ilu-amb .filo{position:absolute;inset:calc(var(--bw,7px) * -1);width:calc(100% + var(--bw,7px) * 2);height:calc(100% + var(--bw,7px) * 2);overflow:visible}
+.ilu-amb .filo path{fill:none;stroke-linecap:round;opacity:0}
+.ilu-amb .filo .tint{stroke:var(--m);stroke-width:2;transition:opacity 1.2s,stroke 1.2s}
+.ilu-amb .filo .all{stroke:var(--fx);stroke-width:3}
+.ilu-amb .filo .run{stroke:var(--fx);stroke-width:2.6;stroke-dasharray:16 300;stroke-dashoffset:16}
+.ilu-amb .filo .run.halo{stroke-width:9;stroke-opacity:.3;stroke-dasharray:22 300}
+/* tinte quieto según el marcador */
+html[data-nivel="5"] .ilu-amb[data-animo="gana"]{--m:#ffb547}html[data-nivel="5"] .ilu-amb[data-animo="pierde"]{--m:#7fe9ff}html[data-nivel="5"] .ilu-amb[data-animo="limite"]{--m:#ff6a3d}
+.ilu-amb[data-animo="gana"] .circ.ani,.ilu-amb[data-animo="pierde"] .circ.ani{opacity:.45}
+.ilu-amb[data-animo="limite"] .circ.ani{opacity:.75}
+.ilu-amb[data-animo="gana"] .filo .tint{opacity:.35}.ilu-amb[data-animo="pierde"] .filo .tint{opacity:.3}.ilu-amb[data-animo="limite"] .filo .tint{opacity:.55}
+/* apagar rápido al tocar una carta */
+.ilu-amb.calma .in,.ilu-amb.calma .ring,.ilu-amb.calma .filo .all,.ilu-amb.calma .filo .run{opacity:0!important;transition:opacity .2s}
+/* colores por efecto */
+html[data-nivel="5"] .ilu-amb.fx-doble,html[data-nivel="5"] .ilu-amb.fx-38m{--fx:var(--ang2)}
+html[data-nivel="5"] .ilu-amb.fx-don,html[data-nivel="5"] .ilu-amb.fx-donlimpia,html[data-nivel="5"] .ilu-amb.fx-rondad,html[data-nivel="5"] .ilu-amb.fx-38d,html[data-nivel="5"] .ilu-amb.fx-tandad{--fx:var(--sat)}
+/* onda hexagonal */
+.fx-captura .ring.r1{--rs:1.4;--ro:.55;animation:iluRing .9s ease-out forwards}
+.fx-caida .ring.r1,.fx-doble .ring.r1{animation:iluRing 1.1s ease-out forwards}
+.fx-caida .ring.r2,.fx-doble .ring.r2{animation:iluRing 1.1s .22s ease-out forwards}
+@keyframes iluRing{0%{transform:scale(.25);opacity:var(--ro,.95)}100%{transform:scale(var(--rs,3.2));opacity:0}}
+/* destellos: máx. 2 por efecto, separados (nunca más de 3 por segundo) */
+.fx-caida .flash{animation:iluFlash .45s ease-out}
+.fx-doble .flash{animation:iluFlash .45s ease-out,iluFlash .45s .9s ease-out}
+.fx-don .flash,.fx-donlimpia .flash{animation:iluFlash .6s .55s ease-out}
+@keyframes iluFlash{0%{opacity:0}25%{opacity:.32}100%{opacity:0}}
+/* glitch: Don se enoja */
+.fx-muchas .gl{animation:iluGl .5s 1s steps(1) forwards}
+.fx-caida .gl,.fx-limpia .gl{animation:iluGl .7s .35s steps(1) forwards}
+.fx-doble .gl{animation:iluGl 1.1s .3s steps(1) forwards}
+.fx-caida .g2,.fx-doble .g2{animation-delay:.42s}
+@keyframes iluGl{0%{opacity:.9;transform:translateX(-14px)}15%{opacity:0}30%{opacity:.8;transform:translateX(18px)}45%{opacity:.25;transform:translateX(-6px)}60%{opacity:.9;transform:translateX(9px)}80%,100%{opacity:0}}
+/* emblema */
+.fx-captura .emb{animation:iluEmbS .9s ease-out}
+.fx-muchas .emb,.fx-caida .emb,.fx-limpia .emb,.fx-doble .emb{animation:iluEmbA 1.8s ease-out}
+.fx-don .emb,.fx-donlimpia .emb{animation:iluEmbD 1.7s ease-out}
+@keyframes iluEmbS{0%,100%{opacity:0}30%{opacity:.35}}
+@keyframes iluEmbA{0%{opacity:0}12%{opacity:.95}20%{opacity:.5}28%{opacity:.9}100%{opacity:0}}
+@keyframes iluEmbD{0%{opacity:0}35%{opacity:.9}70%{opacity:.75}100%{opacity:0}}
+.fx-caida .emb .hexC,.fx-doble .emb .hexC,.fx-muchas .emb .hexC{animation:iluJit .6s .2s steps(2)}
+@keyframes iluJit{0%{transform:translate(3px,0) rotate(4deg)}25%{transform:translate(-4px,1px) rotate(-5deg)}50%{transform:translate(2px,-1px)}75%{transform:translate(-2px,0) rotate(3deg)}100%{transform:none}}
+.fx-don .emb .hexB,.fx-donlimpia .emb .hexB{animation:iluGira 1.3s cubic-bezier(.6,0,.2,1)}
+.fx-don .emb .hexC,.fx-donlimpia .emb .hexC{animation:iluGiraR 1.3s cubic-bezier(.6,0,.2,1)}
+@keyframes iluGira{to{transform:rotate(60deg)}}
+@keyframes iluGiraR{to{transform:rotate(-60deg)}}
+.fx-limpia .emb .ray,.fx-doble .emb .ray{animation:iluRompe 1.5s .3s ease-in-out}
+@keyframes iluRompe{0%,100%{transform:none}35%,55%{transform:translate(var(--dx),var(--dy));opacity:.35}}
+.fx-donlimpia .emb .ray{animation:iluDibuja 1.2s ease-out}
+@keyframes iluDibuja{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* barrido de rejilla: del jugador hacia Don (abajo→arriba) o de Don hacia el jugador */
+.fx-muchas .band,.fx-limpia .band,.fx-doble .band,.fx-tandam .band{animation:iluBandUp 1.2s .35s ease-in-out}
+.fx-muchas .band .hot,.fx-limpia .band .hot,.fx-doble .band .hot,.fx-tandam .band .hot{animation:iluHotUp 1.2s .35s ease-in-out}
+.fx-donlimpia .band,.fx-tandad .band{animation:iluBandDn 1.1s .45s ease-in-out}
+.fx-donlimpia .band .hot,.fx-tandad .band .hot{animation:iluHotDn 1.1s .45s ease-in-out}
+@keyframes iluBandUp{0%{opacity:1;transform:translateY(var(--h,280px))}90%{opacity:1}100%{opacity:0;transform:translateY(-64px)}}
+@keyframes iluHotUp{0%{transform:translateY(calc(var(--h,280px) * -1))}100%{transform:translateY(64px)}}
+@keyframes iluBandDn{0%{opacity:1;transform:translateY(-64px)}90%{opacity:1}100%{opacity:0;transform:translateY(var(--h,280px))}}
+@keyframes iluHotDn{0%{transform:translateY(64px)}100%{transform:translateY(calc(var(--h,280px) * -1))}}
+/* rejilla: aparece solo durante los efectos */
+.fx-muchas .grid,.fx-tandam .grid,.fx-tandad .grid{animation:iluGrid 1.6s ease-out}
+.fx-limpia .grid,.fx-doble .grid{animation:iluApagon 2.2s ease-in-out}
+.fx-don .grid{animation:iluGrid 1.6s ease-out}
+.fx-donlimpia .grid{animation:iluGrid 2s ease-out}
+@keyframes iluGrid{0%,100%{opacity:0}35%{opacity:.34}}
+@keyframes iluApagon{0%{opacity:.3}20%,45%{opacity:0}75%{opacity:.3}100%{opacity:0}}
+/* motos de luz en el filo */
+.fx-muchas .filo .run,.fx-limpia .filo .run,.fx-doble .filo .run,.fx-rondam .filo .run{animation:iluRunMi 1s .3s cubic-bezier(.4,0,.2,1)}
+.fx-don .filo .run,.fx-donlimpia .filo .run,.fx-rondad .filo .run{animation:iluRunDon 1s .1s cubic-bezier(.4,0,.2,1)}
+@keyframes iluRunMi{0%{stroke-dashoffset:16;opacity:1}90%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes iluRunDon{0%{stroke-dashoffset:-100;opacity:1}90%{opacity:1}100%{stroke-dashoffset:16;opacity:0}}
+.fx-caida .filo .all{animation:iluFiloA 1.2s .1s ease-out}
+.fx-limpia .filo .all{animation:iluFiloA 1s 1.4s ease-out}
+.fx-doble .filo .all{animation:iluParpadeo 1.6s .1s steps(1)}
+.fx-don .filo .all,.fx-donlimpia .filo .all{animation:iluFiloD 1s .9s ease-out}
+.fx-38m .filo .all,.fx-38d .filo .all{animation:iluFiloD 1.4s ease-in-out}
+@keyframes iluFiloA{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+@keyframes iluFiloD{0%{opacity:0}30%{opacity:.75}100%{opacity:0}}
+@keyframes iluParpadeo{0%{opacity:.9}12%{opacity:.1}25%{opacity:.8}40%{opacity:0}55%{opacity:.6}70%{opacity:0}85%{opacity:.4}100%{opacity:0}}
+/* circuitos de las esquinas: pulso de datos */
+.fx-don .circ.fx,.fx-donlimpia .circ.fx,.fx-muchas .circ.fx,.fx-limpia .circ.fx,.fx-doble .circ.fx,.fx-rondam .circ.fx,.fx-rondad .circ.fx,.fx-38m .circ.fx,.fx-38d .circ.fx{animation:iluCOn 1.4s .2s ease-out}
+.fx-don .circ .c,.fx-donlimpia .circ .c,.fx-muchas .circ .c,.fx-limpia .circ .c,.fx-doble .circ .c,.fx-rondam .circ .c,.fx-rondad .circ .c,.fx-38m .circ .c,.fx-38d .circ .c{animation:iluCRun 1.2s .2s ease-out}
+.fx-38m .circ.fx,.fx-38d .circ.fx{animation:iluC38 1.6s steps(1)}
+@keyframes iluCOn{0%,100%{opacity:0}20%,70%{opacity:1}}
+@keyframes iluCRun{to{stroke-dashoffset:-170}}
+@keyframes iluC38{0%{opacity:1}20%{opacity:0}40%{opacity:1}60%,100%{opacity:0}}
+}
+@media (max-width:600px) and (pointer:coarse) and (prefers-reduced-motion:reduce){
+.ilu-amb *{animation:none!important}
+html[data-nivel="5"] .ilu-amb .filo .all{transition:opacity .4s}
+html[data-nivel="5"] .ilu-amb.suave .filo .all{opacity:.6}
+}
 /* V2.78 — EFECTO EN EL MARCO DE LA MESA mientras se carga la red de Iluminado/Mítico o mientras Don piensa más de 1,5 s (`.don-aura`, la pone `donAuraPintar()`):
    dos luces de neón con estela dan vueltas rápido al filo, el halo late y, al cargar, una placa sobre el filo de abajo dice «DON BARAJÓN DESPIERTA…». Al terminar, un destello recorre todo el filo. */
 .don-aura{position:absolute;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s ease;--neon-a:#c9973f;--neon-b:#ffe3a3}
@@ -1791,7 +1906,7 @@ var metaQ=[],metaBusy=false,metaSkip=false;
 // las 40 imágenes de las caras se descargan en segundo plano para que no parpadeen al salir
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} // V1.03.130: las 40 caras se guardan en el teléfono (sw.js)
 try{const precargar=()=>{const R=['A','2','3','4','5','6','7','J','Q','K'];for(let s=0;s<4;s++)R.forEach(r=>{const i=new Image();i.src='cartas/'+r+'.'+s+'.webp'})};(window.requestIdleCallback||(f=>setTimeout(f,800)))(precargar)}catch(e){}
-const GAME_VERSION='V2.80'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
+const GAME_VERSION='V2.81'; // V2.63: un solo número para todo el juego (Solo y Amigos, mismo que VERSION de amigos/mesa.js); debe coincidir con el título de la página; cada publicación sube el último número (V2.64, V2.65…)
 let gameSession=0;
 let ADMIN_PRUEBAS_ON=false; // V1.03.43: la prueba de galardones (solo administrador) queda oculta; el código se conserva y se activa con ADMIN_PRUEBAS_ON=true
 let S={deck:[],hands:[[],[]],table:[],captured:[[],[]],score:[0,0],dealer:1,turn:0,section:1,mode:'assisted',started:false,lastPlayed:null,rounda:[false,false],rondaClaimed:[false,false],rondaVal:[null,null],rondaFall:[false,false],s1Captured:[false,false],pending:null,cycleNo:1,busy:false,paused:false,aiLevel:1,firstPlayer:0};
@@ -2726,7 +2841,7 @@ function renderStarsMeter(){try{const el=document.getElementById('starsMeter');i
 // V1.03.50: botón AMIGOS (destino). Solo lo ve el supervisor por ahora y se bloquea durante una partida
 function syncModeBtn(){const b=document.getElementById('modeBtn');if(!b)return;b.hidden=false;b.disabled=!!S.started} // V1.03.51: el botón AMIGOS lo ve todo el mundo (antes solo el supervisor)
 function syncMainBtn(){renderStarsMeter();try{renderAsMesa()}catch(e){}try{colocarFlechas()}catch(e){}syncModeBtn();const b=document.getElementById('beginGame');if(!b)return;const v=document.getElementById('victory'),jugando=!!S.started&&(!v||v.classList.contains('hidden'));let cerrado=false;try{cerrado=!jugando&&nivelCerradoVista(Number(document.getElementById('aiLevel').value)||1)}catch(e){}const txt=jugando?'TERMINAR PARTIDA':(cerrado?'🔒 Bloqueado':'COMENZAR');if(b.textContent!==txt)b.textContent=txt;b.classList.toggle('is-end',jugando);b.classList.toggle('bloqueado',cerrado);document.body.classList.toggle('nivel-cerrado',cerrado)} /* V1.03.99: nivel cerrado = solo se mira */
-function render(){ syncMainBtn(); $('#score0').textContent=pad2(S.score[0]);$('#score1').textContent=pad2(S.score[1]);$('#cards0').textContent=pad2(S.captured[0].length);$('#cards1').textContent=pad2(S.captured[1].length);
+function render(){ syncMainBtn();if(document.documentElement.getAttribute('data-nivel')==='5')try{iluAnimo()}catch(e){} $('#score0').textContent=pad2(S.score[0]);$('#score1').textContent=pad2(S.score[1]);$('#cards0').textContent=pad2(S.captured[0].length);$('#cards1').textContent=pad2(S.captured[1].length);
  [0,1].forEach(p=>{const pile=$('#pile'+p);if(pile){pile.innerHTML=`<span class="capture-card" aria-label="Cartas capturadas"><b>${S.captured[p].length}</b></span>`;}});$('#round').textContent=`TANDA ${S.cycleNo} · SECCIÓN ${S.section} DE 4`;$('#turn').textContent=S.turn===0?'TU TURNO':'DON BARAJÓN PIENSA';$('#hand0').innerHTML=S.hands[0].map(c=>card(c)).join('');$('#hand1').innerHTML=S.hands[1].map(()=>card(null,true)).join('');$('#table').innerHTML=S.table.map(c=>card(c)).join('');$('#hand0').querySelectorAll('[data-id]').forEach(x=>x.onclick=()=>play(0,x.dataset.id));const rondaAvailable=!!S.rounda[0]&&!S.rondaClaimed[0]&&S.hands[0].length===5&&S.turn===0&&!rule38At38(0);$('#claimRonda').disabled=!rondaAvailable;$('#claimRonda').classList.toggle('ronda-alert',rondaAvailable);$('#endGame').disabled=!S.started;}
 function combos(a,k,start=0,cur=[],out=[]){if(cur.length===k){out.push([...cur]);return out}for(let i=start;i<=a.length-(k-cur.length);i++){cur.push(a[i]);combos(a,k,i+1,cur,out);cur.pop()}return out}
 function expandCapture(base,c,table){
@@ -2792,6 +2907,7 @@ function rule38Blocked(p,pts,src){ // aviso: con 38 esos puntos no se suman
 }
 function rule38After(p,before){ // aviso al quedar justo en 38
  if(!(rule38On()&&before<38&&S.score[p]===38))return;
+ iluEvento('38',p); // V2.81: la mesa de Iluminado avisa el 38
  appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\n38 QUE NO JUEGAN\n${rule38Who(p)} llegó a 38: ahora solo una caída le da la victoria.`,'',S.section,S.cycleNo);
  if(!donPersonality){natSay(natAt38Text(p));return}
  toast(p===0?'¡Llegaste a 38! Con «38 que no juegan», ahora solo una caída te da la victoria. Limpia, ronda y conteo ya no suman.':'Don Barajón llegó a 38: ahora solo gana con una caída.',7500);
@@ -2861,7 +2977,7 @@ async function prepareReadyHand(){
  render();
  const four=hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));
  if(four!==-1){S.started=true;lockSetup(true);$('#endGame').disabled=false;finish(four,'¡CUATRO CARTAS IGUALES!');return false;}
- if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);}
+ if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;iluEvento('ronda',1);rule38After(1,before[1]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);}
  else if(first===0&&S.rounda[0])say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.');
  return true;
 }
@@ -2947,7 +3063,7 @@ function terminateGame(){
 }
 
 function dealSection(){if(S.section===1)donTandaNueva(); /* V1.03.169 */if(!donPersonality&&!(S.cycleNo===1&&S.section===1))natSay(natSectionText());appendCycleSectionMarkers(S.cycleNo,S.section);try{evIniciarSeccion()}catch(e){}if(S.section===1)S.s1Captured=[false,false]; // V1.03: para «4 de falta»
-let first=1-S.dealer;const ra=S.cambio?S.dealer:first;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[ra].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[1-ra].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.161: con «las de Don» se intercambian los dos bloques; el mazo no cambia */ /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;rule38After(1,before[1]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
+let first=1-S.dealer;const ra=S.cambio?S.dealer:first;S.hands=[[],[]];for(let i=0;i<5;i++)S.hands[ra].push(S.deck.shift());for(let i=0;i<5;i++)S.hands[1-ra].push(S.deck.shift());try{adjuntaMano()}catch(e){} /* V1.03.161: con «las de Don» se intercambian los dos bloques; el mazo no cambia */ /* V1.03.97: primero las 5 cartas seguidas del que comienza y luego las 5 de quien reparte (antes, de una en una) */ordenaMano(S.hands[0]);S.turn=first;S.lastPlayed=null;donSecHist=[];S.rondaClaimed=[false,false];S.rondaFall=[false,false];S.rondaVal=S.hands.map(rondaValueOfHand);S.rounda=S.hands.map(h=>h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})&&Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===3));let four=S.hands.findIndex(h=>Object.values(h.reduce((m,c)=>(m[c.value]=(m[c.value]||0)+1,m),{})).some(n=>n===4));render();if(four!==-1){finish(four,'¡CUATRO CARTAS IGUALES!');return}say('Cartas repartidas');if(S.rounda[1]&&donShouldClaimRonda()){const before=[...S.score];S.rondaClaimed[1]=true;S.score[1]+=2;iluEvento('ronda',1);rule38After(1,before[1]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\nDON BARAJÓN CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(1,2);render();say('Don Barajón tiene ronda y reclama 2 puntos.');donRondaSay(1);if(S.score[1]>=40){finish(1,'RONDA');return;}}else if(S.rounda[0]){if(rule38At38(0)){rule38Blocked(0,2,'ronda');say('Tienes ronda, pero con 38 no suma puntos: necesitas una caída para ganar.')}else say('Tienes ronda. Puedes reclamar 2 puntos antes de jugar.')}if(S.turn===1){const session=gameSession;setTimeout(()=>{if(session===gameSession)aiTurn()},1800)}}
 function miniCard(c){
  return `<div class="card ${c.color}${isFace(c)?' figcard':''} foto" style="--foto:url(cartas/${c.id}.webp)"><span class="idx"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span>${pipOrFig(c)}<span class="idx bottom"><b class="rk">${c.rank}</b><i class="st">${c.suit}</i></span></div>`;
 }
@@ -3267,7 +3383,9 @@ async function commit(p,c,take,choiceAudit=null){
  if(take.length&&S.section===1&&S.s1Captured)S.s1Captured[p]=true; // V1.03: quién levantó cartas en la primera mano
  if(caida&&S.rondaClaimed[1-p]&&S.rondaVal&&S.rondaVal[1-p]===c.value)S.rondaFall[p]=true; // V1.03: caída sobre una carta de la ronda reclamada
  S.turn=1-p;
+ const iluPos=iluSpot(take); // V2.81: dónde estaba la carta levantada (Iluminado)
  render();
+ iluJugada(p,take,caida,limpia,iluPos); // V2.81: la mesa de Iluminado reacciona a la jugada
  const issues=validateCompletedMove(p,c,take,handBefore,tableBefore,scoreBefore,capturedBefore,previous,caida,limpia,pts);
  let detail=moveDetail(p,c,take,caida,limpia,pts,S.table);
  if(choiceAudit&&choiceAudit.options?.length>1){
@@ -3362,6 +3480,75 @@ const DON_MOTOR_TOPE_MS=5000,DON_MOTOR_MUESTRAS=2000;
 let donMotorListo={},donMotorCargando=0,donAuraPiensa=false;
 function donMotorMsg(nivel){return{nivel,tiempoMs:DON_MOTOR_TOPE_MS,maxMuestras:DON_MOTOR_MUESTRAS,rule38:!!S.rule38,falta4:!!S.falta4}}
 function donMotorWorker(){try{if(!donMotorWk)donMotorWk=new Worker('motor/trabajador.js?v='+GAME_VERSION)}catch(e){donMotorWk=null}return donMotorWk}
+// V2.81 — ILUMINADO: LA MESA REACCIONA (solo celular y nivel 5; estilos `.ilu-amb`). Solo es visual: no cambia cómo juega Don ni lo que sabe.
+const ILU_DUR={captura:900,muchas:1800,caida:1900,limpia:2400,doble:2800,don:1700,donlimpia:2100,rondam:1400,rondad:1400,'38m':1700,'38d':1700,tandam:1700,tandad:1700};
+const ILU_HEX='<polygon points="93,75 50,100 7,75 7,25 50,0 93,25"/>',ILU_CIRC='<path d="M4 40V14q0-10 10-10h30M4 60V30l12-12h40M20 4v8M70 18h20l8 8"/><circle cx="98" cy="26" r="2.5"/><circle cx="56" cy="18" r="2"/>',
+ ILU_CIRC_FX='<path class="c" pathLength="100" d="M4 60V30l12-12h40"/><path class="c" pathLength="100" d="M4 40V14q0-10 10-10h30"/><path d="M70 18h20l8 8" opacity=".6"/>';
+function iluAmb(){const a=iluCrear();return a&&getComputedStyle(a).display!=='none'?a:null}
+function iluCrear(){if(document.documentElement.getAttribute('data-nivel')!=='5')return null;const f=document.querySelector('.felt');if(!f)return null;let a=f.querySelector(':scope>.ilu-amb');
+ if(!a){a=document.createElement('div');a.className='ilu-amb';a.setAttribute('aria-hidden','true');
+  const ray=(x1,y1,x2,y2,dx,dy)=>`<line class="ray" pathLength="100" stroke-dasharray="100" style="--dx:${dx}px;--dy:${dy}px" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  a.innerHTML='<div class="in"><div class="grid"></div><div class="band"><div class="hot"></div></div>'
+   +'<svg class="circ tl ani" viewBox="0 0 120 120" fill="none" stroke-width="2.2">'+ILU_CIRC+'</svg><svg class="circ br ani" viewBox="0 0 120 120" fill="none" stroke-width="2.2">'+ILU_CIRC+'</svg>'
+   +'<svg class="circ tl fx" viewBox="0 0 120 120" fill="none" stroke-width="3">'+ILU_CIRC_FX+'</svg><svg class="circ br fx" viewBox="0 0 120 120" fill="none" stroke-width="3">'+ILU_CIRC_FX+'</svg>'
+   +'<svg class="emb" viewBox="0 0 200 200" fill="none" stroke="var(--fx)" stroke-width="2.2" stroke-linecap="round"><polygon points="176.2,144 100,188 23.8,144 23.8,56 100,12 176.2,56" opacity=".55"/>'
+   +'<g class="hexB"><polygon points="164,100 132,155.4 68,155.4 36,100 68,44.6 132,44.6"/></g><g class="hexC"><polygon points="134.6,120 100,140 65.4,120 65.4,80 100,60 134.6,80" stroke-width="3"/></g>'
+   +ray(134.6,120,100,188,10,20)+ray(100,140,23.8,144,-22,4)+ray(65.4,120,23.8,56,-12,-16)+ray(65.4,80,100,12,-8,-22)+ray(100,60,176.2,56,22,-4)+ray(134.6,80,176.2,144,12,16)+'</svg>'
+   +'<div class="gl g1"></div><div class="gl g2"></div><div class="gl g3"></div><div class="flash"></div></div>'
+   +'<svg class="ring r1" viewBox="0 0 100 100" fill="none" stroke="var(--fx)" stroke-width="2.4">'+ILU_HEX+'</svg><svg class="ring r2" viewBox="0 0 100 100" fill="none" stroke="var(--fx)" stroke-width="1.6">'+ILU_HEX+'</svg>'
+   +'<svg class="filo" fill="none"><path class="tint"/><path class="all"/><path class="run halo" pathLength="100"/><path class="run halo" pathLength="100"/><path class="run core" pathLength="100"/><path class="run core" pathLength="100"/></svg>';
+  f.insertBefore(a,f.firstChild)}
+ return a}
+function iluMedir(a){ // filo y alto según el tamaño actual de la mesa (cambia con la pantalla)
+ const f=a.parentNode,cs=getComputedStyle(f),bw=parseFloat(cs.borderTopWidth)||0,w=f.clientWidth+2*bw,h=f.clientHeight+2*bw,k=a.dataset.med,m=w+'x'+h+'x'+bw;
+ a.style.setProperty('--h',f.clientHeight+'px');if(k===m)return;a.dataset.med=m;a.style.setProperty('--bw',bw+'px');
+ const i=bw/2,R=Math.max(4,Math.min((parseFloat(cs.borderTopLeftRadius)||40)-i,(w-bw)/2,(h-bw)/2)),cx=w/2,x1=i,x2=w-i,y1=i,y2=h-i,
+  arc=(x,y,sw)=>`A${R} ${R} 0 0 ${sw} ${x} ${y}`,
+  der=`M${cx} ${y1}H${x2-R}${arc(x2,y1+R,1)}V${y2-R}${arc(x2-R,y2,1)}H${cx}`,izq=`M${cx} ${y1}H${x1+R}${arc(x1,y1+R,0)}V${y2-R}${arc(x1+R,y2,0)}H${cx}`,
+  todo=`M${x1+R} ${y1}H${x2-R}${arc(x2,y1+R,1)}V${y2-R}${arc(x2-R,y2,1)}H${x1+R}${arc(x1,y2-R,1)}V${y1+R}${arc(x1+R,y1,1)}Z`;
+ const sv=a.querySelector('.filo');sv.setAttribute('viewBox',`0 0 ${w} ${h}`);const ps=sv.querySelectorAll('path');
+ ps[0].setAttribute('d',todo);ps[1].setAttribute('d',todo);ps[2].setAttribute('d',der);ps[3].setAttribute('d',izq);ps[4].setAttribute('d',der);ps[5].setAttribute('d',izq)}
+function iluCalma(){const a=document.querySelector('.felt>.ilu-amb');if(a&&/\bfx-/.test(a.className)){a.classList.add('calma');a._cola=''}}
+function iluAnimo(){const a=iluCrear();if(!a)return;const p=S.score[0],d=S.score[1],v=!S.started?'':p>=30&&p>=d?'limite':p-d>=4?'gana':d-p>=4?'pierde':'';
+ if((a.dataset.animo||'')!==v)a.dataset.animo=v}
+function iluLanzar(n,spot){const a=iluAmb();if(!a)return;iluMedir(a);clearTimeout(a._t);a.className='ilu-amb';
+ if(spot){a.style.setProperty('--sx',spot.x+'px');a.style.setProperty('--sy',spot.y+'px');a.querySelectorAll('.ring').forEach(r=>{r.style.left=spot.x+'px';r.style.top=spot.y+'px'})}
+ else{a.style.setProperty('--sx','50%');a.style.setProperty('--sy','55%');a.querySelectorAll('.ring').forEach(r=>{r.style.left='50%';r.style.top='50%'})}
+ void a.offsetWidth;const suave=matchMedia('(prefers-reduced-motion: reduce)').matches;a.classList.add('fx-'+n);if(suave)a.classList.add('suave');
+ a._t=setTimeout(()=>{a.className='ilu-amb';a._t=0;const c=a._cola;a._cola='';if(c)iluLanzar(c)},suave?1200:ILU_DUR[n]||1500);iluSonido(n)}
+function iluSpot(take){ // dónde estaba la primera carta levantada, en la mesa (antes de redibujar)
+ try{const a=document.querySelector('.felt>.ilu-amb');if(!a||!take.length)return null;const f=a.parentNode,fr=f.getBoundingClientRect(),bw=parseFloat(getComputedStyle(f).borderTopWidth)||0;
+  const e=document.querySelector(`#table .card[data-id="${take[0].id}"]`);if(!e)return null;const r=e.getBoundingClientRect();if(!r.width)return null;
+  return {x:Math.round(r.left+r.width/2-fr.left-bw),y:Math.round(r.top+r.height/2-fr.top-bw)}}catch(e){return null}}
+function iluJugada(p,take,caida,limpia,spot){try{iluAnimo();if(!S.started)return;const n=take.length;let fx='';
+ if(p===0)fx=caida&&limpia?'doble':caida?'caida':limpia?'limpia':n>=3?'muchas':n?'captura':'';
+ else fx=limpia?'donlimpia':(caida||n>=3)?'don':'';
+ if(fx)iluLanzar(fx,spot)}catch(e){}} // «muchas» = 4 cartas o más al montón (3 de la mesa + la propia)
+function iluEvento(tipo,p){setTimeout(()=>{try{iluAnimo();if(!S.started)return;const a=iluAmb(),n=tipo+(p===0?'m':'d');if(!a)return;if(a._t)a._cola=n;else iluLanzar(n)}catch(e){}},0)} // si hay un efecto en curso (p. ej. la jugada que llevó a 38), espera a que termine
+document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('#hand0'))iluCalma()},{passive:true,capture:true}); // al tocar una carta propia, la mesa se calma
+function iluSonido(n){ // sonidos cortos y suaves, con el mismo interruptor que el sonido de las cartas
+ if(!cardSoundOn||!audioCtx||audioCtx.state!=='running')return;
+ try{const t0=audioCtx.currentTime+.02,out=audioCtx.createGain();out.gain.value=.5;out.connect(audioCtx.destination);
+  const tono=(tipo,f1,f2,ini,dur,vol)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=t0+ini;o.type=tipo;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)};
+  const ruido=(f1,f2,ini,dur,vol)=>{const sr=audioCtx.sampleRate,len=Math.floor(sr*dur),b=audioCtx.createBuffer(1,len,sr),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+   const s=audioCtx.createBufferSource(),bp=audioCtx.createBiquadFilter(),g=audioCtx.createGain(),t=t0+ini;s.buffer=b;bp.type='bandpass';bp.Q.value=2;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bp);bp.connect(g);g.connect(out);s.start(t)};
+  const zumbido=(ini)=>{for(let k=0;k<3;k++)tono('square',180+k*40,150,ini+k*.07,.05,.05)};
+  switch(n){
+   case 'captura':tono('sine',880,1320,0,.07,.06);break;
+   case 'muchas':tono('sawtooth',220,880,0,.35,.05);zumbido(.95);break;
+   case 'caida':tono('sine',140,50,0,.25,.22);ruido(3000,400,0,.3,.12);zumbido(.35);break;
+   case 'limpia':ruido(400,4000,0,.6,.1);tono('triangle',660,220,.1,.5,.07);zumbido(.4);break;
+   case 'doble':tono('sine',140,45,0,.3,.24);ruido(3500,300,0,.5,.14);zumbido(.3);zumbido(.75);break;
+   case 'don':tono('sine',660,660,.05,.18,.07);tono('sine',990,990,.22,.3,.07);break;
+   case 'donlimpia':tono('sine',523,523,0,.16,.06);tono('sine',784,784,.16,.16,.06);tono('sine',1047,1047,.32,.35,.07);break;
+   case 'rondam':tono('triangle',700,700,0,.08,.06);tono('triangle',700,700,.14,.08,.06);break;
+   case 'rondad':tono('sine',880,880,0,.08,.06);tono('sine',1175,1175,.12,.12,.06);break;
+   case '38m':case '38d':tono('square',1000,1000,0,.09,.04);tono('square',1000,1000,.32,.09,.04);break;
+   case 'tandam':ruido(500,3000,0,.5,.06);break;
+   case 'tandad':ruido(3000,500,0,.5,.06);break;
+  }}catch(e){}}
 function donAura(){const f=document.querySelector('.felt');if(!f)return null;let a=f.querySelector(':scope>.don-aura');
  if(!a){a=document.createElement('div');a.className='don-aura';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><span>DON BARAJÓN DESPIERTA…</span>';f.appendChild(a)}
  const bw=parseFloat(getComputedStyle(f).borderTopWidth)||0;a.style.inset=(-bw)+'px';a.style.setProperty('--aw',Math.max(bw,4)+'px');return a}
@@ -3737,6 +3924,7 @@ async function endCycle(){
    return;
  }
 
+ {const n=pb-pa,c=audit.captured[1]-audit.captured[0];if(n||c)iluEvento('tanda',(n>0||(n===0&&c>0))?1:0)} // V2.81: la mesa de Iluminado cierra la tanda a favor de quien le fue mejor
  donCommentsThisMove=0;donSpeak(donCycleVerdict(pa,pb,audit.captured[0],audit.captured[1])); // V1.03: valoración de Don al cerrar el ciclo
  if(S.dealer===0){
    await showEventMessage('AHORA TÚ ERES\nEL NUEVO REPARTIDOR',5500);
@@ -4775,7 +4963,7 @@ $('#beginGame').onclick=function(){if(S.started){if(!$('#victory').classList.con
 function goFullscreen(){try{if(!window.matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
 $('#endGame').onclick=async()=>{if(!S.started)return;const sinJugar=jugadasJugador()===0,rev=!!S.revancha&&revanchaNivel(S.aiLevel),adm=!!ownerUnlocked; /* V2.70: el administrador (clave, sin «Ver como jugador normal») siempre puede salir sin penalizar */const end=await gamePanel({title:rev?'TERMINAR REVANCHA':'TERMINAR PARTIDA',text:adm?`¿Deseas terminar ${rev?'la revancha':'la partida'}? Como administrador puedes salir sin penalizar: no se quita ninguna estrella ni se guarda como derrota.`:rev?(sinJugar?'Todavía no has jugado ninguna carta: si terminas la revancha, pierdes la estrella que está en juego y la revancha vuelve a quedar guardada. ¿Deseas terminarla?':'¿Realmente deseas terminar la revancha? Cuenta como revancha perdida: pierdes la estrella que está en juego.'):sinJugar?'Todavía no has jugado ninguna carta: puedes terminar esta partida sin perder estrellas. ¿Deseas terminarla?':'¿Realmente deseas terminar la partida? Se perderá el avance de esta partida y cuenta como derrota: pierdes una estrella (si tienes).',left:{label:adm?'Salir sin penalizar':'Terminar partida',value:true,danger:!adm},right:{label:'Seguir jugando',value:false},dismiss:false});if(!end||!S.started)return;if(adm){if(rev){const nv=Number(S.aiLevel);guardarRevanchas(nv,revanchasQuedan(nv)+1);marcarEnJuego(0)} /* igual que CANCELAR SIN PENALIZAR de PARTIDA PENDIENTE: la revancha vuelve a quedar guardada */ terminateGame();say('Partida terminada sin penalizar. Puedes configurar una nueva.');return}if(rev){const nv=Number(S.aiLevel);if(sinJugar)guardarRevanchas(nv,revanchasQuedan(nv)+1);const ri=revanchaFin(nv,false);if(ri.antes>ri.ahora)toast(`Pierdes la estrella que estaba en juego: quedas con ${ri.ahora} de ${ri.meta} en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.170 */ else if(!sinJugar){const ri=registrarRacha(false,S.aiLevel||preferredAiLevel);if(ri.antes>0)toast(`Pierdes una estrella en ${NIVEL_NOMBRE[ri.nivel]}.`,3500)} /* V1.03.40: terminar una partida ya empezada cuenta como derrota */ if(!sinJugar)archivarAbandono(); /* V1.03.174: queda en ÚLTIMAS 5 PARTIDAS como «Abandono»; sin jugar ninguna carta no se anota */ terminateGame();say('Partida terminada. Puedes configurar una nueva.');};
 $('#clearMatchHistory').onclick=()=>{if(!matchHistory.length)return;if(!confirm('¿Borrar las partidas guardadas? Esta acción no se puede deshacer.'))return;matchHistory=[];saveMatchHistory()};
-function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;rule38After(0,before[0]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
+function claimRondaNow(){if(!S.rounda[0]||S.rondaClaimed[0]||S.hands[0].length!==5||S.turn!==0)return;if(!S.started)return;if(rule38At38(0))return;const before=[...S.score];S.rondaClaimed[0]=true;S.score[0]+=2;iluEvento('ronda',0);rule38After(0,before[0]);appendAuditRecord(`TANDA ${S.cycleNo} · SECCIÓN ${S.section}\n${playerName()||'Jugador'} CONFIRMA RONDA: +2 puntos\nMARCADOR ANTES: ${before[0]}–${before[1]} · MARCADOR DESPUÉS: ${S.score[0]}–${S.score[1]}`,'',S.section,S.cycleNo);animatePoints(0,2);say('¡Ronda reclamada! Sumas 2 puntos antes de jugar. Ahora puedes elegir tu primera carta.');donRondaSay(0);render();if(S.score[0]>=40)finish(0,'RONDA');}
 $('#claimRonda').onclick=claimRondaNow;
 render();$('#aiLevel').value=String(preferredAiLevel);updateLevelLabel();renderMatchWins();
 renderMatchHistory();syncDonVoiceControls();prepareNewGame();updateMatchTimer();
