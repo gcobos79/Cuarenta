@@ -1,0 +1,141 @@
+# Textos de Amigos (amigos/index.html y amigos/mesa.js) → inglés
+Jugador 1	Player 1
+Jugador 2	Player 2
+Jugador 3	Player 3
+Jugador 4	Player 4
+AMIGOS	FRIENDS
+Cada jugador usa	Each player uses
+su propio celular	their own phone
+. Uno es el	. One is the
+anfitrión	host
+y los demás son	and the others are
+invitados	guests
+Solo el anfitrión crea la sala.	Only the host creates the room.
+Tu nombre (el que verá tu amigo)	Your name (the one your friend will see)
+¿Qué eres en esta partida?	What are you in this game?
+📱 ANFITRIÓN	📱 HOST
+📲 INVITADO	📲 GUEST
+Crea la sala	Create the room
+Tú creas la sala y repartes. Elige cuántos juegan y las reglas, pulsa	You create the room and deal. Choose how many play and the rules, press
+CREAR SALA	CREATE ROOM
+y verás un código de 3 caracteres. Díselo a tus amigos y, cuando entren, pulsa	and you'll see a 3-character code. Tell it to your friends and, when they join, press
+Jugadores	Players
+38 que no juegan	38 needs a drop
+4 de falta	4-point penalty
+Entra a la sala de tu amigo	Join your friend's room
+No crees una sala.	Don't create a room.
+Pídele el código al anfitrión, escríbelo aquí y pulsa	Ask the host for the code, type it here and press
+UNIRME	JOIN
+. Después espera a que el anfitrión comience la partida.	. Then wait for the host to start the game.
+Código de la sala	Room code
+¿Otra partida en la misma sala?	Another game in the same room?
+JUGAR OTRA VEZ	PLAY AGAIN
+SALIR DE LA SALA	LEAVE THE ROOM
+CÓDIGO DE LA SALA	ROOM CODE
+Dile a tu amigo que entre a Amigos y escriba este código.	Tell your friend to go to Friends and type this code.
+Dile a tus 3 amigos que entren a Amigos y escriban este código.	Tell your 3 friends to go to Friends and type this code.
+Para cambiar a alguien de pareja, toca su nombre y luego el otro, o arrástralo encima.	To move someone to the other team, tap their name and then the other one, or drag it on top.
+COPIAR CÓDIGO	COPY CODE
+Salir de Amigos y volver al juego Solo	Leave Friends and go back to the Solo game
+SALIR	EXIT
+ESPERANDO AL ANFITRIÓN	WAITING FOR THE HOST
+SALIR DE LA PARTIDA	LEAVE THE GAME
+Cuando entren tus 3 amigos, pulsa COMENZAR.	When your 3 friends join, press START.
+Cuando entre tu amigo, pulsa COMENZAR.	When your friend joins, press START.
+Esperando a que el anfitrión comience la partida.	Waiting for the host to start the game.
+¡TU TURNO!	YOUR TURN!
+la partida sigue donde se quedó.	the game continues where it left off.
+No se pudo actualizar la sala. Revisa tu conexión.	Couldn't update the room. Check your connection.
+No se pudo actualizar la sala.	Couldn't update the room.
+Esperando a un amigo…	Waiting for a friend…
+Esperando…	Waiting…
+¿Otra partida?	Another game?
+Tus amigos quieren jugar otra vez. ¿Y tú?	Your friends want to play again. How about you?
+LISTO	READY
+No se pudo avisar. Revisa tu conexión.	Couldn't send the notice. Check your connection.
+Un jugador salió de la sala. Pueden esperar a otro con el mismo código.	A player left the room. You can wait for another with the same code.
+Tu amigo salió de la sala. Puedes esperar a otro con el mismo código.	Your friend left the room. You can wait for another with the same code.
+¡CAÍDA Y LIMPIA!	DROP AND SWEEP!
+¡CAÍDA!	DROP!
+¡LIMPIA!	SWEEP!
+NADIE SUMA PUNTOS	NOBODY SCORES
+por cuatro cartas iguales	with four of a kind
+con una caída estando en 38	with a drop at 38
+al llegar a 40 puntos	by reaching 40 points
+porque un jugador del otro equipo salió de la partida	because a player on the other team left the game
+porque el otro jugador salió de la partida	because the other player left the game
+Esta carta permite más de una captura. Elige la que prefieras.	This card allows more than one capture. Choose the one you prefer.
+SEGUIR JUGANDO	KEEP PLAYING
+¿Realmente deseas terminar la partida? Tus amigos verán que saliste y gana la otra pareja.	Do you really want to end the game? Your friends will see that you left, and the other team wins.
+¿Realmente deseas salir? La partida termina y gana la otra pareja.	Do you really want to leave? The game ends and the other team wins.
+¿Realmente deseas terminar la partida? Tu amigo verá que saliste.	Do you really want to end the game? Your friend will see that you left.
+¿Realmente deseas salir? La partida termina y gana tu amigo.	Do you really want to leave? The game ends and your friend wins.
+¿Realmente deseas terminar la partida? Se perderá el avance de esta partida.	Do you really want to end the game? This game's progress will be lost.
+Tu amigo volvió.	Your friend is back.
+Tu amigo se desconectó.	Your friend disconnected.
+Tu amigo salió de la partida. Ganaste.	Your friend left the game. You won.
+Amistoso · parejas	Friendly · teams
+Amistoso	Friendly
+No se pudo enviar la jugada. Revisa tu conexión.	Couldn't send the move. Check your connection.
+Amigo	Friend
+No se pudo guardar la jugada. Revisa tu conexión.	Couldn't save the move. Check your connection.
+La sala se cerró.	The room was closed.
+Ya no estás en esta sala.	You're no longer in this room.
+Un jugador salió de la sala. Esperando a otro con el mismo código.	A player left the room. Waiting for another with the same code.
+No se pudo cargar la conexión. Revisa tu internet y recarga.	Couldn't load the connection. Check your internet and reload.
+No se pudo crear la sala. Inténtalo otra vez.	Couldn't create the room. Try again.
+Escribe el código de 3 caracteres.	Type the 3-character code.
+No existe una sala con ese código.	There's no room with that code.
+Esa partida ya empezó.	That game has already started.
+Esa sala ya está llena.	That room is already full.
+El anfitrión no respondió. Pídele que abra la sala e inténtalo otra vez.	The host didn't answer. Ask them to open the room and try again.
+No se pudo entrar a la sala. Revisa tu conexión.	Couldn't join the room. Check your connection.
+Sin conexión: no se pudo volver a tu sala todavía.	Offline: couldn't get back to your room yet.
+En espera	Waiting
+compañero	teammate
+rival	opponent
+Caída y limpia tuyas.	Your drop and sweep.
+Caída y limpia de tu amigo.	Your friend's drop and sweep.
+Caída de tu amigo.	Your friend's drop.
+Limpia de tu amigo.	Your friend's sweep.
+Tu amigo reclama ronda: suma dos puntos.	Your friend claims a trio: they get two points.
+Caída sobre ronda: tu amigo suma 4 puntos extra.	Drop on a trio: your friend gets 4 extra points.
+4 de falta: tu amigo suma 4 puntos.	4-point penalty: your friend gets 4 points.
+Tu amigo está en 38 puntos.	Your friend is at 38 points.
+Tu amigo ganó la partida.	Your friend won the game.
+Tu amigo tiene cuatro cartas iguales y gana la partida.	Your friend has four of a kind and wins the game.
+Repartes tú y juega primero tu amigo.	You deal and your friend plays first.
+Reparte tu amigo y juegas primero tú.	Your friend deals and you play first.
+Caída y limpia de tu compañero.	Your teammate's drop and sweep.
+Caída de tu compañero.	Your teammate's drop.
+Limpia de tu compañero.	Your teammate's sweep.
+Tu compañero reclama ronda: tu equipo suma dos puntos.	Your teammate claims a trio: your team gets two points.
+Caída y limpia de los rivales.	The opponents' drop and sweep.
+Caída de los rivales.	The opponents' drop.
+Limpia de los rivales.	The opponents' sweep.
+Los rivales reclaman ronda: suman dos puntos.	The opponents claim a trio: they get two points.
+Caída sobre ronda: tu equipo suma 4 puntos extra.	Drop on a trio: your team gets 4 extra points.
+4 de falta: tu equipo suma 4 puntos.	4-point penalty: your team gets 4 points.
+Tu equipo está en 38 puntos.	Your team is at 38 points.
+Tu equipo ganó la partida.	Your team won the game.
+Cuatro cartas iguales: tu equipo gana la partida.	Four of a kind: your team wins the game.
+Caída sobre ronda: los rivales suman 4 puntos extra.	Drop on a trio: the opponents get 4 extra points.
+4 de falta: los rivales suman 4 puntos.	4-point penalty: the opponents get 4 points.
+Los rivales están en 38 puntos.	The opponents are at 38 points.
+Los rivales ganaron la partida.	The opponents won the game.
+Cuatro cartas iguales: los rivales ganan la partida.	Four of a kind: the opponents win the game.
+Un jugador salió de la partida. Ganó tu equipo.	A player left the game. Your team won.
+Un jugador salió de la partida. Ganaron los rivales.	A player left the game. The opponents won.
+Comienza el juego. Repartes tú y juega primero tu amigo.	The game begins. You deal and your friend plays first.
+Nueva tanda. Repartes tú y juega primero tu amigo.	New round. You deal and your friend plays first.
+Nueva sección. Repartes tú y juega primero tu amigo.	New deal. You deal and your friend plays first.
+Comienza el juego. Reparte tu amigo y juegas primero tú.	The game begins. Your friend deals and you play first.
+Nueva tanda. Reparte tu amigo y juegas primero tú.	New round. Your friend deals and you play first.
+Nueva sección. Reparte tu amigo y juegas primero tú.	New deal. Your friend deals and you play first.
+Comienza el juego. Repartes tú y juega primero Don Barajón.	The game begins. You deal and Don Barajón plays first.
+Comienza el juego. Reparte Don Barajón y juegas primero tú.	The game begins. Don Barajón deals and you play first.
+Nueva tanda. Repartes tú y juega primero Don Barajón.	New round. You deal and Don Barajón plays first.
+Nueva tanda. Reparte Don Barajón y juegas primero tú.	New round. Don Barajón deals and you play first.
+Nueva sección. Repartes tú y juega primero Don Barajón.	New deal. You deal and Don Barajón plays first.
+Nueva sección. Reparte Don Barajón y juegas primero tú.	New deal. Don Barajón deals and you play first.
+¡TIENES RONDA!	YOU HAVE A TRIO!

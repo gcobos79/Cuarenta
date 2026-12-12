@@ -10,7 +10,7 @@
   lee su sección (índice al final). Cuando se apruebe un cambio, actualiza su sección y, si hace falta, su línea del índice.
 
 ## Cómo trabajamos
-- Todo el texto para el jugador va en español. Las respuestas también: cortas y directas (a una pregunta puntual, unas 50 palabras), sin rodeos.
+- Todo el texto para el jugador se escribe en español y, desde V2.80, lleva su traducción al inglés en `idioma/fuente/` (luego `python3 idioma/fuente/construir.py`; ver «Idioma inglés» en `FUNCIONES.md`). Las respuestas también: cortas y directas (a una pregunta puntual, unas 50 palabras), sin rodeos.
 - El dueño junta pedidos y opiniones. **Solo se implementa cuando dice «ejecuta»** y **solo se publica en `main` cuando dice «súbelo»** («ejecuta y súbelo» = las dos cosas).
 - **Un solo número de versión para todo el juego** (desde V2.63; antes Solo iba en V1.03.x y Amigos en V2.x). Cada publicación, sea de Solo, de Amigos o de ambos, sube el último número (V2.63 → V2.64…) en los cuatro lugares: `GAME_VERSION` y `<title>` de `index.html`, `VERSION` de `amigos/mesa.js` y `<title>` de `amigos/index.html`. Antes de subir, trae `main` y comprueba que nadie haya usado ya ese número. Las menciones viejas (V1.03.x en notas, FUNCIONES.md y comentarios guardados) se dejan como están.
 - Para publicar: rama `feature/...` desde `origin/main`; la versión sube también en el `<title>`; `git push origin HEAD:main` (avance directo) y sube también la rama;
@@ -50,7 +50,7 @@
 ## Índice de `FUNCIONES.md`
 - **Partida:** Tanda, antes «ciclo» (V1.03.168) · Revancha (V1.03.161; estrella en juego V1.03.170; revanchas heredadas del nivel de abajo V2.74, todos los niveles menos Normal, `revanchaTope(nivel)`) · Baraja las cartas y ¿Con qué cartas juegas? (QUITADAS en V2.70) ·
   Cuatro cartas iguales de Don (V1.03.150) · Barajado justo · Regla 50-50 (V1.03.169, `regla5050()`) · Amigos: 2 o 4 jugadores por parejas (Amigos V2.59; parejas en la sala de espera V2.61) · Niveles 5 «Iluminado» y 6 «Mítico» (V2.75, `donMotorTurn()`) · Abandono en el histórico (V1.03.174, `archivarAbandono()`; el administrador sale sin penalizar desde V2.70) · Amigos: sin «prueba local» y COMENZAR parpadea (V2.62) · Amigos: sin HISTORIAL DE PARTIDAS y siempre en ANFITRIÓN (V2.70) · Frases de Don sin repetir en la tanda (V1.03.169) · Frases de Don que coinciden con la jugada (V2.72, `DON_COND`, `donCtx`; frases nuevas se graban con `voz/generar_frases.py`) · La carta que levanta cae sobre la que se lleva (V1.03.177 / Amigos V2.63, `captureSpot()`) · Nivel 3 (Experto).
-- **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`) · Bienvenida de Don en video (V1.03.176, `verBienvenida()`).
+- **Pantalla:** Nivel al entrar (V1.03.147/148, `maxOpenLevel()`) · Tapete por nivel (V1.03.149) · El Palco de Honor · Caras de las cartas sin conexión (`sw.js`) · Bienvenida de Don en video (V1.03.176, `verBienvenida()`) · Idioma inglés (V2.80, `idioma/`, `IDIOMA.t`).
 - **Quién ve qué:** Quién ve el histórico (V1.03.146, `esRevision()`) · Ver como jugador normal (V1.03.160, `ownerReal` / `ownerUnlocked`) · Consejo del administrador: la carta que más conviene (V2.64; botón 💡 V2.66, `consejoDueno()`).
 - **Servidor (Supabase `cuarenta-amigos`, migraciones en `amigos/supabase/`):** Resultados (tabla `partidas`) · Número de jugador (V1.03.163, `jugador_numero`) ·
   Comentarios de jugadores · Invitación a compartir.

@@ -119,6 +119,8 @@
 
   // ---- reproducción (solo en el navegador) ----
   const ids = new Set(((root.DON_AUDIO && root.DON_AUDIO.ids) || '').split(',').filter(Boolean));
+  const idsEn = new Set(((root.DON_AUDIO_EN && root.DON_AUDIO_EN.ids) || '').split(',').filter(Boolean)); // V2.80: grabaciones en inglés
+  const ingles = () => !!(root.IDIOMA && root.IDIOMA.en);
   const CLAVE = 'amigosVoz';
   let activa = true; try { activa = localStorage.getItem(CLAVE) !== 'false'; } catch (e) { }
   function huella(s) { const b = new TextEncoder().encode(String(s).trim().replace(/\s+/g, ' ')); let a = 0x811c9dc5, c = 0x9747b28c; for (const x of b) { a = Math.imul(a ^ x, 0x01000193) >>> 0; c = Math.imul(c ^ x, 0x01000193) >>> 0; } return a.toString(16).padStart(8, '0') + c.toString(16).padStart(8, '0'); }
@@ -131,23 +133,25 @@
   }
   function clip(texto) { // true si había grabación y se reprodujo
     return new Promise(res => {
-      const h = huella(texto); if (!ids.has(h)) { res(false); return; }
+      const en = ingles(), h = huella(texto); if (!(en ? idsEn : ids).has(h)) { res(false); return; }
       const a = audio(); let fin = false, inicio = false, wd;
       const termina = ok => { if (fin) return; fin = true; clearTimeout(wd); a.onended = a.onerror = a.onplaying = null; res(ok); };
       a.onplaying = () => { inicio = true; }; a.onended = () => termina(true); a.onerror = () => termina(false);
       wd = setTimeout(() => { if (!inicio) { try { a.pause(); } catch (e) { } termina(false); } }, 7000);
-      a.src = '../audio/' + h + '.mp3';
+      a.src = (en ? '../audio/en/' : '../audio/') + h + '.mp3';
       const p = a.play(); if (p && p.catch) p.catch(() => termina(false));
     });
   }
   // ---- voz del aparato: en español y, si se puede, de hombre (misma lógica que Solo) ----
-  const MASC = /\b(jorge|juan|diego|carlos|raul|raúl|pablo|alvaro|álvaro|miguel|enrique|andres|andrés|gonzalo|tomas|tomás|luciano|alejandro|male|masculin\w*|hombre|man)\b/i;
-  const FEM = /\b(monica|mónica|paulina|angelica|angélica|soledad|marisol|helena|laura|dalia|elena|sabela|lucia|lucía|esperanza|isabela|female|femenin\w*|mujer|woman|google espa\w*)\b/i;
+  const MASC = /\b(jorge|juan|diego|carlos|raul|raúl|pablo|alvaro|álvaro|miguel|enrique|andres|andrés|gonzalo|tomas|tomás|luciano|alejandro|male|masculin\w*|hombre|man|alex|aaron|evan|nathan|tom|fred|daniel|arthur|david|mark|guy|christopher|eric|roger|andrew|brian)\b/i;
+  const FEM = /\b(monica|mónica|paulina|angelica|angélica|soledad|marisol|helena|laura|dalia|elena|sabela|lucia|lucía|esperanza|isabela|female|femenin\w*|mujer|woman|google espa\w*|samantha|karen|moira|tessa|victoria|allison|ava|susan|zira|jenny|aria|google us english)\b/i;
   const BLOQ = /\b(eddy|reed|rocko|grandpa|grandma|flo|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|princess|samantha|alex|daniel|karen|moira|tessa|fiona|victoria|allison|ava|susan|tom)\b/i;
+  const BLOQ_EN = /\b(eddy|reed|rocko|grandpa|grandma|flo|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|princess)\b/i;
   const listaVoces = () => { try { return (root.speechSynthesis && root.speechSynthesis.getVoices && root.speechSynthesis.getVoices()) || []; } catch (e) { return []; } };
   function elegirVoz(lista) { // 1.º las de hombre reconocidas, 2.º las no femeninas, 3.º cualquiera en español
-    const es = (lista || listaVoces()).filter(v => /^es([-_]|$)/i.test(v.lang || '') && !BLOQ.test(v.name || ''));
-    const rango = v => (/es[-_](mx|us|419)/i.test(v.lang) ? 0 : 1);
+    const en = ingles(); // V2.80: en inglés, voces en inglés (primero EE. UU.)
+    const es = (lista || listaVoces()).filter(v => en ? /^en([-_]|$)/i.test(v.lang || '') && !BLOQ_EN.test(v.name || '') : /^es([-_]|$)/i.test(v.lang || '') && !BLOQ.test(v.name || ''));
+    const rango = v => (en ? (/en[-_]us/i.test(v.lang) ? 0 : 1) : (/es[-_](mx|us|419)/i.test(v.lang) ? 0 : 1));
     const masc = es.filter(v => MASC.test(v.name) && !FEM.test(v.name)).sort((a, b) => rango(a) - rango(b));
     if (masc.length) return { voz: masc[0], masculina: true };
     const neutras = es.filter(v => !FEM.test(v.name)).sort((a, b) => rango(a) - rango(b));
@@ -159,7 +163,7 @@
       try {
         if (!('speechSynthesis' in root)) { res(); return; }
         const { voz, masculina } = elegirVoz();
-        const u = new SpeechSynthesisUtterance(texto); u.lang = (voz && voz.lang) || 'es-MX'; if (voz) u.voice = voz;
+        const u = new SpeechSynthesisUtterance(texto); u.lang = (voz && voz.lang) || (ingles() ? 'en-US' : 'es-MX'); if (voz) u.voice = voz;
         u.rate = .93; u.volume = 1; u.pitch = masculina ? .9 : .78;
         u.onend = u.onerror = () => res();
         root.speechSynthesis.speak(u); setTimeout(res, 9000);
@@ -168,6 +172,7 @@
   }
   function hablar(texto) { // las frases suenan una detrás de otra, sin pisarse
     if (!activa || !texto) return Promise.resolve();
+    if (ingles()) texto = root.IDIOMA.t(texto); // V2.80: en inglés, la frase traducida y su grabación en inglés
     const t = ficha;
     cola = cola.then(async () => { if (t !== ficha || !activa) return; if (!(await clip(texto))) await navegador(texto); }).catch(() => { });
     return cola;

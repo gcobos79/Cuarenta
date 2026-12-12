@@ -1476,6 +1476,10 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
 .card.consejo{animation:consejo .5s ease-in-out 4}
 @keyframes consejo{0%,100%{box-shadow:0 0 0 0 #ffe27a00;filter:none}50%{box-shadow:0 0 0 4px #ffe27a,0 0 30px 12px #f6d48dcc;filter:brightness(1.18)}}
 @media (prefers-reduced-motion:reduce){.card.consejo{animation:none;box-shadow:0 0 0 4px #ffe27a,0 0 24px 8px #f6d48dcc}}
+/* V2.80: idioma inglés */
+html[lang=en] .solo-es{display:none!important}
+html[lang=en] #pile0 .capture-card:before,html[lang=en] #pile1 .capture-card:before,html[lang=en] .capture-card:before{content:"Cards taken:"!important}
+html[lang=en] #panelHist #hxCursoTxt::after{content:" · SEE DEAL ›"}
 </style></head><body>
 <!-- V1.03.20: figuras de la J, la Q y la K (dibujadas en el propio archivo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1609,7 +1613,11 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
     <div class="switch-row"><span class="switch-side active" data-for="vistaJugadorSwitch" data-right="0">Dueño</span><button class="two-switch green" id="vistaJugadorSwitch" type="button" role="switch" aria-checked="false" aria-label="Ver el juego como un jugador normal, sin privilegios: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side" data-for="vistaJugadorSwitch" data-right="1">Jugador normal</span></div>
     <p class="panel-note">Solo tú ves este interruptor. Tus partidas se siguen guardando como tuyas.</p>
    </div>
-   <div class="settings-option">
+   <div class="settings-option" id="idiomaOpt"><!-- V2.80: idioma del juego -->
+    <span class="setup-label" data-noi18n>IDIOMA · LANGUAGE</span>
+    <div class="switch-row" data-noi18n><span class="switch-side active" data-for="idiomaSwitch" data-right="0">Español</span><button class="two-switch green" id="idiomaSwitch" type="button" role="switch" aria-checked="false" aria-label="Idioma: español o inglés · Language: Spanish or English"><span class="ts-thumb"></span></button><span class="switch-side" data-for="idiomaSwitch" data-right="1">English</span></div>
+   </div>
+   <div class="settings-option solo-es"><!-- V2.80: en inglés no hace falta el tratamiento -->
     <span class="setup-label">¿CÓMO QUIERES QUE DON SE REFIERA A TI?</span>
     <div class="switch-row"><span class="switch-side active" data-for="playerGender" data-right="0">Hombre</span><button class="two-switch" id="playerGender" type="button" role="switch" aria-checked="false" aria-label="Tratamiento: hombre o mujer" data-value="male"><span class="ts-thumb"></span></button><span class="switch-side" data-for="playerGender" data-right="1">Mujer</span></div>
    </div>
@@ -1625,7 +1633,7 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
     <span class="setup-label">SONIDO DE CARTAS</span>
     <div class="switch-row"><span class="switch-side" data-for="cardSoundSwitch" data-right="0">Apagado</span><button class="two-switch green" id="cardSoundSwitch" type="button" role="switch" aria-checked="false" aria-label="Sonido al llegar las cartas a la mesa: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side active" data-for="cardSoundSwitch" data-right="1">Activado</span></div>
    </div>
-   <div class="settings-option">
+   <div class="settings-option solo-es"><!-- V2.80: el video está en español -->
     <span class="setup-label">PRESENTACIÓN DE DON BARAJÓN</span>
     <button class="btn start-btn" id="presentacionBtn" type="button" aria-label="Ver el video en que Don Barajón explica cómo se juega el Cuarenta">▶ VER</button>
    </div>
@@ -1724,6 +1732,7 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
 <div class="panel-wrap hidden" id="sharePanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle"><h3 id="shareTitle">COMPARTIR EL JUEGO</h3><p id="shareText"></p><p id="shareUrl"></p><div id="shareList"></div><p id="shareMsg" role="status"></p><div class="gp-actions"><button class="btn secondary" id="shareClose" type="button">CERRAR</button></div></div></div>
 <div class="overlay hidden" id="ceremonia" role="dialog" aria-modal="true" aria-labelledby="cerTitulo"><div class="cer-rayos"></div><div class="cer-contenido"><div class="cer-carta" id="cerCarta"></div><h2 id="cerTitulo"></h2><p id="cerSub"></p><p class="cer-don" id="cerDon"></p><div class="cer-botones"><button id="cerVer" type="button">VER MIS GALARDONES</button><button id="cerOk" type="button">CONTINUAR</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
+<script src="idioma/en.js?v=V2.80"></script><script src="idioma/idioma.js?v=V2.80"></script><!-- V2.80: idioma (español o inglés) -->
 <script>
 /* V1.03.68: reversos navideños por nivel (verde y dorado de base + rojo, crema y nieve). Sigue el nivel de la marca data-nivel de la página. */
 (function(){
@@ -1772,6 +1781,7 @@ body.es-revision #viewCurrentNote{display:none} /* con « » ya lo dice la nota 
 })();
 </script>
 <script src="audio/index.js"></script>
+<script src="audio/en/index.js"></script><!-- V2.80: grabaciones de Don en inglés -->
 <script src="motor/detector.js?v=V1.03.143"></script><!-- V1.03.140: detector de patrones en modo sombra (motor/detector.js) -->
 <script src="motor/nivel4.js?v=V2.71"></script><!-- V1.03.84: Nivel 4 · Leyenda (motor/nivel4.js) -->
 <script>
@@ -2184,7 +2194,7 @@ const DON_EXTRA={"dCaptura": ["Gracias por la carta que dejaste: justo la estaba
 const DON_COND={"Sin captura. Estamos empatados y tú jugando a la ruleta.":x=>x.tie,"¡Caída! Estamos igualados y tú con suerte de principiante, {n}.":x=>x.tie,"Empatados y con caída: me vas a obligar a jugar en serio, {n}.":x=>x.tie,"Limpia tuya. Estamos empatados y yo con cara de funeral.":x=>x.tie,"Buena levantada. Estamos igualados y tú sin sudar.":x=>x.tie,"Sin recoger. Estamos igualados y el suspenso me queda divino.":x=>x.tie,"Empatados y sin capturas. Esto es ajedrez con barajas.":x=>x.tie,"¡Caída! Esto estaba empatado y ahora ya no, {n}.":x=>x.tieBefore,"Cuatro puntos de golpe. Estaba empatado y ahora ya no. Qué delicia.":x=>x.tieBefore,"¡Limpia! Esto se acaba de poner a mi favor, {n}.":x=>x.donAhead&&!x.donAheadBefore,"No encontré captura. Y aun así sigo arriba, qué cosa tan curiosa.":x=>x.donPodia===false,"No encontré captura, {n}. Esto sigue parejo y yo con cara de póker.":x=>x.donPodia===false,"No había combinación. Cosas de la vida, y de la baraja.":x=>x.donPodia===false,"Nada. No encontré entrada y mi humor se hunde con el marcador, {n}.":x=>x.donPodia===false,"No salió. Las cartas me tienen un resentimiento personal.":x=>x.donPodia===false,"Ni una combinación. Voy a presentar una queja formal contra el mazo.":x=>x.donPodia===false,"No había nada para mí en la mesa. Toca esperar.":x=>x.donPodia===false,"Dejo esta carta a propósito. Tengo mis planes.":x=>x.donPodia===true,"No todo lo que se puede levantar se levanta. Esta carta se queda.":x=>x.donPodia===true,"¡Caída! Por fin una a mi favor. Las cartas se acordaron de mí.":x=>x.primeraCaidaTanda,"Por fin una. Voy a pedir que se detenga la partida para celebrarlo.":x=>x.primeraCaidaTanda,"Por fin recojo algo. Ya empezaba a pensar que las cartas me odiaban, {n}.":x=>x.primeraCapturaSeccion,"Gracias por la carta que dejaste: justo la estaba esperando.":x=>x.llevaTuCarta,"Esa carta que soltaste me vino como anillo al dedo.":x=>x.llevaTuCarta,"Me llevé un buen montón de una sola vez. Así se trabaja.":x=>x.take>=3,"¡Qué cosecha! Te llevaste media mesa.":x=>x.take>=3,"Un buen montón de una sola vez. Buen ojo para la suma.":x=>x.take>=3,"La mesa se está llenando de cartas. Esto se pone interesante.":x=>x.mesa>=5,"La mesa ya parece mercado de domingo.":x=>x.mesa>=5,"Buena tanda para mí: más puntos y más cartas de mi lado. Seguimos.":x=>x.net>0&&x.cards>0,"¡Cuarenta! Esta partida me resultó provechosa y se queda en el garaje de Don Barajón, {n}.":x=>!x.cuatro,"Cuarenta puntos y ni una gota de sudor. Hasta la próxima: tú, el segundo puesto, y yo, la gloria.":x=>!x.cuatro,"Cuarenta en el marcador y felicidad en mi alma. Gracias por jugar.":x=>!x.cuatro,"Cuarenta, {n}. La vida es dura, pero yo soy más duro.":x=>!x.cuatro};
 const DON_NUEVAS=new Set(["Carta a la mesa. Yo sigo tranquilo: el marcador me respalda.", "Carta a la mesa. Veamos quién aprovecha mejor esto.", "Carta a la mesa. Ni así se me arregla el día.", "Bien levantado. Igual el marcador sigue de mi lado.", "Buena levantada. Esto está para alquilar balcón.", "Otra vez tú levantando. Ya me estoy acostumbrando, y no me gusta.", "Me llevo estas cartas. Despacito y con buena letra.", "Levanto estas. Vamos poniéndole sabor al marcador.", "Algo levanto. Poco a poco se recupera uno.", "Carta a la mesa. Con esta ventaja, me doy el lujo.", "Pongo esta carta y veamos qué haces.", "Carta a la mesa, y que sea lo que Dios quiera.", "Caída tuya. Me dolió, pero solo un poquito.", "¡Caída tuya! Me agarraste mirando para otro lado.", "Caída en mi contra. Hoy las cartas me tienen bronca.", "¡Caída! Te estaba esperando con la carta lista.", "¡Caída! Esa carta me estaba guiñando el ojo.", "¡Caída! Un respiro para este pobre marcador.", "Limpia tuya. Bonita, pero el marcador sigue siendo mío.", "Limpia tuya. La mesa quedó como cancha recién barrida.", "Limpia tuya. Ya ni la mesa me quiere.", "¡Limpia! Y la ventaja, cada vez más cómoda.", "¡Limpia! Ni una miga en la mesa.", "¡Limpia! Algo bueno tenía que pasarme hoy.", "Gracias por la carta que dejaste: justo la estaba esperando.", "Esa carta que soltaste me vino como anillo al dedo.", "Me llevé un buen montón de una sola vez. Así se trabaja.", "¡Qué cosecha! Te llevaste media mesa.", "Un buen montón de una sola vez. Buen ojo para la suma.", "La mesa se está llenando de cartas. Esto se pone interesante.", "Empatados y sin capturas. Esto es ajedrez con barajas.", "Dejo esta carta a propósito. Tengo mis planes.", "No todo lo que se puede levantar se levanta. Esta carta se queda.", "No había nada para mí en la mesa. Toca esperar.", "La mesa ya parece mercado de domingo."]);
 let donCtx=null;
-function donFraseVale(t){const f=DON_COND[t];if(f){try{if(!donCtx||!f(donCtx))return false}catch(e){return false}}if(DON_NUEVAS.has(t)&&donVoiceEnabled&&!DON_AUDIO_IDS.has(donHash(fillName(t))))return false;return true}
+function donFraseVale(t){const f=DON_COND[t];if(f){try{if(!donCtx||!f(donCtx))return false}catch(e){return false}}if(DON_NUEVAS.has(t)&&donVoiceEnabled&&!(IDIOMA.en?DON_AUDIO_EN_IDS.has(donHash(IDIOMA.t(fillName(t)))):DON_AUDIO_IDS.has(donHash(fillName(t)))))return false;return true}
 function donState(){const g=S.score[1]-S.score[0];return g>=4?0:(g<=-4?2:1)} // 0: Don gana · 1: parejo · 2: Don pierde
 function fillName(t){return t.replace(/,\s*\{n\}/g,'').replace(/\s*\{n\}/g,'')} // V1.03.31: las frases de Don no llevan el nombre del jugador (así son genéricas y se pueden grabar)
 // V1.03.25: «Don Barajón con personalidad». Activada (por defecto) usa DON_BANK; desactivada usa NATURAL_BANK (frases neutras, sin burla ni picardía). Nunca hablan de cartas ocultas.
@@ -2238,9 +2248,11 @@ let donVoiceEnabled=readDonVoiceSetting(),donVoice=null; // V1.03: la voz se pue
 // Cola serializada: los comentarios nuevos esperan al anterior en vez de cortarlo.
 const donMoveLines=new Set(); // V2.72: comentarios de jugadas que esperan en la cola
 let donSpeechQueue=[],donSpeechActive=false,donLastSpokenAt=0,donSpokenRecent=[],donCommentsThisMove=0;
-const DON_MALE_RE=/\b(jorge|juan|diego|carlos|raul|raúl|pablo|alvaro|álvaro|miguel|enrique|andres|andrés|gonzalo|tomas|tomás|luciano|alejandro|male|masculin\w*|hombre|man)\b/i;
-const DON_FEMALE_RE=/\b(monica|mónica|paulina|angelica|angélica|soledad|marisol|helena|laura|dalia|elena|sabela|lucia|lucía|esperanza|isabela|female|femenin\w*|mujer|woman|google espa\w*)\b/i;
+const DON_MALE_RE=/\b(jorge|juan|diego|carlos|raul|raúl|pablo|alvaro|álvaro|miguel|enrique|andres|andrés|gonzalo|tomas|tomás|luciano|alejandro|male|masculin\w*|hombre|man|alex|aaron|evan|nathan|tom|fred|daniel|arthur|david|mark|guy|christopher|eric|roger|andrew|brian)\b/i;
+const DON_FEMALE_RE=/\b(monica|mónica|paulina|angelica|angélica|soledad|marisol|helena|laura|dalia|elena|sabela|lucia|lucía|esperanza|isabela|female|femenin\w*|mujer|woman|google espa\w*|samantha|karen|moira|tessa|victoria|allison|ava|susan|zira|jenny|aria|google us english)\b/i;
 const DON_BLOCK_RE=/\b(eddy|reed|rocko|grandpa|grandma|flo|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|princess|samantha|alex|daniel|karen|moira|tessa|fiona|victoria|allison|ava|susan|tom)\b/i; // V1.03.14: voces de novedad o de otro idioma: nunca se usan
+const DON_BLOCK_EN_RE=/\b(eddy|reed|rocko|grandpa|grandma|flo|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|princess)\b/i; // V2.80: en inglés solo se quitan las voces de novedad
+const DON_TRUSTED_EN_RE=/\b(google us english|samantha|alex|aaron|evan|nathan|tom|fred|daniel|arthur|microsoft (david|mark|guy|christopher|eric|roger|steffan|andrew|brian))\b/i;
 const DON_VOICE_PICK_KEY='donBarajonVoicePickV1';
 let donVoiceMale=false,donSpeechToken=0,donVoiceList=[],donVoiceFailed=new Set(),donVoicePick='auto';
 try{donVoicePick=localStorage.getItem(DON_VOICE_PICK_KEY)||'auto'}catch(e){}
@@ -2263,11 +2275,11 @@ function isChromeBrowser(){
 const isGoogleEspanaVoice=v=>/^google\s+espa(ñ|n)ol$/i.test((v.name||'').trim())&&/^es[-_]es$/i.test(v.lang||'');
 function voiceSets(){
  const voices=allVoices(),seen=new Set(),spanish=[];
- const rank=v=>(/es[-_](mx|us|419)/i.test(v.lang)?0:1);
- voices.filter(v=>/^es([-_]|$)/i.test(v.lang)&&!DON_BLOCK_RE.test(v.name)).sort((a,b)=>rank(a)-rank(b)).forEach(v=>{const k=v.name.replace(/\s*\((mejorada|enhanced|premium|compact)[^)]*\)/i,'').toLowerCase()+'|'+v.lang.toLowerCase();if(!seen.has(k)){seen.add(k);spanish.push(v)}});
- const trusted=spanish.filter(v=>DON_TRUSTED_RE.test(v.name)),rest=spanish.filter(v=>!DON_TRUSTED_RE.test(v.name));
+ const en=IDIOMA.en,rank=v=>(en?(/en[-_]us/i.test(v.lang)?0:1):(/es[-_](mx|us|419)/i.test(v.lang)?0:1)); // V2.80: en inglés, voces en inglés (primero EE. UU.)
+ voices.filter(v=>(en?/^en([-_]|$)/i.test(v.lang)&&!DON_BLOCK_EN_RE.test(v.name):/^es([-_]|$)/i.test(v.lang)&&!DON_BLOCK_RE.test(v.name))).sort((a,b)=>rank(a)-rank(b)).forEach(v=>{const k=v.name.replace(/\s*\((mejorada|enhanced|premium|compact)[^)]*\)/i,'').toLowerCase()+'|'+v.lang.toLowerCase();if(!seen.has(k)){seen.add(k);spanish.push(v)}});
+ const conf=v=>en?DON_TRUSTED_EN_RE.test(v.name):DON_TRUSTED_RE.test(v.name),trusted=spanish.filter(conf),rest=spanish.filter(v=>!conf(v));
  const male=trusted.filter(voiceIsMale),neutral=trusted.filter(v=>!voiceIsMale(v));
- const google=isChromeBrowser()?spanish.find(isGoogleEspanaVoice)||null:null;
+ const google=isChromeBrowser()?spanish.find(en?(v=>/^google\s+us\s+english$/i.test((v.name||'').trim())):isGoogleEspanaVoice)||null:null;
  const all=[...male,...neutral,...rest];
  if(google){all.splice(all.indexOf(google),1);all.unshift(google)} // en Chrome «Google español» encabeza la lista
  return{voices,spanish,male,neutral,rest,all,google};
@@ -2317,7 +2329,7 @@ function speakOne(text,token,userPick,onStart){
   const chain=donVoiceChain();let i=0;
   const attempt=()=>{
    const v=chain[i];let started=false,done=false;
-   const u=new SpeechSynthesisUtterance(text);u.lang=(v&&v.lang)||'es-MX';if(v)u.voice=v;u.rate=.93;u.volume=1;
+   const u=new SpeechSynthesisUtterance(text);u.lang=(v&&v.lang)||(IDIOMA.en?'en-US':'es-MX');if(v)u.voice=v;u.rate=.93;u.volume=1;
    u.pitch=(userPick&&i===0&&v&&donVoicePick!=='auto'&&voiceId(v)===donVoicePick)?1:(v&&DON_MALE_RE.test(v.name)&&!DON_FEMALE_RE.test(v.name)?.9:.78);
    const next=failed=>{if(done)return;done=true;clearTimeout(wd);if(failed&&v)donVoiceFailed.add(voiceId(v));if(failed&&i<chain.length-1&&token===donSpeechToken){i++;try{speechSynthesis.cancel()}catch(e){}attempt()}else resolve()};
    u.onstart=()=>{started=true;if(onStart){try{onStart()}catch(e){}}};u.onend=()=>next(false);
@@ -2330,18 +2342,19 @@ function speakOne(text,token,userPick,onStart){
 }
 // ===== V1.03.31: voz grabada de Don Barajón. Cada frase fija tiene un archivo audio/<huella>.mp3 (catálogo en audio/index.js). =====
 const DON_AUDIO_IDS=new Set(((window.DON_AUDIO&&window.DON_AUDIO.ids)||'').split(',').filter(Boolean));
+const DON_AUDIO_EN_IDS=IDIOMA.audioEn(); // V2.80: grabaciones en inglés (audio/en/index.js)
 function donHash(s){const b=new TextEncoder().encode(String(s).trim().replace(/\s+/g,' '));let a=0x811c9dc5,c=0x9747b28c;for(const x of b){a=Math.imul(a^x,0x01000193)>>>0;c=Math.imul(c^x,0x01000193)>>>0}return a.toString(16).padStart(8,'0')+c.toString(16).padStart(8,'0')}
 let donClipEl=null;
 function donClipElement(){if(!donClipEl){donClipEl=new Audio();donClipEl.preload='auto'}return donClipEl}
 function stopDonClip(){const a=donClipEl;if(a&&!a.paused){try{a.pause()}catch(e){}a.dispatchEvent(new Event('ended'))}}
 function playDonClip(text,onStart){ // true si había grabación y se reprodujo; false si no hay archivo o falla (entonces se usa la voz del navegador)
  return new Promise(res=>{
-  const h=donHash(text);if(!DON_AUDIO_IDS.has(h)){res(false);return}
+  const h=donHash(text),en=IDIOMA.en;if(!(en?DON_AUDIO_EN_IDS:DON_AUDIO_IDS).has(h)){res(false);return} // V2.80: en inglés, audio/en/
   const a=donClipElement();let done=false,started=false,wd;
   const end=ok=>{if(done)return;done=true;clearTimeout(wd);a.onended=a.onerror=a.onplaying=null;res(ok)};
   a.onplaying=()=>{if(!started){started=true;if(onStart){try{onStart(a.duration)}catch(e){}}}};a.onended=()=>end(true);a.onerror=()=>end(false);
   wd=setTimeout(()=>{if(!started){try{a.pause()}catch(e){}end(false)}},7000);
-  a.src='audio/'+h+'.mp3';
+  a.src=(en?'audio/en/':'audio/')+h+'.mp3';
   const pr=a.play();if(pr&&pr.catch)pr.catch(()=>end(false));
  });
 }
@@ -2382,6 +2395,7 @@ function donVozLinea(text,hold,dur){
 } // V1.03.20: los comentarios de Don también se ven (línea superior de la mesa en el celular)
 function donSpeak(text,opts){
  if(!text)return;
+ text=IDIOMA.t(text); // V2.80: en inglés, Don dice la traducción (y suena su grabación en inglés)
  const exact=!!(opts&&opts.exact); // V1.03.27: frase exacta (modo natural): se muestra y se dice tal cual, sin filtros de repetición
  if(!exact&&S?.started&&donCommentsThisMove>=2)return;
  const normalized=text.toLocaleLowerCase('es').replace(/[^a-záéíóúñü0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -2417,6 +2431,10 @@ function toggleDonVoice(){setDonVoiceEnabled(!donVoiceEnabled,true)}
 $('#soloVoz').addEventListener('click',toggleDonVoice);
 $('#donVoiceSetting').addEventListener('click',()=>{setDonVoiceEnabled(!donVoiceEnabled,true)});
 setTwoSwitch($('#donPersonalitySetting'),donPersonality);
+// V2.80: idioma (Configuración › Preferencias). Cambia al momento, también durante una partida.
+setTwoSwitch($('#idiomaSwitch'),IDIOMA.en);
+$('#idiomaSwitch').addEventListener('click',()=>{IDIOMA.poner(IDIOMA.en?'es':'en')});
+IDIOMA.alCambiar(()=>{setTwoSwitch($('#idiomaSwitch'),IDIOMA.en);try{helpBuilt=false}catch(e){}clearDonSpeechQueue();try{loadDonVoice()}catch(e){}try{renderLevelLocks()}catch(e){}});
 /* V1.03.138 — PERFIL DE JUEGO (EXPERIMENTAL). Solo registra contadores del jugador humano, por nombre y por nivel, en este dispositivo.
    Don Barajón NO los usa. Se calcula al terminar la sección, con las 5 cartas del jugador ya jugadas (nunca durante la sección). No se guardan cartas ni jugadas. */
 const PERFIL_KEY='donBarajonPerfilV1';
@@ -2750,7 +2768,7 @@ function lockSetup(locked){
  setup.classList.toggle('locked',locked);
  $('#firstToggle').disabled=locked;
  $('#aiLevel').disabled=locked;
- $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilVer,#vistaJugadorSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
+ $('#playerName').disabled=locked;$('#rule38Switch').disabled=locked;$('#falta4Switch').disabled=locked;document.querySelectorAll('.settings-tabpanel .settings-option').forEach(e=>{const free=e.querySelector('#idiomaSwitch,#playerGender,#donVoiceSetting,#donPersonalitySetting,#donVoiceSelect,#cardSoundSwitch,#perfilVer,#vistaJugadorSwitch');e.classList.toggle('locked',locked&&!free);e.classList.toggle('editable-now',locked&&!!free)}); // V1.03.13: tratamiento, voz, tipo de voz y sonido se pueden cambiar siempre
  $('#settingsLockNotice').textContent='Durante la partida solo puedes cambiar las opciones resaltadas en verde: tratamiento, voz, personalidad de Don y sonido de las cartas. Las demás se desbloquean al terminar la partida.';
  $('#settingsLockNotice').hidden=true; // V1.03.25: el aviso se unifica con el subtítulo (un solo mensaje)
  { const sub=$('#settingsSubtitle'); // V1.03.25: con partida en curso el subtítulo explica qué se puede cambiar y se ve más brillante
@@ -5182,6 +5200,7 @@ setTimeout(async()=>{try{
  if(localStorage.getItem(NAME_ASKED_KEY)!==null){pedirNombreUnaVez();setTimeout(avisoVideo,4000);return} // V1.03.163: ya jugaba antes (V1.03.176: aviso del video)
  localStorage.setItem(NAME_ASKED_KEY,'1');
  if(localStorage.getItem(PLAYER_NAME_KEY)!==null||S.started){pedirNombreUnaVez();setTimeout(avisoVideo,4000);return}
+ await IDIOMA.preguntar(); // V2.80: jugador nuevo → primero el idioma
  await ofrecerPresentacion(); // V1.03.176: jugador nuevo → primero la bienvenida de Don en video, después el nombre
  const typed=await gamePanel({title:'BIENVENIDO',text:'Ingresa tu nombre. Puedes cancelar e ingresarlo después desde Configuración.',input:true,placeholder:'Tu nombre',left:{label:'Ahora no',value:null},right:{label:'Guardar',value:'input'}});
  const name=(typed||'').trim().slice(0,20);
@@ -5241,7 +5260,7 @@ window.addEventListener('online',()=>{try{asignarNumero()}catch(e){}});
 /* ===== V1.03.25: Ayuda, lectura en voz alta, instalar, compartir y mensaje del día ===== */
 const SITE_URL='https://gcobos79.github.io/Cuarenta/';
 function siteUrl(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL}
-const HELP=[
+const HELP_ES=[
  {id:'jugar',t:'Cómo jugar (guía para principiantes)',subs:[
   {t:'La baraja y el objetivo',x:['Se juega con 40 cartas: as, del 2 al 7, J, Q y K de los cuatro palos. No hay 8, 9 ni 10.','Cada carta vale su número. El as vale 1, la J vale 8, la Q vale 9 y la K vale 10.','Gana quien llega primero a 40 puntos.'],ex:[{l:'Cartas',c:['A.0','7.1','J.2','Q.3','K.0']}]},
   {t:'Tu turno',x:['En cada sección se reparten 5 cartas a cada jugador. Por turno juegas una carta de tu mano.','Si tu carta puede capturar cartas de la mesa, las captura. Si no puede, se queda en la mesa.','Cuando se acaban las cartas de la mano, se reparte otra sección. Cuatro secciones forman una tanda.']},
@@ -5287,6 +5306,7 @@ function buildHelp(){
  if(helpBuilt)return;helpBuilt=true;
  const speech=('speechSynthesis' in window)||DON_AUDIO_IDS.size>0;
  $('#helpIndex').hidden=true; // el propio acordeón numerado hace de índice
+ const HELP=(IDIOMA.en&&window.IDIOMA_EN&&IDIOMA_EN.help)||HELP_ES; // V2.80: ayuda en inglés
  $('#helpBody').innerHTML=HELP.map((s,i)=>`<section class="help-sec" id="hsec-${s.id}"><div class="help-head"><button type="button" class="help-toggle" aria-expanded="false" data-h="${s.id}"><span class="hs">${i+1}. ${hesc(s.t)}</span></button>${speech?`<button type="button" class="help-say" data-h="${s.id}" aria-label="Leer en voz alta: ${hesc(s.t)}" title="Leer en voz alta">${SPK}</button>`:''}</div><div class="help-content" hidden>${s.subs.map((u,j)=>`<div class="help-sub" id="hsub-${s.id}-${j}"><h4><span class="hs">${i+1}.${j+1} ${hesc(u.t)}</span></h4>${u.x.map(p=>`<p>${hsent(p)}</p>`).join('')}${u.ex?'<div class="help-exs">':''}${(u.ex||[]).map(e=>`<div class="help-ex"><span class="ex-l">${hesc(e.l)}</span><span class="choice-cards">${e.c.map(helpCard).join('')}</span></div>`).join('')}${u.ex?'</div>':''}${u.install?'<button type="button" class="btn start-btn help-act" id="installApp">📲 INSTALAR COMO APLICACIÓN</button><p class="help-note" id="installNote"></p>':''}${u.share?'<button type="button" class="btn start-btn help-act" id="helpShare">📤 COMPARTIR</button>':''}</div>`).join('')}</div></section>`).join('');
  $('#helpIndex').onclick=e=>{const b=e.target.closest('.help-link');if(!b)return;openHelpSection(b.dataset.h,b.dataset.s)};
  $('#helpBody').onclick=e=>{
@@ -5354,7 +5374,7 @@ async function installApp(){
 }
 
 /* --- Compartir --- */
-function shareText(){return 'Te invito a jugar CUARENTA con Don Barajón, el juego de cartas ecuatoriano. Es gratis y se juega desde el celular o la computadora.'}
+function shareText(){return IDIOMA.t('Te invito a jugar CUARENTA con Don Barajón, el juego de cartas ecuatoriano. Es gratis y se juega desde el celular o la computadora.')}
 function openShare(){
  const url=siteUrl(),txt=shareText(),full=txt+' '+url,e=encodeURIComponent,touch='ontouchstart' in window||navigator.maxTouchPoints>0;
  const items=[['WhatsApp','💬','https://wa.me/?text='+e(full)],['Mensajes','✉️','sms:?&body='+e(full)],touch?['Messenger','🗨️','fb-messenger://share/?link='+e(url)]:null,['Correo','📧','mailto:?subject='+e('CUARENTA · Don Barajón')+'&body='+e(full)]].filter(Boolean);
@@ -5495,7 +5515,7 @@ setTimeout(()=>{offerResume()},900);
 // (misma llave). Siempre está en Configuración › PRESENTACIÓN DE DON BARAJÓN › VER. El video se descarga solo al mostrarse; empieza con un toque
 // (el navegador no deja sonar un video sin un toque) y siempre se puede saltar.
 const PRESENTACION_KEY='donBarajonPresentacionV1';
-function bienvenidaActiva(){const b=document.getElementById('bienvenida');return !!b&&!b.classList.contains('hidden')}
+function bienvenidaActiva(){if(IDIOMA.pendiente)return true;/* V2.80: mientras el jugador nuevo elige idioma, los demás avisos esperan */const b=document.getElementById('bienvenida');return !!b&&!b.classList.contains('hidden')}
 function verBienvenida(){return new Promise(res=>{try{
  const w=$('#bienvenida'),v=$('#bvVideo'),play=$('#bvPlay');
  let listo=false;
@@ -5510,6 +5530,7 @@ function verBienvenida(){return new Promise(res=>{try{
 }catch(e){res()}})}
 const VIDEO_AVISO_KEY='donBarajonVideoAvisoV1';
 async function ofrecerPresentacion(){ // jugador nuevo: el video directamente
+ if(IDIOMA.en)return; // V2.80: el video está en español; en inglés no se ofrece
  try{if(localStorage.getItem(PRESENTACION_KEY)!==null)return;localStorage.setItem(PRESENTACION_KEY,'1');localStorage.setItem(VIDEO_AVISO_KEY,'1')}catch(e){return}
  await verBienvenida();
 }
@@ -5517,7 +5538,7 @@ async function ofrecerPresentacion(){ // jugador nuevo: el video directamente
 // Espera a que no haya otra ventana, partida, reparto ni partida pendiente por retomar.
 async function avisoVideo(n=0){
  try{
-  if(localStorage.getItem(VIDEO_AVISO_KEY)!==null)return;
+  if(localStorage.getItem(VIDEO_AVISO_KEY)!==null||IDIOMA.en)return; // V2.80: video solo en español
   if(dailyBusy()||repartiendo||!!snapRead()){if(n<240)setTimeout(()=>avisoVideo(n+1),2500);return}
   localStorage.setItem(VIDEO_AVISO_KEY,'1');localStorage.setItem(PRESENTACION_KEY,'1');
   const r=await gamePanel({title:'DON BARAJÓN TIENE ALGO NUEVO',text:'Grabó un video de bienvenida de menos de un minuto. ¿Lo ves? Después lo tienes siempre en Configuración.',left:{label:'AHORA NO',value:false},right:{label:'VER',value:true}});

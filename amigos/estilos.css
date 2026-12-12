@@ -341,3 +341,6 @@ body.cuatro .estado .reloj{width:14px;height:19px;margin:-4px 4px -3px 0}
 @keyframes parpadeoComenzar{0%,100%{filter:brightness(1);box-shadow:0 0 8px 1px #c9a45c4d}50%{filter:brightness(1.65);box-shadow:0 0 20px 7px #f6d48dcc}}
 #principal.parpadea:not(:disabled){animation:parpadeoComenzar .9s ease-in-out infinite!important}
 @media (prefers-reduced-motion:reduce){#principal.parpadea:not(:disabled){animation:none!important;box-shadow:0 0 18px 6px #f6d48dcc}}
+
+/* V2.80: botón de idioma (ES / EN) en el pie */
+.pie .tg#btnIdioma{font:700 12px "DM Sans",sans-serif;letter-spacing:.04em}

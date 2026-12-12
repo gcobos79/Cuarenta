@@ -556,6 +556,12 @@
   $('#lbCopiar').onclick = async () => { try { await navigator.clipboard.writeText(S.codigo); toast('Código copiado: ' + S.codigo, 2000); } catch (e) { toast('Código: ' + S.codigo, 3000); } };
   $('#btnVoz').onclick = () => { Voz.alternar(); dibujar(); if (Voz.activa()) Voz.hablar('La voz está activada.'); };
   $('#btnSonido').onclick = () => { Efectos.alternarSonido(); dibujar(); };
+  { // V2.80: idioma (ES / EN) en el pie; el jugador nuevo lo elige al entrar
+    const I = window.IDIOMA, b = $('#btnIdioma'), pinta = () => { if (b) b.textContent = I && I.en ? 'EN' : 'ES'; };
+    pinta();
+    if (I) { if (b) b.onclick = () => I.poner(I.en ? 'es' : 'en'); I.alCambiar(() => { pinta(); try { Voz.callar(); } catch (e) { } dibujar(); }); I.preguntar(); }
+    else if (b) b.hidden = true;
+  }
   $('#codigoSala').addEventListener('input', e => { e.target.value = Red.normaliza(e.target.value); });
   // V2.39: el campo del código muestra en gris cómo se escribe: cursor, A, AB, ABC (un paso por segundo), ABC unos 4 s, se borra y vuelve a empezar.
   // Se detiene al tocar el campo o escribir; si queda vacío, vuelve a empezar. Con «reducir movimiento» queda «ABC» fijo.
