@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bienvenida de Don Barajón (prueba)</title>
+<meta name="claude:search" content="Reproductor de prueba de un video vertical de bienvenida para un juego de cartas. Se elige una voz del teléfono y el personaje narra las frases del guion sobre el video, con música suave. Fondo oscuro y botones dorados.">
+<link rel="preload" href="guion.json" as="fetch" crossorigin>
+<style>body,html{margin:0;height:100%;background:#000;color:#f3ead9;font-family:"DM Sans",system-ui,sans-serif}.marco{position:fixed;inset:0;display:grid;place-items:center}video{max-width:100vw;max-height:100dvh;aspect-ratio:9/16;background:#100f0d}.capa{position:fixed;inset:0;display:grid;place-items:center;background:#080a08e6;padding:20px;z-index:2}.caja{width:min(420px,92vw);border:1px solid #b9955e;border-radius:18px;background:linear-gradient(145deg,#27352d,#111914);padding:24px;text-align:center}h1{font-size:22px;letter-spacing:2px;color:#ecd09c;margin:0 0 6px}p{font-size:13px;color:#cbbd9f;margin:6px 0 14px}select{width:100%;padding:10px;border-radius:8px;background:#121512;color:#eee;border:1px solid #8d704b;margin-bottom:10px;font-size:14px}button{width:100%;padding:13px;border:0;border-radius:8px;background:#c69b60;color:#17120c;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer;margin-top:6px}button.sec{background:#171b17;color:#d9c69f;border:1px solid #b99762}.saltar{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:auto;padding:8px 14px;background:#000a;color:#ecd09c;border:1px solid #b99762;font-size:12px}.oculto{display:none!important}</style>
+</head>
+<body>
+<div class="marco"><video id="v" src="bienvenida.mp4" playsinline preload="auto"></video></div>
+<button id="saltar" class="saltar oculto">SALTAR ›</button>
+
+<div id="inicio" class="capa">
+  <div class="caja">
+    <h1>BIENVENIDA · PRUEBA</h1>
+    <p>Versión de prueba: Don habla con la voz de este celular.</p>
+    <select id="voces"><option>Cargando voces…</option></select>
+    <button id="probar" class="sec">PROBAR VOZ</button>
+    <button id="ver">▶ VER LA BIENVENIDA</button>
+  </div>
+</div>
+
+<div id="fin" class="capa oculto">
+  <div class="caja">
+    <h1>¿OTRA VEZ?</h1>
+    <button id="repetir">↻ VER DE NUEVO</button>
+    <button id="cambiar" class="sec">CAMBIAR LA VOZ</button>
+  </div>
+</div>
+
+<script>const VEL=1.15,TONO=.85,v=document.getElementById('v'),sel=document.getElementById('voces'),syn=window.speechSynthesis;let frases=[],sig=0,esperando=null,hablando=!1,corriendo=!1,grabada=!1;fetch('guion.json').then(e=>e.json()).then(e=>{if(frases=e.frases,grabada=!!e.voz_grabada,grabada){for(const e of['voces','probar'])document.getElementById(e).classList.add('oculto');document.querySelector('#inicio p').textContent='Sube el volumen.',document.getElementById('cambiar').classList.add('oculto')}});const HOMBRE=/jorge|diego|juan|carlos|pablo|andr[eé]s|enrique|miguel|ra[uú]l|alvaro|álvaro|jos[eé]|antonio|sergio|male|hombre|masculin/i,AMERICA=/es[-_](ec|us|mx|co|pe|419|ar|cl|ve)/i;function puntaje(e){return(HOMBRE.test(e.name)?4:0)+(AMERICA.test(e.lang)?2:0)+(e.localService?1:0)}function cargarVoces(){const e=(syn?syn.getVoices():[]).filter(e=>/^es/i.test(e.lang)).sort((e,n)=>puntaje(n)-puntaje(e));if(!e.length)return void(sel.innerHTML='<option value="">Voz en español del sistema</option>');const n=localStorage.getItem('bienvenidaVoz');sel.innerHTML=e.map(e=>`<option value="${e.voiceURI}">${e.name} (${e.lang})${HOMBRE.test(e.name)?' · hombre':''}</option>`).join(''),n&&e.some(e=>e.voiceURI===n)&&(sel.value=n)}syn&&(cargarVoces(),syn.onvoiceschanged=cargarVoces),sel.onchange=()=>{try{localStorage.setItem('bienvenidaVoz',sel.value)}catch(e){}};const vivas=[];let inicioVoz=0,limiteVoz=0;function decir(e){if(!syn)return;const n=new SpeechSynthesisUtterance(e),o=syn.getVoices().find(e=>e.voiceURI===sel.value);o?(n.voice=o,n.lang=o.lang):n.lang='es-US',n.rate=VEL,n.pitch=.85,n.onend=n.onerror=()=>{hablando=!1},vivas.push(n),vivas.length>20&&vivas.shift(),hablando=!0,inicioVoz=performance.now(),limiteVoz=inicioVoz+1e3*(e.length/9+1.5),syn.speak(n)}function libre(){const e=performance.now();return!hablando||e>limiteVoz||!(!syn||syn.speaking||syn.pending||!(e-inicioVoz>600))}function vigilar(){if(corriendo&&!grabada){if(esperando&&libre()){const e=esperando;esperando=null,decir(e.texto),v.play()}for(;!esperando&&sig<frases.length&&v.currentTime>=frases[sig].t;){const e=frases[sig++];libre()?decir(e.texto):(esperando=e,v.pause())}requestAnimationFrame(vigilar)}}function empezar(){if(document.getElementById('inicio').classList.add('oculto'),document.getElementById('fin').classList.add('oculto'),document.getElementById('saltar').classList.remove('oculto'),syn){syn.cancel();const e=new SpeechSynthesisUtterance(' ');vivas.push(e),syn.speak(e)}sig=0,esperando=null,hablando=!1,corriendo=!0,v.currentTime=0,v.play(),requestAnimationFrame(vigilar)}function terminar(){corriendo=!1,syn&&syn.cancel(),v.pause(),document.getElementById('saltar').classList.add('oculto'),document.getElementById('fin').classList.remove('oculto')}document.getElementById('ver').onclick=empezar,document.getElementById('repetir').onclick=empezar,document.getElementById('saltar').onclick=terminar,document.getElementById('cambiar').onclick=()=>{document.getElementById('fin').classList.add('oculto'),document.getElementById('inicio').classList.remove('oculto')},document.getElementById('probar').onclick=()=>{syn&&(syn.cancel(),decir('¡Buenas, buenas! Yo soy Don Barajón.'))},v.onended=()=>{setTimeout(terminar,libre()?300:1800)};</script>
+</body>
+</html>
