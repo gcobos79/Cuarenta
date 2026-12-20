@@ -220,6 +220,268 @@
     <button type="button" class="hx-tab" data-t="jug" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">👥</i><span>JUGADORES</span></button>
     <button type="button" class="hx-tab" data-t="com" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">💬</i><span>COMENTARIOS</span><b class="hx-nb" id="hxNbCom" hidden></b></button>
    </nav>
+   <div class="hx-pane hx-registro" id="hxEquipo" role="tabpanel">
+    <header class="hx-reg-intro"><span class="hx-reg-kicker">CENTRO DE CONSULTA</span><h3>Tu actividad de juego</h3><p>Consulta la partida en curso, recupera partidas guardadas y revisa resultados y evolución. Cada bloque tiene una función concreta.</p></header>
+    <section class="hx-reg-group hx-reg-current"><div class="hx-reg-group-head"><span>01</span><div><h3>Partida en curso</h3><p>Estado y registro de la partida que estás jugando ahora.</p></div></div>
+    <section class="hx-sec hx-reg-card" id="hxCurso">
+     <h4 class="hx-h">PARTIDA ACTUAL</h4>
+     <p class="hx-curso solo-admin" id="hxCursoTxt" hidden></p>
+     <div class="hdb-acciones solo-admin"><button class="btn secondary" id="viewCurrentLog" type="button">VER REGISTRO</button><button class="btn secondary" id="copyCurrentLog" type="button">COPIAR</button></div>
+     <div class="hdb-acciones solo-rev"><button class="btn start-btn" id="svSeguir" type="button">💾 GUARDAR Y SEGUIR</button><button class="btn secondary" id="svSalir" type="button">GUARDAR Y SALIR</button></div>
+     <p class="panel-note solo-rev" id="svNota">Guarda esta partida tal como está, con su registro. No cuenta como derrota.</p>
+     <div class="uj" id="ultimasJugadas" aria-live="polite"></div>
+     <p class="panel-note" id="viewCurrentNote"></p>
+    </section>
+    </section>
+    <section class="hx-reg-group"><div class="hx-reg-group-head"><span>02</span><div><h3>Partidas guardadas</h3><p>Registros que puedes consultar, copiar o recuperar.</p></div></div>
+    <details class="hx-acc solo-rev" id="hxAccAmigos"><summary><span>🤝 ÚLTIMA PARTIDA DE AMIGOS</span><em id="hxNbAmi"></em></summary><div class="hx-acc-in"><p class="hx-curso" id="hxAmiTxt"></p><div class="hdb-acciones" id="hxAmiBtns"><button class="btn secondary" id="verAmigos" type="button">VER REGISTRO</button><button class="btn secondary" id="copiarAmigos" type="button">COPIAR</button></div><p class="panel-note" id="hxAmiNota">Se guarda la última partida en línea de este dispositivo; tu amigo guarda la suya en el suyo.</p></div></details>
+    <details class="hx-acc solo-rev" id="hxAccGuardadas"><summary><span id="svTitulo">💾 PARTIDAS GUARDADAS</span></summary><div class="hx-acc-in"><div class="match-history-list" id="svLista"></div></div></details>
+    </section>
+    <section class="hx-reg-group"><div class="hx-reg-group-head"><span>03</span><div><h3>Historial de resultados</h3><p>Busca partidas por jugador y periodo. Abre cada resultado para ver sus datos y acciones disponibles.</p></div></div>
+    <details class="hx-acc solo-rev" id="hxAccUltimas"><summary><span>📋 MIS PARTIDAS</span><em id="hxNbUlt"></em></summary><div class="hx-acc-in"><div class="solo-admin pc-busca" data-noi18n><input id="pcBuscaJug" type="text" maxlength="40" placeholder="Jugador (vacío = todos)" autocomplete="off"><button class="btn secondary" id="pcBuscaBtn" type="button">BUSCAR EN EL SERVIDOR</button><button class="btn secondary" id="pcMiasBtn" type="button" hidden>MIS PARTIDAS</button><div class="pc-nota" id="pcBuscaNota">Partidas completas de Leyenda, Iluminado y Mítico (y de los colaboradores « »).</div></div><div class="hx-per pc-per" id="pcPer" data-noi18n><button type="button" data-d="1" class="on">HOY</button><button type="button" data-d="3">3 DÍAS</button><button type="button" data-d="5">5 DÍAS</button><button type="button" data-d="0">TODAS</button></div><div class="pc-nota pc-estado" id="pcEstado" data-noi18n></div><div class="match-history-list" id="matchHistoryList"><div class="match-history-empty">Todavía no hay partidas guardadas.</div></div><button type="button" class="pc-mas" id="pcMas" data-noi18n hidden>MOSTRAR MÁS ▾</button><div class="hdb-acciones" style="margin-top:8px"><button class="btn secondary" id="clearMatchHistory" type="button">BORRAR LAS PARTIDAS</button></div></div></details>
+    </section>
+    <section class="hx-reg-group"><div class="hx-reg-group-head"><span>04</span><div><h3>Análisis de juego</h3><p>Consulta tu perfil y los informes de evaluación.</p></div></div>
+    <details class="hx-acc solo-rev" id="hxAccPerfil"><summary><span>🧬 PERFIL DE JUEGO</span></summary><div class="hx-acc-in"><pre class="ev-informe" id="perfilSubTxt"></pre></div></details>
+    <details class="hx-acc solo-rev" id="hxAccEval"><summary><span>🧪 EVALUACIÓN DEL PERFIL</span><em>experimental</em></summary><div class="hx-acc-in"><div class="hdb-acciones"><button class="btn secondary" id="evalCopiar" type="button">COPIAR INFORME</button></div><pre class="ev-informe" id="evalPerfil"></pre></div></details>
+    </section>
+    <details class="hx-acc solo-admin admin-pruebas" id="adminPruebas" hidden><summary><span>🎖 PRUEBA DE GALARDONES</span><em>solo administrador</em></summary><div class="hx-acc-in">
+     <p class="panel-note">Es una vista previa: no cambia tu avance real ni el marcador.</p>
+     <div class="ap-fila"><span>Pantalla final al ganar · Normal</span><button type="button" data-ap="final" data-n="1" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="1" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Pantalla final al ganar · Avanzado</span><button type="button" data-ap="final" data-n="2" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="2" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Pantalla final al ganar · Experto</span><button type="button" data-ap="final" data-n="3" data-r="1">1 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="2">2 DE 3</button><button type="button" data-ap="final" data-n="3" data-r="3">3 DE 3 + AS</button></div>
+     <div class="ap-fila"><span>Ceremonia de entrega</span><button type="button" data-ap="cer" data-n="1">BRONCE</button><button type="button" data-ap="cer" data-n="2">PLATA</button><button type="button" data-ap="cer" data-n="3">ORO</button></div>
+     <div class="ap-fila"><span>El Palco de Honor (galardón) con ejemplos</span><button type="button" data-ap="palco" data-m="vacio">VACÍO</button><button type="button" data-ap="palco" data-m="bronce">BRONCE</button><button type="button" data-ap="palco" data-m="plata">BRONCE + PLATA</button><button type="button" data-ap="palco" data-m="oro">LOS TRES</button></div>
+    </div></details>
+   </div>
+
+/* Registro: jerarquía de consulta y lectura */
+#panelHist .hx-registro{display:flex;flex-direction:column;gap:14px}
+#panelHist .hx-reg-intro{padding:15px 14px 13px;border:1px solid var(--hx-line2);border-radius:15px;background:linear-gradient(135deg,#20372a,#17231b 72%)}
+#panelHist .hx-reg-kicker{display:block;margin-bottom:5px;color:var(--hx-gold);font:800 9px "DM Sans",sans-serif;letter-spacing:.16em}
+#panelHist .hx-reg-intro h3{margin:0 0 5px;color:#fff4d6;font:800 19px/1.2 "DM Sans",sans-serif}
+#panelHist .hx-reg-intro p,#panelHist .hx-reg-group-head p{margin:0;color:var(--hx-mut);font-size:12px;line-height:1.45}
+#panelHist .hx-reg-group{padding:11px;border:1px solid var(--hx-line);border-radius:14px;background:#121c16}
+#panelHist .hx-reg-group-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}
+#panelHist .hx-reg-group-head>span{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #c9a45c77;border-radius:8px;color:var(--hx-gold);font:800 11px "DM Sans",sans-serif}
+#panelHist .hx-reg-group-head h3{margin:0 0 3px;color:#f3e8d2;font:800 13px "DM Sans",sans-serif;letter-spacing:.04em}
+#panelHist .hx-reg-group .hx-acc{margin:8px 0 0;border-color:var(--hx-line2);border-radius:11px;background:var(--hx-card)}
+#panelHist .hx-reg-group .hx-acc>summary{min-height:42px;padding:11px 12px;font-size:11px;letter-spacing:.035em}
+#panelHist .hx-reg-group .hx-sec{margin:0;padding:10px;border:1px solid var(--hx-line2);border-radius:11px;background:var(--hx-card)}
+#panelHist .hx-reg-group .hx-sec .hx-h{margin-top:0}
+#panelHist .hx-reg-group .hx-acc-in{padding:0 10px 10px}
+#panelHist .hx-reg-group .hx-acc-in>.pc-busca{margin-top:8px}
+@media(min-width:600px){#panelHist .hx-registro{gap:16px}#panelHist .hx-reg-group{padding:14px}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+<g id="bJ">
+  <line x1="72" y1="60" x2="72" y2="24" stroke="#b88a1a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="72" cy="22" r="4.2" fill="#e8b930" stroke="#8a6410" stroke-width="1"/>
+  <path d="M8,60 L17,40 Q42,33 67,40 L76,60 Z" fill="var(--c)" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M29,40 L42,57 L55,40 Z" fill="#e8b930" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M14,52 L22,47 L30,52 L22,57 Z M70,52 L62,47 L54,52 L62,57 Z" fill="#f3d36b" stroke="#8a6410" stroke-width=".8"/>
+  <rect x="36.5" y="31" width="11" height="11" fill="#f1c79b" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="42" cy="24" rx="12.5" ry="13.5" fill="#f6d3ad" stroke="#222" stroke-width="1.6"/>
+  <path d="M29.5,25 Q27,12 42,10 Q57,12 54.5,25 Q52,16 42,16.5 Q32,16 29.5,25 Z" fill="#6a4524" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M29.5,24 Q26,33 30,38 Q30,30 32,26 Z M54.5,24 Q58,33 54,38 Q54,30 52,26 Z" fill="#6a4524" stroke="#222" stroke-width="1"/>
+  <path d="M27,17 Q42,-1 58,17 L56.5,20 Q42,9.5 28.5,20 Z" fill="var(--c)" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M49,6 Q66,-6 74,9 Q63,4 53,13 Z" fill="#e8b930" stroke="#8a6410" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="37" cy="25" r="1.6" fill="#222"/><circle cx="47" cy="25" r="1.6" fill="#222"/>
+  <path d="M42.4,27 Q40,30.2 42.8,31.2" fill="none" stroke="#8a5a2b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M38.5,34 Q42,36.5 45.5,34" fill="none" stroke="#7a2b24" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+
+<g id="bQ">
+  <line x1="72" y1="60" x2="72" y2="28" stroke="#4f8a3a" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="var(--c)" stroke="#222" stroke-width="1"><circle cx="72" cy="19" r="3.6"/><circle cx="67.2" cy="23" r="3.6"/><circle cx="76.8" cy="23" r="3.6"/><circle cx="68.9" cy="28" r="3.6"/><circle cx="75.1" cy="28" r="3.6"/></g>
+  <circle cx="72" cy="24" r="3" fill="#f3d36b" stroke="#8a6410" stroke-width=".8"/>
+  <path d="M8,60 L17,41 Q42,34 67,41 L76,60 Z" fill="var(--c)" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M22,41 Q42,52 62,41 L58,38 Q42,46 26,38 Z" fill="#fffaf0" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="42" cy="50" r="3" fill="#e8b930" stroke="#8a6410" stroke-width=".8"/>
+  <path d="M14,55 L22,50 L30,55 L22,60 Z M70,55 L62,50 L54,55 L62,60 Z" fill="#f3d36b" stroke="#8a6410" stroke-width=".8"/>
+  <path d="M27,22 Q22,38 26,50 Q30,40 31,28 Z M57,22 Q62,38 58,50 Q54,40 53,28 Z" fill="#c9923a" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="36.5" y="31" width="11" height="11" fill="#f1c79b" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="42" cy="25" rx="12" ry="13.5" fill="#f6d3ad" stroke="#222" stroke-width="1.6"/>
+  <path d="M30,24 Q29,13 42,12 Q55,13 54,24 Q50,17 42,17.5 Q34,17 30,24 Z" fill="#c9923a" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M29,17 L30.5,5 L36,11 L42,2.5 L48,11 L53.5,5 L55,17 Z" fill="#e8b930" stroke="#8a6410" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="42" cy="9" r="1.7" fill="var(--c)" stroke="#222" stroke-width=".6"/>
+  <circle cx="37" cy="26" r="1.6" fill="#222"/><circle cx="47" cy="26" r="1.6" fill="#222"/>
+  <path d="M42.4,28 Q40,31 42.8,32" fill="none" stroke="#8a5a2b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M38.5,35 Q42,37.5 45.5,35" fill="none" stroke="#b02a3a" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+
+<g id="bK">
+  <line x1="72" y1="60" x2="72" y2="22" stroke="#b88a1a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M68,22 H76 M72,17 V27" stroke="#b88a1a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M8,60 L16,41 Q42,34 68,41 L76,60 Z" fill="var(--c)" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18,41 Q42,56 66,41 L62,37 Q42,49 22,37 Z" fill="#fffaf0" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="#222"><circle cx="26" cy="41" r="1.2"/><circle cx="33" cy="46" r="1.2"/><circle cx="42" cy="49" r="1.2"/><circle cx="51" cy="46" r="1.2"/><circle cx="58" cy="41" r="1.2"/></g>
+  <rect x="36.5" y="31" width="11" height="11" fill="#f1c79b" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="42" cy="25" rx="12.5" ry="13.5" fill="#f6d3ad" stroke="#222" stroke-width="1.6"/>
+  <path d="M29.5,27 Q28,40 42,44 Q56,40 54.5,27 Q51,35 42,36 Q33,35 29.5,27 Z" fill="#8a8f98" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M30,24 Q29,13 42,12 Q55,13 54,24 Q50,18 42,18 Q34,18 30,24 Z" fill="#8a8f98" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M28,17 L29,5 L35.5,11 L42,1.5 L48.5,11 L55,5 L56,17 Z" fill="#e8b930" stroke="#8a6410" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M42,-4 V3 M39,-1 H45" stroke="#e8b930" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="37" cy="25" r="1.6" fill="#222"/><circle cx="47" cy="25" r="1.6" fill="#222"/>
+  <path d="M42.4,27 Q40,30 42.8,31" fill="none" stroke="#8a5a2b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M36,32.5 Q42,35 48,32.5" fill="none" stroke="#5c6068" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g id="mk">
+  <line x1="62" y1="140" x2="138" y2="140" stroke="#222" stroke-width="1.2" opacity=".35"/>
+</g>
+<g id="figJ"><g transform="translate(100 140) scale(1.3) translate(-100 -140)"><use href="#mk"/><g transform="translate(58,80)"><use href="#bJ"/></g><g transform="rotate(180 100 140) translate(58,80)"><use href="#bJ"/></g></g></g>
+<g id="figQ"><g transform="translate(100 140) scale(1.3) translate(-100 -140)"><use href="#mk"/><g transform="translate(58,80)"><use href="#bQ"/></g><g transform="rotate(180 100 140) translate(58,80)"><use href="#bQ"/></g></g></g>
+<g id="figK"><g transform="translate(100 140) scale(1.3) translate(-100 -140)"><use href="#mk"/><g transform="translate(58,80)"><use href="#bK"/></g><g transform="rotate(180 100 140) translate(58,80)"><use href="#bK"/></g></g></g>
+</defs></svg>
+
+<div id="ajPanel" class="hidden" role="dialog" aria-label="Ajuste de pantalla">
+ <h3>AJUSTE DE PANTALLA</h3>
+ <p>Mira la mesa mientras mueves las barras. Se guarda en este aparato.</p>
+ <div class="aj-f"><span>ALTURA</span><b id="ajAltoV" data-noi18n>100 %</b></div>
+ <input type="range" id="ajAlto" min="70" max="100" step="1" value="100" aria-label="Altura del juego">
+ <div class="aj-f"><span>ANCHURA</span><b id="ajAnchoV" data-noi18n>100 %</b></div>
+ <input type="range" id="ajAncho" min="70" max="100" step="1" value="100" aria-label="Anchura del juego">
+ <div class="aj-f"><span>ANCLAR</span></div>
+ <div class="aj-an" id="ajAncla"><button type="button" data-a="t">ARRIBA</button><button type="button" data-a="c">CENTRO</button><button type="button" data-a="b">ABAJO</button></div>
+ <p id="ajDiag" class="aj-diag" data-noi18n></p>
+ <div class="aj-bt"><button type="button" id="ajReset">RESTABLECER</button><button type="button" id="ajMax">MÁXIMO</button><button type="button" id="ajListo" class="ok">LISTO</button></div>
+</div>
+<div id="rotateOverlay" role="alert" aria-live="assertive"><div class="rotate-box"><div class="rotate-icon" aria-hidden="true">📱</div><h2>GIRA TU CELULAR</h2><p>CUARENTA se juega con el teléfono en vertical. Ponlo derecho para continuar.</p></div></div>
+<div class="scene">
+
+<div class="layout"><div class="ver-flot" id="verFlot" hidden role="status"></div><div class="top"><div class="scores"><div class="score"><label id="playerScoreLabel">TÚ</label><div class="score-line"><span class="pc-i cl"><em>PUNTOS</em><strong id="score0">00</strong></span><span class="pc-i cl" id="cardsBox0"><em>CARTAS</em><strong id="cards0">00</strong></span></div><div class="wins-line"><span>PARTIDAS GANADAS</span><strong id="wins0">0</strong></div></div><div class="score"><label>DON BARAJÓN</label><div class="score-line"><span class="pc-i cl"><em>PUNTOS</em><strong id="score1">00</strong></span><span class="pc-i cl" id="cardsBox1"><em>CARTAS</em><strong id="cards1">00</strong></span></div><div class="wins-line"><span>PARTIDAS GANADAS</span><strong id="wins1">0</strong></div></div></div><div class="credit-neon" aria-hidden="true"></div><div class="settings-stack"><div class="match-elapsed" aria-live="off"><span>TIEMPO DE PARTIDA</span><strong id="matchElapsed">00:00</strong></div></div></div>
+<main class="board">
+<section class="rowhand opponent"><div id="hand1" class="hand"></div><div class="pile" id="pile1" aria-label="Cartas levantadas de Don Barajón"></div></section>
+<section class="felt"><div id="asMesa" aria-hidden="true"></div><div class="meta" id="meta"><span id="round">PARTIDA NUEVA</span><span id="turn">ESPERANDO</span><div class="meta-msg" id="metaMsg" aria-live="polite"><div class="meta-msg-in" id="metaMsgIn"></div></div></div><label>MESA DE JUEGO</label><span class="stars-meter" id="starsMeter" role="img" aria-label="Estrellas del nivel"></span><div id="table" class="table"></div><div class="felt-lock" id="feltLock" aria-hidden="true">🔒</div><div class="lm" id="lm" aria-hidden="true"><i class="lm-c"></i><i class="lm-c"></i><i class="lm-c"></i><i class="lm-c"></i></div></section>
+<section class="rowhand player"><button class="niv-flecha" id="nivPrev" type="button" aria-label="Nivel anterior" title="Nivel anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="hand0" class="hand"></div><button class="niv-flecha" id="nivNext" type="button" aria-label="Nivel siguiente" title="Nivel siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pile" id="pile0" aria-label="Tus cartas levantadas"></div></section>
+<div class="footer">
+ <span id="notice" class="game-message" aria-live="polite">Tus cartas están repartidas. Puedes comenzar cuando quieras.</span>
+ <div class="footer-actions">
+  <div class="ajustes-solo"><button class="tg" id="soloVoz" type="button" aria-pressed="true" title="Voz de Don Barajón" aria-label="Voz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 13h5"/><path class="tacha" d="M3 3l18 18"/></svg></button><button class="tg" id="soloSonido" type="button" aria-pressed="true" title="Sonido de las cartas" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="tacha" d="M3 3l18 18"/></svg></button><button class="tg" id="settingsBtn" type="button" title="Configuración" aria-label="Configuración"><svg class="rel" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button><button class="tg hidden" id="consejoBtn" type="button" title="Consejo: la carta que más conviene" aria-label="Consejo: la carta que más conviene botar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button></div>
+  <button class="btn secondary" id="claimRonda" disabled="disabled" hidden>RECLAMAR RONDA</button>
+  <button class="btn secondary" id="modeBtn" type="button">CON AMIGOS</button>
+  <button class="btn start-btn" id="beginGame" type="button">COMENZAR</button>
+  <button class="btn danger" id="endGame" disabled="disabled" hidden>TERMINAR PARTIDA</button>
+ </div>
+</div><div class="reviewbar" id="reviewbar"><span class="step" id="reviewstep">REVISIÓN DE JUGADA</span><span class="hint" id="reviewhint">Primero viaja tu carta; después se identifica la combinación y se recogen las cartas.</span><button class="btn secondary" id="continueTurn" disabled="disabled" hidden>CONTINUAR</button></div></main></div></div>
+<div class="panel-wrap hidden" id="comentPanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="cpTitle"><h3 id="cpTitle">TU COMENTARIO</h3><p>¿Qué te gusta del juego? ¿Qué no? ¿Qué cambiarías? Escribe lo que quieras.</p><textarea id="cpTexto" maxlength="2000" rows="6" placeholder="Escribe aquí tu comentario…"></textarea><div class="cp-cuenta" id="cpCuenta">0 / 2000</div><div class="gp-actions"><button class="btn secondary" id="cpCancelar" type="button">CANCELAR</button><button class="btn start-btn" id="cpEnviar" type="button" disabled="disabled">ENVIAR</button></div></div></div>
+<div class="panel-wrap hidden" id="gamePanel"><div class="game-panel" role="dialog" aria-modal="true" aria-labelledby="gpTitle"><h3 id="gpTitle"></h3><p id="gpText"></p><input id="gpInput" type="text" maxlength="20" autocomplete="off" hidden><div class="gp-actions"><button class="btn secondary" id="gpExtra" type="button" hidden></button><button class="btn secondary" id="gpNo" type="button"></button><button class="btn start-btn" id="gpYes" type="button"></button></div></div></div>
+<div class="overlay hidden" id="settings">
+ <div class="dialog settings-dialog">
+  <div class="settings-title"><h2>CONFIGURACIÓN</h2><div class="settings-title-actions"><button class="btn secondary" id="viewBack" type="button">← VOLVER</button><button class="btn secondary" id="helpBtn" type="button">AYUDA</button><button class="btn secondary" id="closeSettings" type="button">CERRAR</button></div></div>
+  <div class="settings-main" id="settingsMain">
+  <p class="settings-description" id="settingsSubtitle">Personaliza la partida</p>
+  <p class="settings-description" id="settingsLockNotice" role="status">La configuración no se puede cambiar durante una partida. Para modificar estas opciones, primero debes terminar la partida.</p>
+  <div class="settings-tabs" id="settingsTabs" role="tablist">
+   <button class="settings-tab active" id="tabPartida" type="button" role="tab" aria-selected="true" data-tab="partida">PARTIDA<span class="tab-cand" aria-hidden="true">🔒</span></button>
+   <button class="settings-tab" id="tabReglas" type="button" role="tab" aria-selected="false" data-tab="reglas">REGLAS<span class="tab-cand" aria-hidden="true">🔒</span></button>
+   <button class="settings-tab" id="tabPrefs" type="button" role="tab" aria-selected="false" data-tab="prefs">PREFERENCIAS</button>
+   <button class="settings-tab" id="tabPremios" type="button" role="tab" aria-selected="false" data-tab="premios">GALARDÓN</button>
+   <button class="settings-tab" id="tabHist" type="button" role="tab" aria-selected="false" data-tab="hist">JUGADAS</button>
+  </div>
+  <section class="settings-tabpanel active" id="panelPartida" role="tabpanel">
+  <div class="bloq-aviso" role="note"><i aria-hidden="true">🔒</i><p><b>Tu nombre, quién comienza y el nivel</b> no se cambian en plena partida, para que el resultado sea justo. Se desbloquean solos al terminar.</p></div>
+  <section class="settings-options" id="gameSetup">
+   <div class="settings-option">
+    <label class="setup-label" for="playerName">TU NOMBRE</label>
+    <input id="playerName" type="text" maxlength="20" autocomplete="off" placeholder="Escribe tu nombre">
+   </div>
+   <div class="settings-option">
+    <span class="setup-label">QUIÉN COMIENZA</span>
+    <div class="switch-row"><span class="switch-side active" data-for="firstToggle" data-right="0">Jugador</span><button class="two-switch" id="firstToggle" type="button" role="switch" aria-checked="false" aria-label="Quién comienza: jugador o Don Barajón" data-player="0"><span class="ts-thumb"></span></button><span class="switch-side" data-for="firstToggle" data-right="1">Don Barajón</span></div>
+   </div>
+   <div class="settings-option">
+    <div class="setup-level-head"><span class="setup-label">NIVEL DE DON BARAJÓN</span><strong id="levelValue">1 · NORMAL</strong></div>
+    <input id="aiLevel" type="range" min="1" max="6" step="1" value="1" aria-label="Nivel de Don Barajón">
+    <div class="level-marks"><span>Normal</span><span>Avanzado</span><span>Experto</span><span>Leyenda</span><span>Iluminado</span><span>Mítico</span></div>
+    <p class="option-help" id="levelLockNote"></p>
+   </div>
+  </section>
+  </section>
+  <section class="settings-tabpanel" id="panelReglas" role="tabpanel">
+   <div class="bloq-aviso" role="note"><i aria-hidden="true">🔒</i><p><b>Las reglas</b> se eligen antes de empezar y valen para toda la partida. Podrás cambiarlas cuando termine.</p></div>
+   <div class="settings-option">
+    <span class="setup-label">38 QUE NO JUEGAN</span>
+    <p class="option-help">A los 38 puntos, solo una caída gana el juego.</p>
+    <div class="switch-row"><span class="switch-side active" data-for="rule38Switch" data-right="0">Desactivada</span><button class="two-switch green" id="rule38Switch" type="button" role="switch" aria-checked="false" aria-label="Regla 38 que no juegan: activada o desactivada"><span class="ts-thumb"></span></button><span class="switch-side" data-for="rule38Switch" data-right="1">Activada</span></div>
+   </div>
+   <div class="settings-option">
+    <span class="setup-label">4 DE FALTA</span>
+    <p class="option-help">Si quien reparte no levanta ninguna carta en la primera mano, el rival cobra 4 puntos.</p>
+    <div class="switch-row"><span class="switch-side active" data-for="falta4Switch" data-right="0">Desactivada</span><button class="two-switch green" id="falta4Switch" type="button" role="switch" aria-checked="false" aria-label="Regla 4 de falta: activada o desactivada"><span class="ts-thumb"></span></button><span class="switch-side" data-for="falta4Switch" data-right="1">Activada</span></div>
+   </div>
+   <div class="settings-option solo-rev" id="equilibradoOpt">
+    <span class="setup-label">BARAJADO EQUILIBRADO</span>
+    <p class="option-help">Experimental. Antes de repartir cada tanda, el juego la prueba en secreto y, si sale muy cargada para un lado, vuelve a barajar. Don no ve nada nuevo.</p>
+    <div class="switch-row"><span class="switch-side active" data-for="equilibradoSwitch" data-right="0">Apagado</span><button class="two-switch green" id="equilibradoSwitch" type="button" role="switch" aria-checked="false" aria-label="Barajado equilibrado: encendido o apagado"><span class="ts-thumb"></span></button><span class="switch-side" data-for="equilibradoSwitch" data-right="1">Encendido</span></div>
+   </div>
+  </section>
+  <section class="settings-tabpanel pf-nuevo" id="panelPrefs" role="tabpanel">
+   <section class="pf-grupo pf-dueno solo-dueno"><div class="pf-cab">ADMINISTRADOR</div><div class="pf-tarjeta">
+    <div class="settings-option pf-fila" id="vistaJugadorOpt">
+     <div class="pf-ico" aria-hidden="true">👑</div><div class="pf-txt"><span class="pf-tit">Ver como jugador normal</span><span class="pf-sub">Solo tú ves esta opción. Tus partidas se siguen guardando como tuyas.</span></div>
+     <div class="switch-row"><span class="switch-side active" data-for="vistaJugadorSwitch" data-right="0">Dueño</span><button class="two-switch green" id="vistaJugadorSwitch" type="button" role="switch" aria-checked="false" aria-label="Ver el juego como un jugador normal, sin privilegios: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side" data-for="vistaJugadorSwitch" data-right="1">Jugador normal</span></div>
+    </div>
+   </div></section>
+   <section class="pf-grupo"><div class="pf-cab">TÚ Y EL JUEGO</div><div class="pf-tarjeta">
+    <div class="settings-option pf-fila pf-seg" id="idiomaOpt" data-noi18n>
+     <div class="pf-ico" aria-hidden="true">🌐</div><div class="pf-txt"><span class="pf-tit">Idioma · Language</span></div><span></span>
+     <div class="switch-row pf-ancho"><span class="switch-side active" data-for="idiomaSwitch" data-right="0">Español</span><button class="two-switch green" id="idiomaSwitch" type="button" role="switch" aria-checked="false" aria-label="Idioma: español o inglés · Language: Spanish or English"><span class="ts-thumb"></span></button><span class="switch-side" data-for="idiomaSwitch" data-right="1">English</span></div>
+    </div>
+    <div class="settings-option pf-fila pf-seg solo-es">
+     <div class="pf-ico" aria-hidden="true">🙋</div><div class="pf-txt"><span class="pf-tit">Don se refiere a ti como</span></div><span></span>
+     <div class="switch-row pf-ancho"><span class="switch-side active" data-for="playerGender" data-right="0">Hombre</span><button class="two-switch" id="playerGender" type="button" role="switch" aria-checked="false" aria-label="Tratamiento: hombre o mujer" data-value="male"><span class="ts-thumb"></span></button><span class="switch-side" data-for="playerGender" data-right="1">Mujer</span></div>
+    </div>
+    <div class="settings-option" id="ajusteOpt">
+     <button class="pf-fila pf-boton" id="ajusteBtn" type="button" aria-label="Ajustar la altura y la anchura del juego en esta pantalla"><span class="pf-ico" aria-hidden="true">📐</span><span class="pf-txt"><span class="pf-tit">Ajuste de pantalla</span><span class="pf-sub">Alto y ancho del juego en este aparato</span></span><span class="pf-ir">AJUSTAR</span></button>
+    </div>
+   </div></section>
+   <section class="pf-grupo"><div class="pf-cab">DON BARAJÓN</div><div class="pf-tarjeta">
+    <div class="settings-option pf-fila" id="vozOpt">
+     <div class="pf-ico" aria-hidden="true">🎙️</div><div class="pf-txt"><span class="pf-tit">Voz de Don Barajón</span><span class="pf-sub">Sus comentarios durante la partida</span></div>
+     <div class="switch-row"><span class="switch-side" data-for="donVoiceSetting" data-right="0">Apagada</span><button class="two-switch green" id="donVoiceSetting" type="button" role="switch" aria-checked="false" aria-label="Voz de Don Barajón: activada o apagada"><span class="ts-thumb"></span></button><span class="switch-side active" data-for="donVoiceSetting" data-right="1">Activada</span></div>
+     <div class="pf-vol pf-ancho"><i aria-hidden="true">🔈</i><input class="vol-rg" id="volVoz" type="range" min="0" max="200" step="10" value="100" aria-label="Volumen de la voz de Don"><b id="volVozV" data-noi18n>100 %</b></div>
+    </div>
+    <div class="settings-option pf-fila">
+     <div class="pf-ico" aria-hidden="true">🎭</div><div class="pf-txt"><span class="pf-tit">Con personalidad</span><span class="pf-sub">Burlón y picaresco. Apágalo para un trato neutral.</span></div>
+     <div class="switch-row"><span class="switch-side" data-for="donPersonalitySetting" data-right="0">Neutral</span><button class="two-switch green" id="donPersonalitySetting" type="button" role="switch" aria-checked="true" aria-label="Don Barajón con personalidad: activada o neutral"><span class="ts-thumb"></span></button><span class="switch-side active" data-for="donPersonalitySetting" data-right="1">Con personalidad</span></div>
+    </div>
+    <div class="settings-option solo-es">
+     <button class="pf-fila pf-boton" id="presentacionBtn" type="button" aria-label="Ver el video en que Don Barajón explica cómo se juega el Cuarenta"><span class="pf-ico" aria-hidden="true">🎬</span><span class="pf-txt"><span class="pf-tit">Presentación de Don</span><span class="pf-sub">Video: así se juega el Cuarenta</span></span><span class="pf-ir">VER</span></button>
+    </div>
+   </div></section>
+   <section class="pf-grupo"><div class="pf-cab">SONIDO</div><div class="pf-tarjeta">
+    <div class="settings-option pf-fila" id="sonidoOpt">
+     <div class="pf-ico" aria-hidden="true">🃏</div><div class="pf-txt"><span class="pf-tit">Sonidos del juego</span><span class="pf-sub">Cartas, barajado y efectos de la mesa</span></div>
+     <div class="switch-row"><span class="switch-side" data-for="cardSoundSwitch" data-right="0">Apagado</span><button class="two-switch green" id="cardSoundSwitch" type="button" role="switch" aria-checked="false" aria-label="Sonido al llegar las cartas a la mesa: activado o apagado"><span class="ts-thumb"></span></button><span class="switch-side active" data-for="cardSoundSwitch" data-right="1">Activado</span></div>
+     <div class="pf-vol pf-ancho"><i aria-hidden="true">🔈</i><input class="vol-rg" id="volSon" type="range" min="0" max="200" step="10" value="50" aria-label="Volumen de los sonidos"><b id="volSonV" data-noi18n>50 %</b></div>
+    </div>
+   </div></section>
+   <section class="pf-grupo"><div class="pf-cab">COMPARTE Y OPINA</div><div class="pf-tarjeta">
+    <div class="settings-option">
+     <button class="pf-fila pf-boton" id="shareBtn" type="button" aria-label="Compartir el juego por WhatsApp, mensajes, Messenger o correo"><span class="pf-ico" aria-hidden="true">📤</span><span class="pf-txt"><span class="pf-tit">Compartir el juego</span><span class="pf-sub">Invita por WhatsApp, mensajes o correo</span></span><span class="pf-ir"></span></button>
+    </div>
+    <div class="settings-option">
+     <button class="pf-fila pf-boton" id="comentBtn" type="button"><span class="pf-ico" aria-hidden="true">💬</span><span class="pf-txt"><span class="pf-tit">Tu opinión</span><span class="pf-sub">Cuéntanos qué te gusta y qué cambiarías</span></span><span class="pf-ir"></span></button>
+    </div>
+    <div class="settings-option solo-rev" id="perfilOpt">
+     <button class="pf-fila pf-boton" id="perfilVer" type="button"><span class="pf-ico" aria-hidden="true">🧬</span><span class="pf-txt"><span class="pf-tit">Tu perfil de juego</span><span class="pf-sub" id="perfilTxt"></span></span><span class="pf-ir">VER</span></button>
+    </div>
+   </div></section>
+  </section>
+  <section class="settings-tabpanel" id="panelPremios" role="tabpanel">
+   <div class="palco" id="palco" aria-label="El Palco de Honor: tus galardones"></div>
+  </section>
+  <button id="masAbajo" type="button" aria-label="Ver más abajo" tabindex="-1">↓</button>
+  <section class="settings-tabpanel" id="panelHist" role="tabpanel" data-hxtab="equipo">
+   <nav class="hx-tabs solo-admin" id="hxTabs" role="tablist" aria-label="Secciones del histórico">
+    <button type="button" class="hx-tab on" data-t="equipo" role="tab" aria-selected="true"><i aria-hidden="true">📁</i><span>REGISTRO</span></button>
+    <button type="button" class="hx-tab" data-t="res" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">📊</i><span>RESUMEN</span></button>
+    <button type="button" class="hx-tab" data-t="par" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">🃏</i><span>PARTIDAS</span></button>
+    <button type="button" class="hx-tab" data-t="jug" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">👥</i><span>JUGADORES</span></button>
+    <button type="button" class="hx-tab" data-t="com" role="tab" aria-selected="false" tabindex="-1"><i aria-hidden="true">💬</i><span>COMENTARIOS</span><b class="hx-nb" id="hxNbCom" hidden></b></button>
+   </nav>
    <div class="hx-pane" id="hxEquipo" role="tabpanel">
     <section class="hx-sec" id="hxCurso">
      <h4 class="hx-h">PARTIDA ACTUAL</h4>
